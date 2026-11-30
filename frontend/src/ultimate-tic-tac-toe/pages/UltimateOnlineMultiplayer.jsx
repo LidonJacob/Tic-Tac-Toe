@@ -20,8 +20,6 @@ const UltimateOnlineMultiPlayer = () => {
   useEffect(() => {
     if (loading || !user) return;
 
-    socket.connect();
-
     const handleConnect = () => {
       setConnectionStatus("connected");
     };
@@ -64,6 +62,8 @@ const UltimateOnlineMultiPlayer = () => {
     };
 
     socket.on("connect_error", handleConnectError);
+
+    socket.connect();
 
     return () => {
       socket.off("connect", handleConnect);

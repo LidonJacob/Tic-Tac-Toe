@@ -23,6 +23,8 @@ import {
   handlePlayerDisconnect,
 } from "./socket/gameHandler.js";
 
+import { handleUltimateGameRejoin } from "./socket/ultimateGameRejoin.js";
+
 const PORT = process.env.PORT || 5000;
 const httpServer = createServer(app);
 
@@ -47,6 +49,10 @@ io.on("connection", (socket) => {
 
   socket.on("find-ultimate-match", () => {
     handleUltimateMatchMaking(io, socket);
+  });
+
+  socket.on("rejoin-ultimate-game", () => {
+    handleUltimateGameRejoin(io, socket);
   });
 
   socket.on("make-ultimate-move", (moveData) => {
