@@ -88,10 +88,10 @@ const UltimateOnlineMultiPlayer = () => {
       }, 5000);
     };
 
-    const handleOpponentDisconnected = (timeout) => {
+    const handleOpponentDisconnected = ({ timeout }) => {
       setOpponentDisconnected(true);
       toast.warning(
-        `your Opponent has disconnected. waiting ${timeout}seconds for reconnection...`,
+        `your Opponent has disconnected. waiting ${timeout} seconds for reconnection...`,
       );
     };
 
