@@ -10,6 +10,7 @@ const UltimateOnlineMultiPlayer = () => {
   const [connectionStatus, setConnectionStatus] = useState("disconnected");
   const [isSearching, setIsSearching] = useState(false);
   const [match, setMatch] = useState(null);
+  const [showLeaveConfirmation, setShowLeaveConfirmation] = useState(false);
 
   const currentUserId = user?._id || user?.id;
 
@@ -18,8 +19,19 @@ const UltimateOnlineMultiPlayer = () => {
     setIsSearching(true);
   };
 
+  const leaveMatch = () => {
+    setShowLeaveConfirmation(true);
+  };
+
+  const confirmLeaveMatch = () => {
+    socket.emit("leave-ultimate-game");
+    setShowLeaveConfirmation(false);
+    setMatch(null);
+  };
+
   const hasShownConnectionError = useRef(false);
   const hasConnectedBefore = useRef(false);
+  const forfeitTimerRef = useRef(null);
   useEffect(() => {
     if (loading || !user) return;
 
@@ -63,6 +75,18 @@ const UltimateOnlineMultiPlayer = () => {
       );
     };
 
+    const handleGameForfeited = ({ winner }) => {
+      setMatch((currentMatch) =>
+        currentMatch
+          ? { ...currentMatch, status: "finished", winner, isDraw: false }
+          : currentMatch,
+      );
+      toast.info(`player ${winner} wins by forfeit`);
+      forfeitTimerRef.current = setTimeout(() => {
+        setMatch(null);
+      }, 5000);
+    };
+
     socket.on("connect", handleConnect);
 
     socket.on("ultimate-match-found", handleNewMatch);
@@ -71,6 +95,8 @@ const UltimateOnlineMultiPlayer = () => {
     socket.on("ultimate-waiting-for-opponent", handleWaitingForOpponent);
 
     socket.on("ultimate-game-updated", handleGameUpdated);
+
+    socket.on("ultimate-game-forfeited", handleGameForfeited);
 
     const handleDisconnect = () => {
       setConnectionStatus("disconnected");
@@ -103,6 +129,8 @@ const UltimateOnlineMultiPlayer = () => {
       socket.off("ultimate-game-updated", handleGameUpdated);
       socket.off("disconnect", handleDisconnect);
       socket.off("connect_error", handleConnectError);
+      socket.off("ultimate-game-forfeited", handleGameForfeited);
+      clearTimeout(forfeitTimerRef.current);
     };
   }, [loading, user]);
 
@@ -124,7 +152,7 @@ const UltimateOnlineMultiPlayer = () => {
   return (
     <div
       className="min-h-[calc(100dvh-60px)] bg-gray-950 flex flex-col items-center
-    justify-start gap-5 px-4 py-6 text-white"
+    justify-center gap-5 px-4 py-6 text-white"
     >
       {loading && (
         <p className="text-cyan-400 font-semibold animate-pulse">
@@ -141,6 +169,17 @@ const UltimateOnlineMultiPlayer = () => {
         <p className="text-cyan-400 font-semibold animate-pulse">
           Connecting to the game server...
         </p>
+      )}
+
+      {!isSearching && !match && (
+        <div className="text-center space-y-2">
+          <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
+            Ultimate Online
+          </h1>
+          <p className="text-gray-400">
+            Challenge another player in Ultimate Tic-Tac-Toe.
+          </p>
+        </div>
       )}
 
       {!isSearching && !match && (
@@ -183,14 +222,51 @@ const UltimateOnlineMultiPlayer = () => {
                 ? "It's a draw!"
                 : `Player ${match.currentPlayer}'s turn`}
           </p>
+          <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4">
+            <UltimateGameBoard
+              board={match.board}
+              miniBoardWinners={match.miniBoardWinners}
+              nextMiniBoard={match.nextMiniBoard}
+              onSquareClick={makeMove}
+              isGameOver={match.status !== "active"}
+            />
+            {match.status === "active" && (
+              <button
+                onClick={leaveMatch}
+                className="px-5 py-2 rounded-lg bg-red-500 hover:bg-red-400
+    text-white font-semibold transition-colors"
+              >
+                Leave Match
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
-          <UltimateGameBoard
-            board={match.board}
-            miniBoardWinners={match.miniBoardWinners}
-            nextMiniBoard={match.nextMiniBoard}
-            onSquareClick={makeMove}
-            isGameOver={match.status !== "active"}
-          />
+      {showLeaveConfirmation && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4">
+          <div className="w-full max-w-sm rounded-xl border border-gray-700 bg-gray-900 p-6 shadow-2xl">
+            <h2 className="text-xl font-bold text-white">Leave this match?</h2>
+
+            <p className="mt-3 text-sm text-gray-400">
+              Leaving now means forfeiting the match. Are you sure?
+            </p>
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                onClick={() => setShowLeaveConfirmation(false)}
+                className="rounded-lg bg-gray-700 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-600 transition-colors"
+              >
+                Stay in Match
+              </button>
+
+              <button
+                onClick={confirmLeaveMatch}
+                className="rounded-lg bg-red-500 px-4 py-2 text-sm font-semibold text-white hover:bg-red-400 transition-colors"
+              >
+                Leave Match
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
