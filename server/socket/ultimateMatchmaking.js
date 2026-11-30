@@ -83,7 +83,7 @@ export const handleUltimateMatchMaking = async (io, socket) => {
       });
     } catch (error) {
       console.error("failed to save ultimate game", error);
-      oppponentSocket.emit("ultimate-match-error");
+      opponentSocket.emit("ultimate-match-error");
       socket.emit("ultimate-match-error");
       return;
     }
