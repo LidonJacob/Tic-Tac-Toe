@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Gamepad2, Grid3X3 } from "lucide-react";
+import { Gamepad2, Grid3X3, Search } from "lucide-react";
 
 const Play = () => {
   const navigate = useNavigate();
@@ -12,12 +12,25 @@ const Play = () => {
         <p className="text-gray-400 text-center mt-3 max-w-xl mx-auto">
           Explore Our games and find your next challenge
         </p>
-        <div className="grid-grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+        <div className="relative max-w-md mx-auto mt-8">
+          <Search
+            size={20}
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+          />
+          <input
+            type="text"
+            placeholder="Search games..."
+            className="w-full bg-gray-900 border border-gray-800 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500"
+          />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
           <div
             onClick={() => navigate("/game")}
-            className="bg-gray-900 border border-gray-800 rounded-2xl p-6 hover:border-cyan-500/50 transition-colors"
+            className="bg-gray-900 border border-gray-800 rounded-2xl p-6 hover:border-cyan-500/50 transition-all
+            duration-300 hover:translate-y-1 hover:shadow-lg cursor-pointer text-center
+            h-full flex flex-col justify-between"
           >
-            <Gamepad2 size={32} className="text-cyan-400 mb-4" />
+            <Gamepad2 size={32} className="text-cyan-400 mb-4 mx-auto" />
 
             <h2 className="text-xl font-bold mb-2">Tic-Tac-Toe</h2>
 
@@ -25,14 +38,16 @@ const Play = () => {
               Challenge yourself or play against friends in the classic game.
             </p>
             <div className="mt-6 text-cyan-400 text-sm font-semibold">
-              Play Now
+              Play Now →
             </div>
           </div>
           <div
             onClick={() => navigate("/ultimate-game-home")}
-            className="bg-gray-900 border border-gray-800 rounded-2xl p-6 hover:border-cyan-500/50 transition-colors cursor-pointer"
+            className="bg-gray-900 border border-gray-800 rounded-2xl p-6 hover:border-cyan-500/50 
+            transition-all duration-300 hover:translate-y-1 hover:shadow-lg cursor-pointer
+            text-center h-full flex flex-col justify-between"
           >
-            <Grid3X3 size={32} className="text-cyan-400 mb-4" />
+            <Grid3X3 size={32} className="text-cyan-400 mb-4 mx-auto" />
 
             <h2 className="text-xl font-bold mb-2">Ultimate Tic-Tac-Toe</h2>
 
