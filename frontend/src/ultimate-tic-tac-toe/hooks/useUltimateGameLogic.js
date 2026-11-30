@@ -15,12 +15,83 @@ import {
 } from "../utils/ultimateAi";
 
 const useUltimateGameLogic = (gameMode = "local", difficulty = "easy") => {
-  const [board, setBoard] = useState(INITIAL_BOARD);
-  const [currentPlayer, setCurrentPlayer] = useState("X");
-  const [miniBoardWinners, setMiniBoardWinners] = useState(Array(9).fill(null));
-  const [nextMiniBoard, setNextMiniBoard] = useState(null);
-  const [winner, setWinner] = useState(null);
-  const [isDraw, setIsDraw] = useState(false);
+  const storageKey =
+    gameMode === "ai"
+      ? `ultimate-tic-tac-toe-ai-${difficulty}`
+      : `ultimate-tic-tac-toe-${gameMode}`;
+
+  const [savedGame] = useState(() => {
+    try {
+      const savedData = localStorage.getItem(storageKey);
+
+      if (!savedData) return null;
+
+      const game = JSON.parse(savedData);
+
+      const isValid =
+        Array.isArray(game.board) &&
+        game.board.length === 9 &&
+        game.board.every(
+          (miniBoard) =>
+            Array.isArray(miniBoard) &&
+            miniBoard.length === 9 &&
+            miniBoard.every((cell) => ["", "X", "O"].includes(cell)),
+        ) &&
+        Array.isArray(game.miniBoardWinners) &&
+        game.miniBoardWinners.length === 9 &&
+        ["X", "O"].includes(game.currentPlayer) &&
+        (game.winner === null || ["X", "O"].includes(game.winner)) &&
+        typeof game.isDraw === "boolean" &&
+        (game.nextMiniBoard === null ||
+          (Number.isInteger(game.nextMiniBoard) &&
+            game.nextMiniBoard >= 0 &&
+            game.nextMiniBoard <= 8));
+
+      return isValid ? game : null;
+    } catch (error) {
+      console.error("Failed to restore Ultimate Tic-Tac-Toe game:", error);
+      return null;
+    }
+  });
+
+  const [board, setBoard] = useState(savedGame?.board ?? INITIAL_BOARD);
+  const [currentPlayer, setCurrentPlayer] = useState(
+    savedGame?.currentPlayer ?? "X",
+  );
+  const [miniBoardWinners, setMiniBoardWinners] = useState(
+    savedGame?.miniBoardWinners ?? Array(9).fill(null),
+  );
+  const [nextMiniBoard, setNextMiniBoard] = useState(
+    savedGame?.nextMiniBoard ?? null,
+  );
+  const [winner, setWinner] = useState(savedGame?.winner ?? null);
+  const [isDraw, setIsDraw] = useState(savedGame?.isDraw ?? false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify({
+          board,
+          currentPlayer,
+          miniBoardWinners,
+          nextMiniBoard,
+          winner,
+          isDraw,
+        }),
+      );
+    } catch (error) {
+      console.error("failed to save ultimate Tic-tac-toe game", error);
+    }
+  }, [
+    storageKey,
+    board,
+    currentPlayer,
+    miniBoardWinners,
+    nextMiniBoard,
+    winner,
+    isDraw,
+  ]);
 
   const handleMove = useCallback(
     (miniBoardIndex, squareIndex) => {
