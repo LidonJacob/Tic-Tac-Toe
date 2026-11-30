@@ -77,6 +77,10 @@ export const handleUltimatePlayerLeave = async (io, socket) => {
     (player) => player.socketId === socket.id,
   );
 
+  socket.to(game.roomId).emit("ultimate-opponent-disconnected", {
+    timeout: RECONNECT_TIMEOUT / 1000,
+  });
+
   const opponent = game.players.find(
     (player) => player.userId !== leavingPlayer.userId,
   );

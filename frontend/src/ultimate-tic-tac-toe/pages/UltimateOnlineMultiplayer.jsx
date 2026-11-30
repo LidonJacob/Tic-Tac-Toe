@@ -11,6 +11,7 @@ const UltimateOnlineMultiPlayer = () => {
   const [isSearching, setIsSearching] = useState(false);
   const [match, setMatch] = useState(null);
   const [showLeaveConfirmation, setShowLeaveConfirmation] = useState(false);
+  const [opponentDisconnected, setOpponentDisconnected] = useState(false);
 
   const currentUserId = user?._id || user?.id;
 
@@ -87,6 +88,18 @@ const UltimateOnlineMultiPlayer = () => {
       }, 5000);
     };
 
+    const handleOpponentDisconnected = (timeout) => {
+      setOpponentDisconnected(true);
+      toast.warning(
+        `your Opponent has disconnected. waiting ${timeout}seconds for reconnection...`,
+      );
+    };
+
+    const handleOpponentReconnected = () => {
+      setOpponentDisconnected(false);
+      toast.success("Opponent has reconnected");
+    };
+
     socket.on("connect", handleConnect);
 
     socket.on("ultimate-match-found", handleNewMatch);
@@ -97,6 +110,10 @@ const UltimateOnlineMultiPlayer = () => {
     socket.on("ultimate-game-updated", handleGameUpdated);
 
     socket.on("ultimate-game-forfeited", handleGameForfeited);
+
+    socket.on("ultimate-opponent-disconnected", handleOpponentDisconnected);
+
+    socket.on("ultimate-opponent-reconnected", handleOpponentReconnected);
 
     const handleDisconnect = () => {
       setConnectionStatus("disconnected");
@@ -130,6 +147,8 @@ const UltimateOnlineMultiPlayer = () => {
       socket.off("disconnect", handleDisconnect);
       socket.off("connect_error", handleConnectError);
       socket.off("ultimate-game-forfeited", handleGameForfeited);
+      socket.off("ultimate-opponent-disconnected", handleOpponentDisconnected);
+      socket.off("ultimate-opponent-reconnected", handleOpponentReconnected);
       clearTimeout(forfeitTimerRef.current);
     };
   }, [loading, user]);
@@ -214,6 +233,13 @@ const UltimateOnlineMultiPlayer = () => {
                 ?.symbol
             }
           </p>
+
+          {opponentDisconnected && (
+            <p className="text-amber-400 font-semibold text-center animate-pulse">
+              Your opponent is experiencing connection problems. Waiting for
+              them to reconnect...
+            </p>
+          )}
 
           <p className="text-xl font-semibold text-white">
             {match.winner

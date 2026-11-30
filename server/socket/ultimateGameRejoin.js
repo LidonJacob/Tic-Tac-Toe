@@ -50,6 +50,8 @@ export const handleUltimateGameRejoin = async (io, socket) => {
 
     socket.join(game.roomId);
 
+    socket.to(game.roomId).emit("ultimate-opponent-reconnected");
+
     const gameState = {
       board: game.board,
       miniBoardWinners: game.miniBoardWinners,
