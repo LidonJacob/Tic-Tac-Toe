@@ -22,6 +22,7 @@ const UltimateOnlineMultiPlayer = () => {
 
     const handleConnect = () => {
       setConnectionStatus("connected");
+      socket.emit("rejoin-ultimate-game");
     };
 
     const handleMatchFound = (matchData) => {
@@ -46,6 +47,7 @@ const UltimateOnlineMultiPlayer = () => {
     socket.on("connect", handleConnect);
 
     socket.on("ultimate-match-found", handleMatchFound);
+    socket.on("ultimate-match-restored", handleMatchFound);
 
     socket.on("ultimate-waiting-for-opponent", handleWaitingForOpponent);
 
@@ -63,11 +65,16 @@ const UltimateOnlineMultiPlayer = () => {
 
     socket.on("connect_error", handleConnectError);
 
-    socket.connect();
+    if (socket.connected) {
+      handleConnect();
+    } else {
+      socket.connect();
+    }
 
     return () => {
       socket.off("connect", handleConnect);
       socket.off("ultimate-match-found", handleMatchFound);
+      socket.off("ultimate-match-restored", handleMatchFound);
       socket.off("ultimate-waiting-for-opponent", handleWaitingForOpponent);
       socket.off("ultimate-game-updated", handleGameUpdated);
       socket.off("disconnect", handleDisconnect);
