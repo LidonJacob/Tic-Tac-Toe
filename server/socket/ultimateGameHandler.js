@@ -1,4 +1,5 @@
 import { activeUltimateGames } from "./ultimateMatchmaking.js";
+import UltimateGame from "../models/ultimateTicTacToe/UltimateGame.js";
 
 const WINNING_COMBINATIONS = [
   [0, 1, 2],
@@ -108,7 +109,7 @@ const isCorrectMiniBoardSelection = (nextMiniBoard, miniBoardIndex) => {
   return nextMiniBoard === null || nextMiniBoard === miniBoardIndex;
 };
 
-export const handleUltimateMove = (io, socket, moveData) => {
+export const handleUltimateMove = async (io, socket, moveData) => {
   if (!moveData || typeof moveData !== "object" || Array.isArray(moveData)) {
     return;
   }
@@ -142,6 +143,16 @@ export const handleUltimateMove = (io, socket, moveData) => {
 
   if (player.symbol !== game.currentPlayer) return;
 
+  const previousState = {
+    board: game.board.map((miniBoard) => [...miniBoard]),
+    miniBoardWinners: [...game.miniBoardWinners],
+    nextMiniBoard: game.nextMiniBoard,
+    currentPlayer: game.currentPlayer,
+    status: game.status,
+    winner: game.winner,
+    isDraw: game.isDraw,
+  };
+
   game.board[miniBoardIndex][squareIndex] = player.symbol;
 
   const miniBoardWinner = getMiniBoardWinner(game.board[miniBoardIndex]);
@@ -165,6 +176,33 @@ export const handleUltimateMove = (io, socket, moveData) => {
   if (game.status === "active") {
     game.nextMiniBoard = getNextMiniBoard(game.board, squareIndex);
     game.currentPlayer = player.symbol === "X" ? "O" : "X";
+  }
+
+  try {
+    const savedGame = await UltimateGame.findOneAndUpdate(
+      { roomId },
+      {
+        $set: {
+          board: game.board,
+          miniBoardWinners: game.miniBoardWinners,
+          nextMiniBoard: game.nextMiniBoard,
+          currentPlayer: game.currentPlayer,
+          status: game.status,
+          winner: game.winner,
+          isDraw: game.isDraw,
+        },
+      },
+      { new: true, runValidators: true },
+    );
+
+    if (!savedGame) {
+      throw new Error("Ultimate game not found in database.");
+    }
+  } catch (error) {
+    Object.assign(game, previousState);
+    console.error("Failed to save Ultimate move:", error);
+    socket.emit("ultimate-move-error");
+    return;
   }
 
   io.to(roomId).emit("ultimate-game-updated", {

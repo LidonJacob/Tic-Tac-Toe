@@ -1,5 +1,5 @@
 import { randomUUID } from "crypto";
-import { UltimateGame } from "../models/ultimateTicTacToe/UltimateGame.js";
+import UltimateGame from "../models/ultimateTicTacToe/UltimateGame.js";
 
 const waitingUltimatePlayers = [];
 
@@ -28,7 +28,7 @@ const createInitialUltimateGame = (roomId, players) => ({
   players,
 });
 
-export const handleUltimateMatchMaking = (io, socket) => {
+export const handleUltimateMatchMaking = async (io, socket) => {
   const userId = socket.user?._id?.toString();
 
   if (!userId) return;
@@ -65,6 +65,28 @@ export const handleUltimateMatchMaking = (io, socket) => {
     ];
 
     const game = createInitialUltimateGame(roomId, players);
+
+    try {
+      await UltimateGame.create({
+        roomId,
+        players: players.map(({ userId, symbol }) => ({
+          user: userId,
+          symbol,
+        })),
+        board: game.board,
+        miniBoardWinners: game.miniBoardWinners,
+        nextMiniBoard: game.nextMiniBoard,
+        currentPlayer: game.currentPlayer,
+        status: game.status,
+        winner: game.winner,
+        isDraw: game.isDraw,
+      });
+    } catch (error) {
+      console.error("failed to save ultimate game", error);
+      oppponentSocket.emit("ultimate-match-error");
+      socket.emit("ultimate-match-error");
+      return;
+    }
 
     activeUltimateGames.set(roomId, game);
 
