@@ -24,6 +24,10 @@ import {
 } from "./socket/gameHandler.js";
 
 import { handleUltimateGameRejoin } from "./socket/ultimateGameRejoin.js";
+import {
+  handleUltimatePlayerDisconnect,
+  handleUltimatePlayerLeave,
+} from "./socket/ultimateGameLifecycle.js";
 
 const PORT = process.env.PORT || 5000;
 const httpServer = createServer(app);
@@ -51,6 +55,10 @@ io.on("connection", (socket) => {
     handleUltimateMatchMaking(io, socket);
   });
 
+  socket.on("leave-ultimate-game", () => {
+    handleUltimatePlayerLeave(io, socket);
+  });
+
   socket.on("rejoin-ultimate-game", () => {
     handleUltimateGameRejoin(io, socket);
   });
@@ -62,6 +70,7 @@ io.on("connection", (socket) => {
   socket.on("disconnect", () => {
     removeWaitingPlayer(socket);
     removeWaitingUltimatePlayer(socket);
+    handleUltimatePlayerDisconnect(io, socket);
     handlePlayerDisconnect(io, socket);
   });
 

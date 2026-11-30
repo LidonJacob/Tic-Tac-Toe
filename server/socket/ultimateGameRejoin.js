@@ -1,5 +1,6 @@
 import UltimateGame from "../models/ultimateTicTacToe/UltimateGame.js";
 import { activeUltimateGames } from "./ultimateMatchmaking.js";
+import { cancelUltimateDisconnectTimer } from "./ultimateGameLifecycle.js";
 
 export const handleUltimateGameRejoin = async (io, socket) => {
   const userId = socket.user?._id?.toString();
@@ -44,6 +45,9 @@ export const handleUltimateGameRejoin = async (io, socket) => {
     }
     const runtimePlayer = game.players.find((entry) => entry.userId === userId);
     runtimePlayer.socketId = socket.id;
+
+    cancelUltimateDisconnectTimer(game.roomId);
+
     socket.join(game.roomId);
 
     const gameState = {
