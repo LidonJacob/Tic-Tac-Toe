@@ -1,4 +1,5 @@
 import { randomUUID } from "crypto";
+import { UltimateGame } from "../models/ultimateTicTacToe/UltimateGame.js";
 
 const waitingUltimatePlayers = [];
 
