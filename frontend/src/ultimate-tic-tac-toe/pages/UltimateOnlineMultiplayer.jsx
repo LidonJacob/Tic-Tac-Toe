@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { socket } from "../../socket/socket";
 import { useAuth } from "../../context/useAuth";
 import UltimateGameBoard from "../components/UltimateGameBoard";
+import { toast } from "react-toastify";
 
 const UltimateOnlineMultiPlayer = () => {
   const { user, loading } = useAuth();
@@ -17,11 +18,18 @@ const UltimateOnlineMultiPlayer = () => {
     setIsSearching(true);
   };
 
+  const hasShownConnectionError = useRef(false);
+  const hasConnectedBefore = useRef(false);
   useEffect(() => {
     if (loading || !user) return;
 
     const handleConnect = () => {
       setConnectionStatus("connected");
+      hasShownConnectionError.current = false;
+      if (hasConnectedBefore.current) {
+        toast.success("connection restored!");
+      }
+      hasConnectedBefore.current = true;
       socket.emit("rejoin-ultimate-game");
     };
 
@@ -34,8 +42,19 @@ const UltimateOnlineMultiPlayer = () => {
       setIsSearching(false);
     };
 
+    const handleNewMatch = (matchData) => {
+      handleMatchFound(matchData);
+      toast.success("Opponent Found!");
+    };
+
+    const handleMatchRestored = (matchData) => {
+      handleMatchFound(matchData);
+      toast.success("Game restored successfully");
+    };
+
     const handleWaitingForOpponent = () => {
       setIsSearching(true);
+      toast.info("Searching for an opponent...");
     };
 
     const handleGameUpdated = (gameState) => {
@@ -46,8 +65,8 @@ const UltimateOnlineMultiPlayer = () => {
 
     socket.on("connect", handleConnect);
 
-    socket.on("ultimate-match-found", handleMatchFound);
-    socket.on("ultimate-match-restored", handleMatchFound);
+    socket.on("ultimate-match-found", handleNewMatch);
+    socket.on("ultimate-match-restored", handleMatchRestored);
 
     socket.on("ultimate-waiting-for-opponent", handleWaitingForOpponent);
 
@@ -55,12 +74,17 @@ const UltimateOnlineMultiPlayer = () => {
 
     const handleDisconnect = () => {
       setConnectionStatus("disconnected");
+      toast.warning("connection lost, Reconnecting...");
     };
 
     socket.on("disconnect", handleDisconnect);
 
     const handleConnectError = () => {
       setConnectionStatus("error");
+      if (!hasShownConnectionError.current) {
+        toast.error("Unable to connect to the game server");
+        hasShownConnectionError.current = true;
+      }
     };
 
     socket.on("connect_error", handleConnectError);
@@ -73,8 +97,8 @@ const UltimateOnlineMultiPlayer = () => {
 
     return () => {
       socket.off("connect", handleConnect);
-      socket.off("ultimate-match-found", handleMatchFound);
-      socket.off("ultimate-match-restored", handleMatchFound);
+      socket.off("ultimate-match-found", handleNewMatch);
+      socket.off("ultimate-match-restored", handleMatchRestored);
       socket.off("ultimate-waiting-for-opponent", handleWaitingForOpponent);
       socket.off("ultimate-game-updated", handleGameUpdated);
       socket.off("disconnect", handleDisconnect);
@@ -100,11 +124,8 @@ const UltimateOnlineMultiPlayer = () => {
   return (
     <div
       className="min-h-[calc(100dvh-60px)] bg-gray-950 flex flex-col items-center
-    justify-center gap-6 px-4 py-8 text-white"
+    justify-start gap-5 px-4 py-6 text-white"
     >
-      <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
-        Ultimate Online MultiPlayer
-      </h1>
       {loading && (
         <p className="text-cyan-400 font-semibold animate-pulse">
           Checking authentication...
@@ -119,12 +140,6 @@ const UltimateOnlineMultiPlayer = () => {
       {!loading && user && connectionStatus === "disconnected" && (
         <p className="text-cyan-400 font-semibold animate-pulse">
           Connecting to the game server...
-        </p>
-      )}
-
-      {!loading && user && connectionStatus === "connected" && (
-        <p className="text-green-400 font-semibold">
-          Connected to the game server.
         </p>
       )}
 
