@@ -79,6 +79,7 @@ const History = () => {
 
         if (mode === "online") return "Online Multiplayer";
         if (mode === "player") return "Player vs Player";
+        if (mode === "local") return "Player vs Player";
 
         return "Player vs AI";
       },
