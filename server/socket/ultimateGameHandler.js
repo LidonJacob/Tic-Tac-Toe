@@ -192,7 +192,7 @@ export const handleUltimateMove = async (io, socket, moveData) => {
           isDraw: game.isDraw,
         },
       },
-      { new: true, runValidators: true },
+      {returnDocument: "after", runValidators:true}
     );
 
     if (!savedGame) {

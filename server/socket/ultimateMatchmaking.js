@@ -5,6 +5,8 @@ const waitingUltimatePlayers = [];
 
 export const activeUltimateGames = new Map();
 
+const pendingUltimateRematches = new Map();
+
 const createInitialUltimateBoard = () =>
   Array.from({ length: 9 }, () => Array(9).fill(""));
 
@@ -26,7 +28,81 @@ const createInitialUltimateGame = (roomId, players) => ({
   winner: INITIAL_WINNER,
   isDraw: INITIAL_IS_DRAW,
   players,
+  rematchRequest: [],
 });
+
+const createAndStartUltimateRematch = async (io, players) => {
+  const roomId = randomUUID();
+  const game = createInitialUltimateGame(roomId, players);
+
+  await UltimateGame.create({
+    roomId,
+    players: players.map(({ userId, symbol }) => ({
+      user: userId,
+      symbol,
+    })),
+    board: game.board,
+    miniBoardWinners: game.miniBoardWinners,
+    nextMiniBoard: game.nextMiniBoard,
+    currentPlayer: game.currentPlayer,
+    status: game.status,
+    winner: game.winner,
+    isDraw: game.isDraw,
+  });
+
+  activeUltimateGames.set(roomId, game);
+
+  players.forEach((player) => {
+    io.sockets.sockets.get(player.socketId)?.join(roomId);
+  });
+
+  io.to(roomId).emit("ultimate-match-found", {
+    roomId,
+    players: players.map(({ userId, symbol }) => ({ userId, symbol })),
+    gameState: {
+      board: game.board,
+      miniBoardWinners: game.miniBoardWinners,
+      nextMiniBoard: game.nextMiniBoard,
+      currentPlayer: game.currentPlayer,
+      status: game.status,
+      winner: game.winner,
+      isDraw: game.isDraw,
+    },
+  });
+  return roomId;
+};
+
+export const handleUltimateRematchRequest = async (io, socket, roomId) => {
+  const userId = socket.user?._id?.toString();
+
+  if (!userId || typeof roomId !== "string" || !roomId.trim()) return;
+
+  const previousGame = await UltimateGame.findOne({
+    roomId,
+    status: "finished",
+    "players.user": userId,
+  });
+
+  if (!previousGame) return;
+
+  const playerIds = previousGame.players.map((player) =>
+    player.user.toString(),
+  );
+
+  if (!playerIds.includes(userId)) return;
+
+  const opponentId = playerIds.find((id) => id !== userId);
+
+  if (!opponentId) return;
+
+  const opponentSocket = [...io.sockets.sockets.values()].find(
+    (connectedSocket) => connectedSocket.user?._id?.toString() === opponentId,
+  );
+  if (!opponentSocket) {
+    socket.emit("ultimate-rematch-opponent-offline");
+    return;
+  }
+};
 
 export const handleUltimateMatchMaking = async (io, socket) => {
   const userId = socket.user?._id?.toString();
