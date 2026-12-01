@@ -1,7 +1,7 @@
 import User from "../models/User.js";
 import Game from "../models/Game.js";
 import UltimateGame from "../models/ultimateTicTacToe/UltimateGame.js";
-import UltimateGameHistory from "../models/ultimateTicTacToe/UltimateGameHistory.js";
+import UltimateGameHistory from "../models/ultimateTicTacToe/ultimateGameHistory.js";
 import { generateVerificationCode } from "../utils/tokenUtils.js";
 import { sendEmail } from "../utils/sendEmail.js";
 import { createHmac, timingSafeEqual } from "crypto";
