@@ -7,6 +7,8 @@ export const activeUltimateGames = new Map();
 
 const pendingUltimateRematches = new Map();
 
+const ultimateRematchTimers = new Map();
+
 const createInitialUltimateBoard = () =>
   Array.from({ length: 9 }, () => Array(9).fill(""));
 
@@ -102,6 +104,35 @@ export const handleUltimateRematchRequest = async (io, socket, roomId) => {
     socket.emit("ultimate-rematch-opponent-offline");
     return;
   }
+
+  const existingRequest = pendingUltimateRematches.get(roomId);
+
+  if (existingRequest) return;
+
+  pendingUltimateRematches.set(roomId, {
+    requesterId: userId,
+    opponentId,
+    requesterSocketId: socket.id,
+    opponentSocketId: opponentSocket.id,
+  });
+
+  const timer = setTimeout(() => {
+    pendingUltimateRematches.delete(roomId);
+    ultimateRematchTimers.delete(roomId);
+
+    io.to(socket.id).emit("ultimate-rematch-expired");
+    io.to(opponentSocket.id).emit("ultimate-rematch-expired");
+  }, 15 * 1000);
+
+  opponentSocket.emit("ultimate-rematch-invitation", {
+    roomId,
+    timeout: 15,
+  });
+
+  socket.emit("ultimate-rematch-waiting", {
+    roomId,
+    timeout: 15,
+  });
 };
 
 export const handleUltimateMatchMaking = async (io, socket) => {
