@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { INITIAL_BOARD } from "../utils/gameConstants";
+import api from "../../services/api";
 import {
   getMiniBoardWinner,
   getOverallWinner,
@@ -64,6 +65,9 @@ const useUltimateGameLogic = (gameMode = "local", difficulty = "easy") => {
   const [nextMiniBoard, setNextMiniBoard] = useState(
     savedGame?.nextMiniBoard ?? null,
   );
+  const [gameId, setGameId] = useState(
+    savedGame?.gameId ?? crypto.randomUUID(),
+  );
   const [winner, setWinner] = useState(savedGame?.winner ?? null);
   const [isDraw, setIsDraw] = useState(savedGame?.isDraw ?? false);
 
@@ -72,6 +76,7 @@ const useUltimateGameLogic = (gameMode = "local", difficulty = "easy") => {
       localStorage.setItem(
         storageKey,
         JSON.stringify({
+          gameId,
           board,
           currentPlayer,
           miniBoardWinners,
@@ -85,6 +90,7 @@ const useUltimateGameLogic = (gameMode = "local", difficulty = "easy") => {
     }
   }, [
     storageKey,
+    gameId,
     board,
     currentPlayer,
     miniBoardWinners,
@@ -92,6 +98,28 @@ const useUltimateGameLogic = (gameMode = "local", difficulty = "easy") => {
     winner,
     isDraw,
   ]);
+
+  useEffect(() => {
+    if (!winner && !isDraw) return;
+    if (!["local", "ai"].includes(gameMode)) return;
+
+    const saveHistory = async () => {
+      try {
+        await api.post("/ultimate-game-history", {
+          gameId,
+          gameMode,
+          aiDifficulty: gameMode === "ai" ? difficulty : null,
+          playerSymbol: "X",
+          board,
+          miniBoardWinners,
+          winner,
+          isDraw,
+        });
+      } catch (error) {
+        console.error("Failed to save ultimate game history:", error);
+      }
+    };
+  }, [gameId, gameMode, difficulty, board, miniBoardWinners, winner, isDraw]);
 
   const handleMove = useCallback(
     (miniBoardIndex, squareIndex) => {
