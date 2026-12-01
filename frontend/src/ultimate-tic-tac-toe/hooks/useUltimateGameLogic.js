@@ -119,6 +119,8 @@ const useUltimateGameLogic = (gameMode = "local", difficulty = "easy") => {
         console.error("Failed to save ultimate game history:", error);
       }
     };
+
+    saveHistory();
   }, [gameId, gameMode, difficulty, board, miniBoardWinners, winner, isDraw]);
 
   const handleMove = useCallback(
@@ -201,6 +203,7 @@ const useUltimateGameLogic = (gameMode = "local", difficulty = "easy") => {
   ]);
 
   const restartGame = () => {
+    setGameId(crypto.randomUUID());
     setBoard(
       Array(9)
         .fill(null)
