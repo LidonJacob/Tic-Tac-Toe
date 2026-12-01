@@ -25,7 +25,10 @@ const Navbar = () => {
     }
   };
   return (
-    <nav className="sticky top-0 z-50 bg-gray-950 border-b border-gray-800 px-3 sm:px-6 py-4 flex items-center justify-between">
+    <nav
+      className="sticky top-0 z-50 bg-gray-950 border-b border-gray-800 px-4 sm:px-6
+     py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+    >
       <Link
         to="/"
         className="text-lg sm:text-2xl whitespace-nowrap font-bold text-cyan-400"
@@ -33,7 +36,7 @@ const Navbar = () => {
         HavenPlay
       </Link>
 
-      <div className="flex items-center gap-3 sm:gap-6">
+      <div className="flex items-center justify-around sm:justify-end gap-2 sm:gap-6 w-full sm:w-auto">
         {!loading && user && (
           <Link
             to="/profile"

@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { ArrowLeft } from "lucide-react";
 
 const UltimateGameHome = () => {
   const navigate = useNavigate();
@@ -34,6 +35,15 @@ const UltimateGameHome = () => {
       className="min-h-[calc(100dvh-60px)] w-full bg-gray-950 text-white flex flex-col 
     items-center justify-center px-4 py-10"
     >
+      <button
+        onClick={() => navigate("/play")}
+        className="self-start sm:hidden flex items-center gap-2 rounded-lg border
+        border-gray-800 px-3 py-2 text-gray-300 hover:text-cyan-400
+        hover:border-cyan-500 transition-colors"
+      >
+        <ArrowLeft />
+        Back
+      </button>
       <div className="max-w-2xl text-center space-y-5">
         <h1 className="text-4xl sm:text-5xl font-bold text-cyan-400">
           Ultimate Tic-Tac-Toe

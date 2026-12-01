@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Users, Bot, Globe, ArrowRight } from "lucide-react";
+import { Users, Bot, Globe, ArrowRight, ArrowLeft } from "lucide-react";
 
 const UltimateGameModes = () => {
   const navigate = useNavigate();
@@ -8,6 +8,15 @@ const UltimateGameModes = () => {
       className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white flex flex-col
     items-center px-4 py-12"
     >
+      <button
+        onClick={() => navigate("/ultimate-game-home")}
+        className="self-start sm:hidden flex items-center gap-2 rounded-lg border
+        border-gray-800 px-3 py-2 text-gray-300 hover:text-cyan-400
+        hover:border-cyan-500 transition-colors"
+      >
+        <ArrowLeft />
+        Back
+      </button>
       <h1 className="text-3xl font-bold text-cyan-400">
         {" "}
         Choose Your Game Mode{" "}
