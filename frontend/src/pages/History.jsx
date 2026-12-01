@@ -37,8 +37,15 @@ const History = () => {
     const fetchHistory = async () => {
       try {
         if (user) {
-          const response = await api.get("/games");
-          setHistory(response.data.games || []);
+          const [gamesResponse, ultimateGamesResponse] = await Promise.all([
+            api.get("/games"),
+            api.get("/ultimate-game-history"),
+          ]);
+
+          setHistory([
+            ...(gamesResponse.data.games || []),
+            ...(ultimateGamesResponse.data.history || []),
+          ]);
         } else {
           setHistory(getGameHistory());
         }
@@ -51,6 +58,13 @@ const History = () => {
   }, [user, loading]);
 
   const columns = [
+    {
+      header: "Game",
+      accessorFn: (row) =>
+        row.board && row.board.length === 9 && row.board[0]?.length === 9
+          ? "Ultimate Tic Tac Toe"
+          : "Tic-Tac-Toe",
+    },
     {
       header: "Date",
       id: "date",
