@@ -124,6 +124,8 @@ export const handleUltimateRematchRequest = async (io, socket, roomId) => {
     io.to(opponentSocket.id).emit("ultimate-rematch-expired");
   }, 15 * 1000);
 
+  ultimateRematchTimers.set(roomId, timer);
+
   opponentSocket.emit("ultimate-rematch-invitation", {
     roomId,
     timeout: 15,
@@ -133,6 +135,38 @@ export const handleUltimateRematchRequest = async (io, socket, roomId) => {
     roomId,
     timeout: 15,
   });
+};
+
+export const handleUltimateRematchResponse = (io, socket, data) => {
+  const { roomId, accepted } = data || {};
+  const userId = socket.user?._id?.toString();
+
+  if (!userId || typeof roomId !== "string" || typeof accepted !== "boolean")
+    return;
+
+  const request = pendingUltimateRematches.get(roomId);
+
+  if (
+    !request ||
+    request.opponentId !== userId ||
+    request.opponentSocketId !== socket.id
+  )
+    return;
+
+  const timer = ultimateRematchTimers.get(roomId);
+
+  if (timer) {
+    clearTimeout(timer);
+    ultimateRematchTimers.delete(roomId);
+  }
+
+  pendingUltimateRematches.delete(roomId);
+
+  io.to(request.requesterSocketId).emit(
+    accepted ? "ultimate-rematch-accepted" : "ultimate-rematch-rejected",
+  );
+
+  socket.emit("ultimate-rematch-response-sent", { accepted });
 };
 
 export const handleUltimateMatchMaking = async (io, socket) => {

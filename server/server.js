@@ -13,6 +13,8 @@ import {
 import {
   handleUltimateMatchMaking,
   removeWaitingUltimatePlayer,
+  handleUltimateRematchRequest,
+  handleUltimateRematchResponse,
 } from "./socket/ultimateMatchmaking.js";
 
 import { handleUltimateMove } from "./socket/ultimateGameHandler.js";
@@ -82,6 +84,18 @@ io.on("connection", (socket) => {
     if (!data || typeof data !== "object" || Array.isArray(data)) return;
 
     handleRematchRequest(io, socket, data.roomId);
+  });
+
+  socket.on("request-ultimate-rematch", (data) => {
+    if (!data || typeof data !== "object" || Array.isArray(data)) return;
+
+    handleUltimateRematchRequest(io, socket, data.roomId);
+  });
+
+  socket.on("respond-ultimate-rematch", (data) => {
+    if (!data || typeof data !== "object" || Array.isArray(data)) return;
+
+    handleUltimateRematchResponse(io, socket, data);
   });
 });
 
