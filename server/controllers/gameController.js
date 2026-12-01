@@ -64,6 +64,7 @@ export const getUserGames = async (req, res) => {
 
     const games = await Game.find({
       "players.user": userId,
+      status: { $in: ["won", "draw"] },
     })
       .populate("players.user", "username")
       .sort({ createdAt: -1 });
