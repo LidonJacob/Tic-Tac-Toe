@@ -5,6 +5,7 @@ import healthRoute from "./routes/healthRoute.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import gameRoutes from "./routes/gameRoutes.js";
+import ultimateGameHistoryRoutes from "./routes/ultimateTicTacToe/ultimateGameHistoryRoutes.js";
 import { apiLimiter } from "./middleware/rateLimitMiddleware.js";
 
 const app = express();
@@ -23,4 +24,5 @@ app.use("/api", healthRoute);
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/games", gameRoutes);
+app.use("/api/ultimate-game-history", ultimateGameHistoryRoutes);
 export default app;
