@@ -1,5 +1,7 @@
 import User from "../models/User.js";
 import Game from "../models/Game.js";
+import UltimateGame from "../models/ultimateTicTacToe/UltimateGame.js";
+import UltimateGameHistory from "../models/ultimateTicTacToe/UltimateGameHistory.js";
 import { generateVerificationCode } from "../utils/tokenUtils.js";
 import { sendEmail } from "../utils/sendEmail.js";
 import { createHmac, timingSafeEqual } from "crypto";
@@ -455,6 +457,10 @@ export const deleteAccount = async (req, res) => {
     }
 
     await Game.deleteMany({ "players.user": req.user._id });
+
+    await UltimateGame.deleteMany({ "players.user": req.user._id });
+
+    await UltimateGameHistory.deleteMany({ user: req.user._id });
 
     await user.deleteOne();
 
