@@ -1,4 +1,5 @@
 import UltimateGameHistory from "../../models/ultimateTicTacToe/ultimateGameHistory.js";
+import UltimateGame from "../../models/ultimateTicTacToe/ultimateGame.js";
 
 export const getUltimateGameHistory = async (req, res) => {
   try {
@@ -6,7 +7,23 @@ export const getUltimateGameHistory = async (req, res) => {
       { createdAt: -1 },
     );
 
-    return res.status(200).json({ history });
+    const onlineGames = await UltimateGame.find({
+      "players.user": req.user._id,
+      status: "finished",
+    })
+      .populate("players.user", "username")
+      .sort({ createdAt: -1 });
+
+    const combinedHistory = [
+      ...history.map((game) => game.toObject()),
+      ...onlineGames.map((game) => ({
+        ...game.toObject(),
+        gameMode: "online",
+        gameId: game.roomId,
+      })),
+    ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    return res.status(200).json({ history: combinedHistory });
   } catch (error) {
     console.error("Get ultimate game history error:", error.message);
     return res.status(500).json({

@@ -60,6 +60,6 @@ const ultimateGameSchema = new mongoose.Schema(
 
 ultimateGameSchema.index({ "players.user": 1, status: 1 });
 
-const UltimateGame = mongoose.model("UltimateGame", ultimateGameSchema);
+const UltimateGame = mongoose.models.UltimateGame || mongoose.model("UltimateGame", ultimateGameSchema);
 
 export default UltimateGame;
