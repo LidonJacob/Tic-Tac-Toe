@@ -1,8 +1,19 @@
-import { Sprout, Brain, Trophy, ArrowRight } from "lucide-react";
+import { Sprout, Brain, Trophy, ArrowRight, ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const DifficultySelector = ({ onSelectDifficulty }) => {
+  const navigate = useNavigate();
   return (
     <div className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white flex flex-col items-center px-4 py-12">
+      <button
+        onClick={() => navigate("/game")}
+        className="self-start sm:hidden flex items-center gap-2 rounded-lg border
+          border-gray-800 px-3 py-2 text-gray-300 hover:text-cyan-400
+          hover:border-cyan-500 transition-colors"
+      >
+        <ArrowLeft />
+        Back
+      </button>
       <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
         Choose Difficulty
       </h1>
