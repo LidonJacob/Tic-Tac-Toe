@@ -1,5 +1,5 @@
 import UltimateGameHistory from "../../models/ultimateTicTacToe/ultimateGameHistory.js";
-import UltimateGame from "../../models/ultimateTicTacToe/ultimateGame.js";
+import UltimateGame from "../../models/ultimateTicTacToe/UltimateGame.js";
 
 export const getUltimateGameHistory = async (req, res) => {
   try {
