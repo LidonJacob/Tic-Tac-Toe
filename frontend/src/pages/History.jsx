@@ -100,7 +100,7 @@ const History = () => {
           return `Player ${game.winner}`;
         }
 
-        const winner = game.players.find(
+        const winner = game.players?.find(
           (player) => player.symbol === game.winner,
         )?.user;
 
