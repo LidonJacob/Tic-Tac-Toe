@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from "react";
 import { useAuth } from "../context/useAuth";
 import GameBoard from "../components/GameBoard";
 import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
 
 const OnlineMultiplayer = () => {
   const { user, loading } = useAuth();
@@ -192,8 +193,21 @@ const OnlineMultiplayer = () => {
       </h1>
       {loading && <p>Checking Authentication...</p>}
 
-      {!loading && !user && <p> please login to play online</p>}
+      {!loading && !user && (
+        <div className="flex flex-col items-center gap-4">
+          <p className="text-red-400 font-semibold">
+            Please log in to play online.
+          </p>
 
+          <Link
+            to="/account"
+            className="px-6 py-3 bg-cyan-500 hover:bg-cyan-400
+        rounded-lg text-gray-950 font-bold transition-colors"
+          >
+            Go to Login
+          </Link>
+        </div>
+      )}
       {!loading && user && connectionStatus === "disconnected" && (
         <p>Connecting to the game server...</p>
       )}
