@@ -72,6 +72,9 @@ const UltimateOnlineMultiPlayer = () => {
       });
 
       setIsSearching(false);
+      setRematchInvitation(false);
+      setRematchWaiting(false);
+      setRematchCountdown(15);
     };
 
     const handleNewMatch = (matchData) => {
