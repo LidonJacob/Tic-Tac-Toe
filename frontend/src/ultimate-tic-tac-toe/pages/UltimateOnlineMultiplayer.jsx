@@ -3,11 +3,9 @@ import { socket } from "../../socket/socket";
 import { useAuth } from "../../context/useAuth";
 import UltimateGameBoard from "../components/UltimateGameBoard";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
 
 const UltimateOnlineMultiPlayer = () => {
   const { user, loading } = useAuth();
-  const navigate = useNavigate();
 
   const [connectionStatus, setConnectionStatus] = useState("disconnected");
   const [isSearching, setIsSearching] = useState(false);
@@ -126,6 +124,25 @@ const UltimateOnlineMultiPlayer = () => {
     const handleRematchWaiting = ({ timeout }) => {
       setRematchWaiting(true);
       setRematchCountdown(timeout || 15);
+    };
+
+    const handleRematchOpponentOffline = () => {
+      setRematchWaiting(false);
+      setRematchCountdown(15);
+      toast.info("Your opponent is offline.");
+    };
+
+    const handleRematchRequesterOffline = () => {
+      setRematchInvitation(false);
+      setRematchCountdown(15);
+      toast.info("The player who requested the rematch disconnected.");
+    };
+
+    const handleRematchError = () => {
+      setRematchInvitation(false);
+      setRematchWaiting(false);
+      setRematchCountdown(15);
+      toast.error("Unable to start the Rematch. Please try again.");
     };
 
     const handleGameUpdated = (gameState) => {
@@ -345,6 +362,64 @@ const UltimateOnlineMultiPlayer = () => {
               </button>
             )}
           </div>
+          {match.status === "finished" && !isForfeit && (
+            <div className="flex flex-wrap justify-center gap-3">
+              <button
+                onClick={requestRematch}
+                disabled={rematchWaiting || rematchInvitation}
+                className="px-5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400
+        text-gray-950 font-semibold disabled:opacity-50"
+              >
+                Rematch
+              </button>
+
+              <button
+                onClick={goBackHome}
+                className="px-5 py-2 rounded-lg bg-gray-700 hover:bg-gray-600
+        text-white font-semibold transition-colors"
+              >
+                Back to Find Match
+              </button>
+            </div>
+          )}
+          {rematchInvitation && (
+            <div className="flex flex-col items-center gap-3 rounded-xl border border-cyan-500/30 bg-gray-900 p-5">
+              <p className="font-semibold text-cyan-400">
+                Your opponent wants a rematch!
+              </p>
+
+              <p className="text-sm text-gray-400">
+                Respond within {rematchCountdown} seconds.
+              </p>
+
+              <div className="flex gap-3">
+                <button
+                  onClick={() => respondToRematch(true)}
+                  className="rounded-lg bg-green-500 px-5 py-2 font-semibold text-gray-950 hover:bg-green-400"
+                >
+                  Accept
+                </button>
+
+                <button
+                  onClick={() => respondToRematch(false)}
+                  className="rounded-lg bg-red-500 px-5 py-2 font-semibold text-white hover:bg-red-400"
+                >
+                  Reject
+                </button>
+              </div>
+            </div>
+          )}
+          {rematchWaiting && (
+            <div className="flex flex-col items-center gap-2 rounded-xl border border-cyan-500/30 bg-gray-900 p-5">
+              <p className="font-semibold text-cyan-400 animate-pulse">
+                Waiting for your opponent...
+              </p>
+
+              <p className="text-sm text-gray-400">
+                They have {rematchCountdown} seconds to respond.
+              </p>
+            </div>
+          )}
         </div>
       )}
 
