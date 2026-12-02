@@ -63,7 +63,9 @@ const createAndStartUltimateRematch = async (io, players) => {
   });
 
   if (playerSockets.some((playerSocket) => !playerSocket.connected)) {
-    await UltimateGame.deleteOne({ roomId });
+    await UltimateGame.deleteOne({ roomId }).catch((cleanupError) => {
+      console.error("failed to cleanup rematch record", cleanupError);
+    });
 
     throw new Error("A player has disconnected before the rematch could start");
   }
@@ -75,7 +77,9 @@ const createAndStartUltimateRematch = async (io, players) => {
   } catch (error) {
     playerSockets.forEach((playerSocket) => playerSocket.leave(roomId));
 
-    await UltimateGame.deleteOne({ roomId });
+    await UltimateGame.deleteOne({ roomId }).catch((cleanupError) => {
+      console.error("failed to cleanup rematch record", cleanupError);
+    });
 
     throw error;
   }
