@@ -62,11 +62,18 @@ const createAndStartUltimateRematch = async (io, players) => {
     isDraw: game.isDraw,
   });
 
-  activeUltimateGames.set(roomId, game);
+  try {
+    await Promise.all(
+      playerSockets.map((playerSocket) => playerSocket.join(roomId)),
+    );
+  } catch (error) {
+    playerSockets.forEach((playerSocket) => playerSocket.leave(roomId));
 
-  playerSockets.forEach((playerSocket) => {
-    playerSocket.join(roomId);
-  });
+    await UltimateGame.deleteOne({ roomId });
+
+    throw error;
+  }
+  activeUltimateGames.set(roomId, game);
 
   io.to(roomId).emit("ultimate-match-found", {
     roomId,
