@@ -62,6 +62,12 @@ const createAndStartUltimateRematch = async (io, players) => {
     isDraw: game.isDraw,
   });
 
+  if (playerSockets.some((playerSocket) => !playerSocket.connected)) {
+    await UltimateGame.deleteOne({ roomId });
+
+    throw new Error("A player has disconnected before the rematch could start");
+  }
+
   try {
     await Promise.all(
       playerSockets.map((playerSocket) => playerSocket.join(roomId)),
