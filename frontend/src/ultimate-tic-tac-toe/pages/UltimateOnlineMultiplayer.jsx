@@ -379,28 +379,29 @@ const UltimateOnlineMultiPlayer = () => {
                 Leave Match
               </button>
             )}
-          </div>
-          {match.status === "finished" && !isForfeit && (
-            <div className="flex flex-wrap justify-center gap-3">
-              <button
-                onClick={requestRematch}
-                disabled={rematchWaiting || rematchInvitation}
-                className="px-5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400
+            {match.status === "finished" && !isForfeit && (
+              <div className="flex flex-wrap justify-center gap-3">
+                <button
+                  onClick={requestRematch}
+                  disabled={rematchWaiting || rematchInvitation}
+                  className="px-5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400
         text-gray-950 font-semibold disabled:opacity-50"
-              >
-                Rematch
-              </button>
+                >
+                  Rematch
+                </button>
 
-              <button
-              disabled={rematchInvitation || rematchWaiting}
-                onClick={goBackHome}
-                className="px-5 py-2 rounded-lg bg-gray-700 hover:bg-gray-600
+                <button
+                  disabled={rematchInvitation || rematchWaiting}
+                  onClick={goBackHome}
+                  className="px-5 py-2 rounded-lg bg-gray-700 hover:bg-gray-600
         text-white font-semibold transition-colors disabled:opacity-50"
-              >
-                Back to Find Match
-              </button>
-            </div>
-          )}
+                >
+                  Back to Find Match
+                </button>
+              </div>
+            )}
+          </div>
+
           {match.status === "finished" && rematchInvitation && (
             <div className="flex flex-col items-center gap-3 rounded-xl border border-cyan-500/30 bg-gray-900 p-5">
               <p className="font-semibold text-cyan-400">
