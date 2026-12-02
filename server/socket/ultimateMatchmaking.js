@@ -55,7 +55,13 @@ const createAndStartUltimateRematch = async (io, players) => {
   activeUltimateGames.set(roomId, game);
 
   players.forEach((player) => {
-    io.sockets.sockets.get(player.socketId)?.join(roomId);
+    const playerSocket = io.sockets.sockets.get(player.socketId);
+
+    if (!playerSocket?.connected) {
+      throw new Error("A player has disconnected before rematch started");
+    }
+
+    playerSocket.join(roomId);
   });
 
   io.to(roomId).emit("ultimate-match-found", {
