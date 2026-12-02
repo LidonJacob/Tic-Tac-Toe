@@ -108,6 +108,11 @@ const UltimateOnlineMultiPlayer = () => {
       toast.info("Your rematch request was declined");
     };
 
+    const handleRematchWaiting = ({ timeout }) => {
+      setRematchWaiting(true);
+      setRematchCountdown(timeout || 15);
+    };
+
     const handleGameUpdated = (gameState) => {
       setMatch((currentMatch) =>
         currentMatch ? { ...currentMatch, ...gameState } : currentMatch,
@@ -149,6 +154,7 @@ const UltimateOnlineMultiPlayer = () => {
 
     socket.on("ultimate-rematch-expired", handleRematchExpired);
     socket.on("ultimate-rematch-rejected", handleRematchRejected);
+    socket.on("ultimate-rematch-waiting", handleRematchWaiting);
     socket.on("ultimate-game-updated", handleGameUpdated);
 
     socket.on("ultimate-game-forfeited", handleGameForfeited);
@@ -194,19 +200,21 @@ const UltimateOnlineMultiPlayer = () => {
       socket.off("ultimate-rematch-invitation", handleRematchInvitation);
       socket.off("ultimate-rematch-expired", handleRematchExpired);
       socket.off("ultimate-rematch-rejected", handleRematchRejected);
+      socket.off("ultimate-rematch-waiting", handleRematchWaiting);
       clearTimeout(forfeitTimerRef.current);
     };
   }, [loading, user]);
 
   useEffect(() => {
-    if (!rematchInvitation || rematchCountdown <= 0) return;
+    if ((!rematchInvitation && !rematchWaiting) || rematchCountdown <= 0)
+      return;
 
     rematchTimerRef.current = setTimeout(() => {
       setRematchCountdown((current) => current - 1);
     }, 1000);
 
     return () => clearTimeout(rematchTimerRef.current);
-  }, [rematchInvitation, rematchCountdown]);
+  }, [rematchInvitation, rematchWaiting, rematchCountdown]);
 
   const makeMove = (miniBoardIndex, squareIndex) => {
     if (!match || match.status !== "active") return;
