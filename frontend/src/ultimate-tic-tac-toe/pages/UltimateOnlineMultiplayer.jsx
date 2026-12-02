@@ -188,6 +188,9 @@ const UltimateOnlineMultiPlayer = () => {
     socket.on("ultimate-rematch-expired", handleRematchExpired);
     socket.on("ultimate-rematch-rejected", handleRematchRejected);
     socket.on("ultimate-rematch-waiting", handleRematchWaiting);
+    socket.on("ultimate-rematch-opponent-offline", handleRematchOpponentOffline);
+    socket.on("ultimate-rematch-requester-offline", handleRematchRequesterOffline);
+    socket.on("ultimate-rematch-error", handleRematchError);
     socket.on("ultimate-game-updated", handleGameUpdated);
 
     socket.on("ultimate-game-forfeited", handleGameForfeited);
@@ -234,6 +237,9 @@ const UltimateOnlineMultiPlayer = () => {
       socket.off("ultimate-rematch-expired", handleRematchExpired);
       socket.off("ultimate-rematch-rejected", handleRematchRejected);
       socket.off("ultimate-rematch-waiting", handleRematchWaiting);
+      socket.off("ultimate-rematch-opponent-offline", handleRematchOpponentOffline);
+      socket.off("ultimate-rematch-requester-offline", handleRematchRequesterOffline);
+      socket.off("ultimate-rematch-error", handleRematchError);
       clearTimeout(forfeitTimerRef.current);
     };
   }, [loading, user]);
