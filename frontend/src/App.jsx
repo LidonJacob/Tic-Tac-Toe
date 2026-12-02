@@ -17,6 +17,7 @@ import UltimateDifficulty from "./ultimate-tic-tac-toe/pages/UltimateDifficulty"
 import UltimateGameAI from "./ultimate-tic-tac-toe/pages/UltimateGameAI";
 import UltimateOnlineMultiPlayer from "./ultimate-tic-tac-toe/pages/UltimateOnlineMultiplayer";
 import Play from "./pages/Play";
+import UltimatePurchase from "./ultimate-tic-tac-toe/pages/UltimatePurchase";
 
 function App() {
   return (
@@ -38,6 +39,7 @@ function App() {
         <Route path="/ultimate-game-ai" element={<UltimateGameAI />} />
         <Route path="/ultimate-game-online" element={<UltimateOnlineMultiPlayer />} />
         <Route path="/play" element={<Play />} />
+        <Route path="/ultimate-purchase" element={<UltimatePurchase />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
