@@ -137,7 +137,7 @@ export const handleUltimateRematchRequest = async (io, socket, roomId) => {
   });
 };
 
-export const handleUltimateRematchResponse = (io, socket, data) => {
+export const handleUltimateRematchResponse = async (io, socket, data) => {
   const { roomId, accepted } = data || {};
   const userId = socket.user?._id?.toString();
 
@@ -161,6 +161,20 @@ export const handleUltimateRematchResponse = (io, socket, data) => {
   }
 
   pendingUltimateRematches.delete(roomId);
+
+  if (!accepted) return;
+
+  const previousGame = await UltimateGame.findOne({
+    roomId,
+    status: "finished",
+    "players.user": request.requesterId,
+  });
+
+  if (!previousGame) {
+    io.to(request.requesterSocketId).emit("ultimate-rematch-error");
+    socket.emit("ultimate-rematch-error");
+    return;
+  }
 
   io.to(request.requesterSocketId).emit(
     accepted ? "ultimate-rematch-accepted" : "ultimate-rematch-rejected",
