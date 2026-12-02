@@ -1,8 +1,17 @@
 import crypto from "crypto";
+import UltimatePurchase from "../models/ultimateTicTacToe/UltimatePurchase.js";
 
 export const initializeUltimatePayment = async (req, res) => {
+  let purchase;
   try {
     const reference = `ultimate_${crypto.randomUUID()}`;
+
+    purchase = await UltimatePurchase.create({
+      user: req.user._id,
+      reference,
+      amount: 10000,
+      currency: "KES",
+    });
 
     const response = await fetch(
       "https://api.paystack.co/transaction/initialize",
@@ -24,6 +33,7 @@ export const initializeUltimatePayment = async (req, res) => {
     const data = await response.json();
 
     if (!response.ok || !data.status) {
+      await purchase.updateOne({ status: "failed" });
       return res
         .status(400)
         .json({ message: data.message || "unable to initialize payment" });
