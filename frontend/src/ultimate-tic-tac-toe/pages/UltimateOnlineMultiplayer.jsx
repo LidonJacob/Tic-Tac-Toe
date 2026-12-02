@@ -3,9 +3,11 @@ import { socket } from "../../socket/socket";
 import { useAuth } from "../../context/useAuth";
 import UltimateGameBoard from "../components/UltimateGameBoard";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 const UltimateOnlineMultiPlayer = () => {
   const { user, loading } = useAuth();
+  const navigate = useNavigate();
 
   const [connectionStatus, setConnectionStatus] = useState("disconnected");
   const [isSearching, setIsSearching] = useState(false);
@@ -15,6 +17,7 @@ const UltimateOnlineMultiPlayer = () => {
   const [rematchInvitation, setRematchInvitation] = useState(false);
   const [rematchWaiting, setRematchWaiting] = useState(false);
   const [rematchCountdown, setRematchCountdown] = useState(15);
+  const [isForfeit, setIsForfeit] = useState(false);
 
   const currentUserId = user?._id || user?.id;
 
@@ -35,6 +38,14 @@ const UltimateOnlineMultiPlayer = () => {
 
     socket.emit("respond-ultimate-rematch", { roomId: match.roomId, accepted });
     setRematchInvitation(false);
+  };
+
+  const goBackHome = () => {
+    setMatch(null);
+    setIsSearching(false);
+    setRematchInvitation(false);
+    setRematchWaiting(false);
+    setRematchCountdown(15);
   };
 
   const leaveMatch = () => {
@@ -75,6 +86,7 @@ const UltimateOnlineMultiPlayer = () => {
       setRematchInvitation(false);
       setRematchWaiting(false);
       setRematchCountdown(15);
+      setIsForfeit(false);
     };
 
     const handleNewMatch = (matchData) => {
@@ -129,6 +141,7 @@ const UltimateOnlineMultiPlayer = () => {
           : currentMatch,
       );
       toast.info(`player ${winner} wins by forfeit`);
+      setIsForfeit(true);
       forfeitTimerRef.current = setTimeout(() => {
         setMatch(null);
       }, 5000);
