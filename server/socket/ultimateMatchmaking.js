@@ -162,6 +162,12 @@ export const handleUltimateRematchResponse = async (io, socket, data) => {
 
   pendingUltimateRematches.delete(roomId);
 
+  io.to(request.requesterSocketId).emit(
+    accepted ? "ultimate-rematch-accepted" : "ultimate-rematch-rejected",
+  );
+
+  socket.emit("ultimate-rematch-response-sent", { accepted });
+
   if (!accepted) return;
 
   const previousGame = await UltimateGame.findOne({
@@ -176,11 +182,12 @@ export const handleUltimateRematchResponse = async (io, socket, data) => {
     return;
   }
 
-  io.to(request.requesterSocketId).emit(
-    accepted ? "ultimate-rematch-accepted" : "ultimate-rematch-rejected",
-  );
+  const requesterSocket = io.sockets.sockets.get(request.requesterSocketId);
 
-  socket.emit("ultimate-rematch-response-sent", { accepted });
+  if (!requesterSocket?.connected) {
+    socket.emit("ultimate-rematch-requester-offline");
+    return;
+  }
 };
 
 export const handleUltimateMatchMaking = async (io, socket) => {
