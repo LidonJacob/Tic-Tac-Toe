@@ -293,6 +293,16 @@ const UltimateOnlineMultiPlayer = () => {
           Checking authentication...
         </p>
       )}
+      {!isSearching && !match && (
+        <div className="text-center space-y-2">
+          <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
+            Ultimate Online
+          </h1>
+          <p className="text-gray-400">
+            Challenge another player in Ultimate Tic-Tac-Toe.
+          </p>
+        </div>
+      )}
 
       {!loading && !user && (
         <div className="flex flex-col items-center gap-4">
@@ -316,17 +326,6 @@ const UltimateOnlineMultiPlayer = () => {
       )}
 
       {!loading && user && !isSearching && !match && (
-        <div className="text-center space-y-2">
-          <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
-            Ultimate Online
-          </h1>
-          <p className="text-gray-400">
-            Challenge another player in Ultimate Tic-Tac-Toe.
-          </p>
-        </div>
-      )}
-
-      {!isSearching && !match && (
         <button
           onClick={findMatch}
           className="px-6 py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400
