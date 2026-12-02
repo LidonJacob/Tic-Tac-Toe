@@ -188,8 +188,14 @@ const UltimateOnlineMultiPlayer = () => {
     socket.on("ultimate-rematch-expired", handleRematchExpired);
     socket.on("ultimate-rematch-rejected", handleRematchRejected);
     socket.on("ultimate-rematch-waiting", handleRematchWaiting);
-    socket.on("ultimate-rematch-opponent-offline", handleRematchOpponentOffline);
-    socket.on("ultimate-rematch-requester-offline", handleRematchRequesterOffline);
+    socket.on(
+      "ultimate-rematch-opponent-offline",
+      handleRematchOpponentOffline,
+    );
+    socket.on(
+      "ultimate-rematch-requester-offline",
+      handleRematchRequesterOffline,
+    );
     socket.on("ultimate-rematch-error", handleRematchError);
     socket.on("ultimate-game-updated", handleGameUpdated);
 
@@ -237,8 +243,14 @@ const UltimateOnlineMultiPlayer = () => {
       socket.off("ultimate-rematch-expired", handleRematchExpired);
       socket.off("ultimate-rematch-rejected", handleRematchRejected);
       socket.off("ultimate-rematch-waiting", handleRematchWaiting);
-      socket.off("ultimate-rematch-opponent-offline", handleRematchOpponentOffline);
-      socket.off("ultimate-rematch-requester-offline", handleRematchRequesterOffline);
+      socket.off(
+        "ultimate-rematch-opponent-offline",
+        handleRematchOpponentOffline,
+      );
+      socket.off(
+        "ultimate-rematch-requester-offline",
+        handleRematchRequesterOffline,
+      );
       socket.off("ultimate-rematch-error", handleRematchError);
       clearTimeout(forfeitTimerRef.current);
     };
@@ -380,15 +392,16 @@ const UltimateOnlineMultiPlayer = () => {
               </button>
 
               <button
+              disabled={rematchInvitation || rematchWaiting}
                 onClick={goBackHome}
                 className="px-5 py-2 rounded-lg bg-gray-700 hover:bg-gray-600
-        text-white font-semibold transition-colors"
+        text-white font-semibold transition-colors disabled:opacity-50"
               >
                 Back to Find Match
               </button>
             </div>
           )}
-          {rematchInvitation && (
+          {match.status === "finished" && rematchInvitation && (
             <div className="flex flex-col items-center gap-3 rounded-xl border border-cyan-500/30 bg-gray-900 p-5">
               <p className="font-semibold text-cyan-400">
                 Your opponent wants a rematch!

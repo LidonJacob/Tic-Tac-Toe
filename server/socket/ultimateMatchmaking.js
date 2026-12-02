@@ -37,6 +37,16 @@ const createAndStartUltimateRematch = async (io, players) => {
   const roomId = randomUUID();
   const game = createInitialUltimateGame(roomId, players);
 
+  const playerSockets = players.map((player) => {
+    const playerSocket = io.sockets.sockets.get(player.socketId);
+
+    if (!playerSocket?.connected) {
+      throw new Error("A player has disconnected before rematch started");
+    }
+
+    return playerSocket;
+  });
+
   await UltimateGame.create({
     roomId,
     players: players.map(({ userId, symbol }) => ({
