@@ -63,6 +63,10 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    hasUltimateAccess: {
+      type: Boolean,
+      default: false,
+    },
     password: {
       type: String,
       required: false,
