@@ -188,6 +188,26 @@ export const handleUltimateRematchResponse = async (io, socket, data) => {
     socket.emit("ultimate-rematch-requester-offline");
     return;
   }
+
+  const players = previousGame.players.map((player) => {
+    const playerId = player.user.toString();
+
+    return {
+      userId: playerId,
+      socketId:
+        playerId === request.requesterId ? requesterSocket.id : socket.id,
+      symbol: player.symbol,
+    };
+  });
+
+  try {
+    await createAndStartUltimateRematch(io, players);
+  } catch (error) {
+    console.error("failed to start ultimate rematch", error);
+
+    io.to(requesterSocket.id).emit("ultimate-rematch-error");
+    socket.emit("ultimate-rematch-error");
+  }
 };
 
 export const handleUltimateMatchMaking = async (io, socket) => {
