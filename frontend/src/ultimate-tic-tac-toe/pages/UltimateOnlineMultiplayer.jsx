@@ -3,6 +3,7 @@ import { socket } from "../../socket/socket";
 import { useAuth } from "../../context/useAuth";
 import UltimateGameBoard from "../components/UltimateGameBoard";
 import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
 
 const UltimateOnlineMultiPlayer = () => {
   const { user, loading } = useAuth();
@@ -294,9 +295,19 @@ const UltimateOnlineMultiPlayer = () => {
       )}
 
       {!loading && !user && (
-        <p className="text-red-400 font-semibold">
-          Please log in to play online.
-        </p>
+        <div className="flex flex-col items-center gap-4">
+          <p className="text-red-400 font-semibold">
+            Please log in to play online.
+          </p>
+
+          <Link
+            to="/account"
+            className="px-6 py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400
+        text-gray-950 font-bold transition-colors"
+          >
+            Go to Login
+          </Link>
+        </div>
       )}
       {!loading && user && connectionStatus === "disconnected" && (
         <p className="text-cyan-400 font-semibold animate-pulse">
@@ -304,7 +315,7 @@ const UltimateOnlineMultiPlayer = () => {
         </p>
       )}
 
-      {!isSearching && !match && (
+      {!loading && user && !isSearching && !match && (
         <div className="text-center space-y-2">
           <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
             Ultimate Online
@@ -380,7 +391,7 @@ const UltimateOnlineMultiPlayer = () => {
               </button>
             )}
             {match.status === "finished" && !isForfeit && (
-              <div className="flex flex-wrap justify-center gap-3">
+              <div className="flex flex-col items-center gap-3">
                 <button
                   onClick={requestRematch}
                   disabled={rematchWaiting || rematchInvitation}
