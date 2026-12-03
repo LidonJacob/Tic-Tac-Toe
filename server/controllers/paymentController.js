@@ -126,12 +126,12 @@ export const verifyUltimatePayment = async (req, res) => {
     }
 
     if (
-      (data.data.amount !== 10000 ||
+      data.data.amount !== 10000 ||
         data.data.currency !== "KES" ||
         data.data.reference !== reference ||
       data.data.metadata?.product !== "ultimate-tic-tac-toe" ||
         data.data.metadata?.userId !== req.user._id.toString() ||
-        data.data.metadata?.purchaseId !== purchase._id.toString())
+        data.data.metadata?.purchaseId !== purchase._id.toString()
     ) {
       return res.status(400).json({
         message: "Paymennt details do not match",
