@@ -1,10 +1,12 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import api from "../../services/api";
 import { toast } from "react-toastify";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/useAuth";
 
+
 const UltimatePurchase = () => {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { setUser } = useAuth();
   const reference = searchParams.get("reference");
@@ -56,6 +58,12 @@ const UltimatePurchase = () => {
       setIsVerifying(false);
     }
   }, [reference, setUser]);
+
+  const handleRetryVerification = () => {
+    verificationStarted.current = true;
+    setIsVerifying(true);
+    handleVerifyPayment();
+  };
 
   useEffect(() => {
     if (!reference || verificationStarted.current) return;
@@ -121,13 +129,45 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
                 No recurring subscriptions
               </li>
             </ul>
+            {isPurchaseSuccessfull && (
+              <div
+                className="mt-4 rounded-lg border border-cyan-500/30
+              bg-cyan-500/10 p-3"
+              >
+                <p className="font-semibold text-cyan-400">
+                  Premium Unlocked Successfully!
+                </p>
+                <p className="mt-1 text-sm text-gray-300">
+                  You Now Have access to Ultimate Tic-Tac-Toe
+                </p>
+              </div>
+            )}
+            {isPurchaseSuccessfull && (
+              <button
+                onClick={() => navigate("/ultimate-game-home")}
+                className="mt-3 w-full rounded-lg bg-cyan-500 py-2.5
+    font-bold text-gray-950 hover:bg-cyan-400
+    transition-colors"
+              >
+                Play Ultimate Tic-Tac-Toe
+              </button>
+            )}
           </div>
           {isVerifying && (
-            <p clasName="mt-3 text-sm text-cyan-400">
+            <p className="mt-3 text-sm text-cyan-400">
               Verifying Your Payment. Please Wait...
             </p>
           )}
-          {!isPurchaseSuccessfull && (
+          {reference && !isVerifying && !isPurchaseSuccessfull && (
+            <button
+              onClick={handleRetryVerification}
+              className="mt-4 w-full rounded-lg bg-cyan-500 py-2.5 font-semibold
+            text-cyan-500/10 transition-colors"
+            >
+              Retry Payment Verification
+            </button>
+          )}
+          {!reference && !isPurchaseSuccessfull && (
             <button
               onClick={handlePurchase}
               disabled={isLoading}
