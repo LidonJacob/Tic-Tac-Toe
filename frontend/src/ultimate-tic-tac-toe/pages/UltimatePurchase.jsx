@@ -1,4 +1,26 @@
+import { useState } from "react";
+import api from "../../services/api";
+import { toast } from "react-toastify";
+
 const UltimatePurchase = () => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handlePurchase = async () => {
+    setIsLoading(true);
+
+    try {
+      const response = await api.post("/payyments/ultimate/initialize");
+
+      window.location.href = response.data.authorizationUrl;
+    } catch (error) {
+      console.error("payment Initialization error:", error);
+
+      toast.error(error.response?.data?.message || "Unable to initialize payment. Please try again.");
+
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div
       className="h-[calc(100dvh-60px)] w-full bg-gray-950
@@ -58,12 +80,16 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
             </ul>
           </div>
           <button
+            onClick={handlePurchase}
+            disabled={isLoading}
             className="mt-4 w-full rounded-lg bg-cyan-500 py-2.5
   font-bold text-gray-950 hover:bg-cyan-400
   hover:shadow-lg hover:shadow-cyan-500/20
-  transition-all duration-200"
+  transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            Unlock Premium – KES 100
+            {isLoading
+              ? "Redirecting to Paystack..."
+              : "Unlock Premium - KES 100"}
           </button>
         </div>
       </div>

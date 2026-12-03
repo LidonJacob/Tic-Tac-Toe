@@ -26,6 +26,7 @@ export const initializeUltimatePayment = async (req, res) => {
           amount: 10000,
           currency: "KES",
           reference,
+          callback_url:`${process.env.CLIENT_URL}`
         }),
       },
     );
