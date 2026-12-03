@@ -6,6 +6,12 @@ import mongoose from "mongoose";
 export const initializeUltimatePayment = async (req, res) => {
   let purchase;
   try {
+    if (req.user.hasUltimateAccess) {
+      return res.status(409).json({
+        message: "Ultimate Tic-Tac-Toe is already unlocked",
+      });
+    }
+
     const reference = `ultimate_${crypto.randomUUID()}`;
 
     purchase = await UltimatePurchase.create({
@@ -29,6 +35,11 @@ export const initializeUltimatePayment = async (req, res) => {
           currency: "KES",
           reference,
           callback_url: `${process.env.CLIENT_URL}/ultimate-purchase`,
+          metadata: {
+            product: "ultimate-tic-tac-toe",
+            userId: req.user._id.toString(),
+            purchaseId: purchase._id.toString(),
+          },
         }),
       },
     );
@@ -115,9 +126,12 @@ export const verifyUltimatePayment = async (req, res) => {
     }
 
     if (
-      data.data.amount !== 10000 ||
-      data.data.currency !== "KES" ||
-      data.data.reference !== reference
+      (data.data.amount !== 10000 ||
+        data.data.currency !== "KES" ||
+        data.data.reference !== reference,
+      data.data.metadata.product !== "ultimate-tic-tac-toe" ||
+        data.data.metadata.userId !== req.user._id.toString() ||
+        data.data.metadata.purchaseId !== purchase._id.toString())
     ) {
       return res.status(400).json({
         message: "Paymennt details do not match",

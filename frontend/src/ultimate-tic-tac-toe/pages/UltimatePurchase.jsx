@@ -4,7 +4,6 @@ import { toast } from "react-toastify";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/useAuth";
 
-
 const UltimatePurchase = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -162,7 +161,7 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
             <button
               onClick={handleRetryVerification}
               className="mt-4 w-full rounded-lg bg-cyan-500 py-2.5 font-semibold
-            text-cyan-500/10 transition-colors"
+            text-gray-950 transition-colors"
             >
               Retry Payment Verification
             </button>
