@@ -147,7 +147,7 @@ export const verifyUltimatePayment = async (req, res) => {
         );
 
         if (!updatedPurchase) {
-          throw new Error("Purchase has already been processed");
+          throw new Error("PURCHASE_ALREADY_PROCESSED");
         }
 
         const updatedUser = await User.updateOne(
@@ -163,6 +163,10 @@ export const verifyUltimatePayment = async (req, res) => {
     } finally {
       await session.endSession();
     }
+    return res.status(200).json({
+      message: "Ultimate Tic-Tac-Toe unlocked successfully",
+      hasUltimateAccess: true,
+    });
   } catch (error) {
     console.error("payment verification error:", error.message);
 
