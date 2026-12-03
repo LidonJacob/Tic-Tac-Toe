@@ -47,7 +47,7 @@ io.on("connection", (socket) => {
     if (socket.user?.hasUltimateAccess) return true;
 
     socket.emit("ultimate-access-required", {
-      message: "ultimate Tic-Tac-Toe requires premium access",
+      message: "Ultimate Tic-Tac-Toe requires premium access",
     });
     return false;
   };
