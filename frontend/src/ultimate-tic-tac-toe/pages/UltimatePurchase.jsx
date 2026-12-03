@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import api from "../../services/api";
 import { toast } from "react-toastify";
 import { useSearchParams } from "react-router-dom";
@@ -8,6 +8,7 @@ const UltimatePurchase = () => {
   const [searchParams] = useSearchParams();
   const { setUser } = useAuth();
   const reference = searchParams.get("reference");
+  const verificationStarted = useRef(false);
 
   const [isLoading, setIsLoading] = useState(false);
   const [isVerifying, setIsVerifying] = useState(Boolean(reference));
@@ -57,9 +58,10 @@ const UltimatePurchase = () => {
   }, [reference, setUser]);
 
   useEffect(() => {
-    if (reference) {
-      handleVerifyPayment();
-    }
+    if (!reference || verificationStarted.current) return;
+
+    verificationStarted.current = true;
+    handleVerifyPayment();
   }, [handleVerifyPayment, reference]);
 
   return (
@@ -126,18 +128,18 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
             </p>
           )}
           {!isPurchaseSuccessfull && (
-          <button
-            onClick={handlePurchase}
-            disabled={isLoading}
-            className="mt-4 w-full rounded-lg bg-cyan-500 py-2.5
+            <button
+              onClick={handlePurchase}
+              disabled={isLoading}
+              className="mt-4 w-full rounded-lg bg-cyan-500 py-2.5
   font-bold text-gray-950 hover:bg-cyan-400
   hover:shadow-lg hover:shadow-cyan-500/20
   transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            {isLoading
-              ? "Redirecting to Paystack..."
-              : "Unlock Premium - KES 100"}
-          </button>
+            >
+              {isLoading
+                ? "Redirecting to Paystack..."
+                : "Unlock Premium - KES 100"}
+            </button>
           )}
         </div>
       </div>
