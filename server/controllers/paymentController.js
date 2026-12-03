@@ -56,6 +56,7 @@ export const initializeUltimatePayment = async (req, res) => {
 };
 
 export const verifyUltimatePayment = async (req, res) => {
+  let purchase;
   try {
     const { reference } = req.body;
 
@@ -65,7 +66,7 @@ export const verifyUltimatePayment = async (req, res) => {
       });
     }
 
-    const purchase = await UltimatePurchase.findOne({
+    purchase = await UltimatePurchase.findOne({
       reference,
       user: req.user._id,
     });
@@ -168,8 +169,8 @@ export const verifyUltimatePayment = async (req, res) => {
       hasUltimateAccess: true,
     });
   } catch (error) {
-    if (error.message === "PURCHASE_ALREADY_PROCESSED") {
-      const latestPurchase = await UltimatePurchase.findById(purchase._id);
+    if (error.message === "PURCHASE_ALREADY_PROCESSED" && purchase) {
+      const latestPurchase = await UltimatePurchase.findById(purchase?._id);
 
       if (latestPurchase?.status === "success") {
         return res.status(200).json({
@@ -177,7 +178,7 @@ export const verifyUltimatePayment = async (req, res) => {
           hasUltimateAccess: true,
         });
       }
-      
+
       return res.status(409).json({
         message: "This purchase has already been processed",
       });
