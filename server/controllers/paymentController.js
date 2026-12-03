@@ -1,5 +1,7 @@
 import crypto from "crypto";
 import UltimatePurchase from "../models/ultimateTicTacToe/UltimatePurchase.js";
+import User from "../models/User.js";
+import mongoose from "mongoose";
 
 export const initializeUltimatePayment = async (req, res) => {
   let purchase;
@@ -26,7 +28,7 @@ export const initializeUltimatePayment = async (req, res) => {
           amount: 10000,
           currency: "KES",
           reference,
-          callback_url:`${process.env.CLIENT_URL}`
+          callback_url: `${process.env.CLIENT_URL}`,
         }),
       },
     );
@@ -49,6 +51,82 @@ export const initializeUltimatePayment = async (req, res) => {
 
     return res.status(500).json({
       message: "unable to initialize payment",
+    });
+  }
+};
+
+export const verifyUltimatePayment = async (req, res) => {
+  try {
+    const { reference } = req.body;
+
+    if (!reference) {
+      return res.status(400).json({
+        message: "Payment reference is required",
+      });
+    }
+
+    const purchase = await UltimatePurchase.findOne({
+      reference,
+      user: req.user._id,
+    });
+
+    if (!purchase) {
+      return res.status(400).json({
+        message: "Payment not found",
+      });
+    }
+
+    if (purchase.status === "success") {
+      return res.status(200).json({
+        message: "Payment already verified",
+        hasUltimateAccess: true,
+      });
+    }
+
+    if (purchase.status !== "pending") {
+      return res.status(400).json({
+        message: "This payment cannot be verified",
+      });
+    }
+
+    const response = await fetch(
+      "https://api.paystack.co/transaction/verify/${reference}",
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+          "Content-Type": "application/json",
+        },
+      },
+    );
+    const data = await response.json();
+
+    if (!response.ok || !data.status) {
+      return res
+        .status(400)
+        .json({ message: data.message || "Payment verification failed" });
+    }
+
+    if (data.data.status !== "success") {
+      return res.status(400).json({
+        message: "Payment was not successfull",
+      });
+    }
+
+    if (
+      data.data.amount !== 10000 ||
+      data.data.currency !== "KES" ||
+      data.data.reference !== reference
+    ) {
+      return res.status(400).json({
+        message: "Paymennt details do not match",
+      });
+    }
+  } catch (error) {
+    console.error("payment verification error:", error.message);
+
+    return res.status(500).json({
+      message: "unable to verify payment",
     });
   }
 };

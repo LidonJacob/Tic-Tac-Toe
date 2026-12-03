@@ -9,7 +9,7 @@ const UltimatePurchase = () => {
     setIsLoading(true);
 
     try {
-      const response = await api.post("/payyments/ultimate/initialize");
+      const response = await api.post("/payments/ultimate/initialize");
 
       window.location.href = response.data.authorizationUrl;
     } catch (error) {
