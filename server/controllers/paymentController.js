@@ -168,6 +168,20 @@ export const verifyUltimatePayment = async (req, res) => {
       hasUltimateAccess: true,
     });
   } catch (error) {
+    if (error.message === "PURCHASE_ALREADY_PROCESSED") {
+      const latestPurchase = await UltimatePurchase.findById(purchase._id);
+
+      if (latestPurchase?.status === "success") {
+        return res.status(200).json({
+          message: "Payment already verified",
+          hasUltimateAccess: true,
+        });
+      }
+      
+      return res.status(409).json({
+        message: "This purchase has already been processed",
+      });
+    }
     console.error("payment verification error:", error.message);
 
     return res.status(500).json({
