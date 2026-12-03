@@ -1,10 +1,10 @@
 const UltimatePurchase = () => {
   return (
     <div
-      className="min-h-[calc(100dvh-60px)] w-full bg-gray-950
-text-white flex flex-col items-center justify-start px-4 py-10"
+      className="h-[calc(100dvh-60px)] w-full bg-gray-950
+text-white flex flex-col items-center justify-start px-4 py-5 overflow-hidden"
     >
-      <div className="max-w-2xl text-center space-y-4 mb-10">
+      <div className="max-w-2xl text-center space-y-2 mb-5">
         <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
           Unlock Ultimate Tic-Tac-Toe
         </h1>
@@ -15,9 +15,9 @@ text-white flex flex-col items-center justify-start px-4 py-10"
       </div>
       <div
         className="w-full max-w-md rounded-2xl border border-cyan-500/30
-bg-gray-900 p-6 sm:p-8 shadow-xl shadow-cyan-500/5"
+bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
       >
-        <div className="text-center space-y-3">
+        <div className="text-center space-y-2">
           <h2 className="text-xl font-semibold text-white">
             Ultimate Tic-Tac-Toe Premium
           </h2>
@@ -26,16 +26,16 @@ bg-gray-900 p-6 sm:p-8 shadow-xl shadow-cyan-500/5"
             One payment. Unlimited access.
           </p>
 
-          <div className="py-4">
+          <div className="py-1">
             <span className="text-4xl sm:text-5xl font-bold text-cyan-400">
               KES 100
             </span>
             <p className="text-gray-500 text-sm mt-2">One-time payment</p>
           </div>
-          <div className="border-t border-gray-800 pt-5 mt-2 space-y-4">
+          <div className="border-t border-gray-800 pt-3 mt-1 space-y-2">
             <h3 className="text-white font-semibold">What you'll get</h3>
 
-            <ul className="space-y-3 text-gray-300 text-sm">
+            <ul className="space-y-1.5 text-gray-300 text-sm">
               <li className="flex items-center gap-3">
                 <span className="text-cyan-400">✓</span>
                 Permanent access to Ultimate Tic-Tac-Toe
@@ -57,6 +57,14 @@ bg-gray-900 p-6 sm:p-8 shadow-xl shadow-cyan-500/5"
               </li>
             </ul>
           </div>
+          <button
+            className="mt-4 w-full rounded-lg bg-cyan-500 py-2.5
+  font-bold text-gray-950 hover:bg-cyan-400
+  hover:shadow-lg hover:shadow-cyan-500/20
+  transition-all duration-200"
+          >
+            Unlock Premium – KES 100
+          </button>
         </div>
       </div>
     </div>
