@@ -2,14 +2,16 @@ import { useState, useEffect, useCallback } from "react";
 import api from "../../services/api";
 import { toast } from "react-toastify";
 import { useSearchParams } from "react-router-dom";
+import { useAuth } from "../../context/useAuth";
 
 const UltimatePurchase = () => {
-  const [isLoading, setIsLoading] = useState(false);
-  const [isVerifying, setIsVerifying] = useState(false);
-
   const [searchParams] = useSearchParams();
-
+  const { setUser } = useAuth();
   const reference = searchParams.get("reference");
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(Boolean(reference));
+  const [isPurchaseSuccessfull, setIsPurchaseSuccessfull] = useState(false);
 
   const handlePurchase = async () => {
     setIsLoading(true);
@@ -31,14 +33,19 @@ const UltimatePurchase = () => {
   };
 
   const handleVerifyPayment = useCallback(async () => {
-    setIsVerifying(true);
-
     try {
       const response = await api.post("/payments/ultimate/verify", {
         reference,
       });
 
       toast.success(response.data.message);
+
+      setUser((currentUser) => ({
+        ...currentUser,
+        hasUltimateAccess: response.data.hasUltimateAccess,
+      }));
+
+      setIsPurchaseSuccessfull(true);
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
@@ -47,10 +54,10 @@ const UltimatePurchase = () => {
     } finally {
       setIsVerifying(false);
     }
-  }, [reference]);
+  }, [reference, setUser]);
 
-  useEffect(()=> {
-    if(reference) {
+  useEffect(() => {
+    if (reference) {
       handleVerifyPayment();
     }
   }, [handleVerifyPayment, reference]);
@@ -113,6 +120,12 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
               </li>
             </ul>
           </div>
+          {isVerifying && (
+            <p clasName="mt-3 text-sm text-cyan-400">
+              Verifying Your Payment. Please Wait...
+            </p>
+          )}
+          {!isPurchaseSuccessfull && (
           <button
             onClick={handlePurchase}
             disabled={isLoading}
@@ -125,6 +138,7 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
               ? "Redirecting to Paystack..."
               : "Unlock Premium - KES 100"}
           </button>
+          )}
         </div>
       </div>
     </div>
