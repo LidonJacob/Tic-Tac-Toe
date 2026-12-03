@@ -122,6 +122,47 @@ export const verifyUltimatePayment = async (req, res) => {
         message: "Paymennt details do not match",
       });
     }
+
+    const session = await mongoose.startSession();
+
+    try {
+      await session.withTransaction(async () => {
+        const updatedPurchase = await UltimatePurchase.findOneAndUpdate(
+          //which purchase
+          {
+            _id: purchase._id,
+            status: "pending",
+          },
+          //what to update
+          {
+            status: "success",
+            paystackTransactionId: data.data.id,
+            verifiedAt: new Date(),
+          },
+          //options. new returns the updated document. session makes the operation part of our transcation
+          {
+            new: true,
+            session,
+          },
+        );
+
+        if (!updatedPurchase) {
+          throw new Error("Purchase has already been processed");
+        }
+
+        const updatedUser = await User.updateOne(
+          { _id: req.user._id },
+          { hasUltimateAccess: true },
+          { session },
+        );
+
+        if (updatedUser.matchedCount === 0) {
+          throw new Error("User account not found");
+        }
+      });
+    } finally {
+      await session.endSession();
+    }
   } catch (error) {
     console.error("payment verification error:", error.message);
 
