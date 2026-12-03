@@ -43,6 +43,14 @@ const io = new Server(httpServer, {
 io.use(socketAuth);
 
 io.on("connection", (socket) => {
+  const requireUltimateAccess = () => {
+    if (socket.user?.hasUltimateAccess) return true;
+
+    socket.emit("ultimate-access-required", {
+      message: "ultimate Tic-Tac-Toe requires premium access",
+    });
+    return false;
+  };
   handlePlayerReconnect(io, socket);
 
   socket.on("cancel-ultimate-match", () => {
@@ -54,6 +62,7 @@ io.on("connection", (socket) => {
   });
 
   socket.on("find-ultimate-match", () => {
+    if (!requireUltimateAccess()) return;
     handleUltimateMatchMaking(io, socket);
   });
 
@@ -62,10 +71,12 @@ io.on("connection", (socket) => {
   });
 
   socket.on("rejoin-ultimate-game", () => {
+    if (!requireUltimateAccess()) return;
     handleUltimateGameRejoin(io, socket);
   });
 
   socket.on("make-ultimate-move", (moveData) => {
+    if (!requireUltimateAccess()) return;
     handleUltimateMove(io, socket, moveData);
   });
 
@@ -87,12 +98,14 @@ io.on("connection", (socket) => {
   });
 
   socket.on("request-ultimate-rematch", (data) => {
+    if (!requireUltimateAccess()) return;
     if (!data || typeof data !== "object" || Array.isArray(data)) return;
 
     handleUltimateRematchRequest(io, socket, data.roomId);
   });
 
   socket.on("respond-ultimate-rematch", (data) => {
+    if (!requireUltimateAccess()) return;
     if (!data || typeof data !== "object" || Array.isArray(data)) return;
 
     handleUltimateRematchResponse(io, socket, data);

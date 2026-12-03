@@ -4,10 +4,11 @@ import {
   saveUltimateGameHistory,
 } from "../../controllers/ultimateTicTacToe/ultimateGameHistoryController.js";
 import { protect } from "../../middleware/authMiddleware.js";
+import { requireUltimateAccess } from "../../middleware/ultimateAccessMiddleware.js";
 
 const router = express.Router();
 
-router.get("/", protect, getUltimateGameHistory);
-router.post("/", protect, saveUltimateGameHistory);
+router.get("/", protect, requireUltimateAccess, getUltimateGameHistory);
+router.post("/", protect, requireUltimateAccess, saveUltimateGameHistory);
 
 export default router;
