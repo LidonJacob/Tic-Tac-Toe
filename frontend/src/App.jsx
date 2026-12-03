@@ -36,7 +36,7 @@ function App() {
         <Route
           path="/ultimate-game-home"
           element={
-            <ProtectedRoute requireUltimateAccess>
+            <ProtectedRoute requiredUltimateAccess>
               <UltimateGameHome />
             </ProtectedRoute>
           }
@@ -44,7 +44,7 @@ function App() {
         <Route
           path="/ultimate-game"
           element={
-            <ProtectedRoute requireUltimateAccess>
+            <ProtectedRoute requiredUltimateAccess>
               <UltimateGame />
             </ProtectedRoute>
           }
@@ -52,7 +52,7 @@ function App() {
         <Route
           path="/ultimate-game-modes"
           element={
-            <ProtectedRoute requireUltimateAccess>
+            <ProtectedRoute requiredUltimateAccess>
               <UltimateGameModes />
             </ProtectedRoute>
           }
@@ -60,7 +60,7 @@ function App() {
         <Route
           path="/ultimate-game-difficulty"
           element={
-            <ProtectedRoute requireUltimateAccess>
+            <ProtectedRoute requiredUltimateAccess>
               <UltimateDifficulty />
             </ProtectedRoute>
           }
@@ -68,7 +68,7 @@ function App() {
         <Route
           path="/ultimate-game-ai"
           element={
-            <ProtectedRoute requireUltimateAccess>
+            <ProtectedRoute requiredUltimateAccess>
               <UltimateGameAI />
             </ProtectedRoute>
           }
@@ -76,13 +76,20 @@ function App() {
         <Route
           path="/ultimate-game-online"
           element={
-            <ProtectedRoute requireUltimateAccess>
+            <ProtectedRoute requiredUltimateAccess>
               <UltimateOnlineMultiPlayer />
             </ProtectedRoute>
           }
         />
         <Route path="/play" element={<Play />} />
-        <Route path="/ultimate-purchase" element={<UltimatePurchase />} />
+        <Route
+          path="/ultimate-purchase"
+          element={
+            <ProtectedRoute>
+              <UltimatePurchase />
+            </ProtectedRoute>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>

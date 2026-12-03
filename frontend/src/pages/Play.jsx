@@ -10,7 +10,7 @@ const Play = () => {
     if (loading) return;
 
     if (!user) {
-      navigate("/account");
+      navigate("/account", { state: { from: "/play" } });
       return;
     }
 
@@ -80,8 +80,13 @@ const Play = () => {
             <h2 className="text-xl font-bold mb-2">Ultimate Tic-Tac-Toe</h2>
 
             <p className="text-gray-400 text-sm">
-              Take on a deeper strategic challenge with nine interconnected
-              boards.
+              {loading
+                ? "Checking access..."
+                : !user
+                  ? "Please log in to access this mode."
+                  : !user.hasUltimateAccess
+                    ? "Unlock this premium mode with a one-time purchase."
+                    : "Enjoy the full Ultimate Tic-Tac-Toe experience."}
             </p>
 
             <div className="mt-6 text-cyan-400 text-sm font-semibold">

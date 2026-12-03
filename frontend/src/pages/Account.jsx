@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { uploadAvatar } from "../services/cloudinary";
 import api from "../services/api";
 import { toast } from "react-toastify";
@@ -9,6 +9,8 @@ import { GoogleLogin } from "@react-oauth/google";
 
 const Account = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = location.state?.from || "/";
   const { setUser } = useAuth();
 
   const [activeTab, setActiveTab] = useState("login");
@@ -42,7 +44,7 @@ const Account = () => {
 
       toast.success(response.data.message);
       setUser(response.data.user);
-      navigate("/");
+      navigate(redirectTo, { replace: true });
     } catch (error) {
       if (error.response?.status === 429) {
         setAuthCooldown(error.response.data.retryAfter);
@@ -86,7 +88,7 @@ const Account = () => {
         });
         toast.success(response.data.message);
         setUser(response.data.user);
-        navigate("/");
+        navigate(redirectTo, { replace: true });
       }
     } catch (error) {
       if (error.response?.status === 429) {
