@@ -1,9 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import api from "../../services/api";
 import { toast } from "react-toastify";
+import { useSearchParams } from "react-router-dom";
 
 const UltimatePurchase = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(false);
+
+  const [searchParams] = useSearchParams();
+
+  const reference = searchParams.get("reference");
 
   const handlePurchase = async () => {
     setIsLoading(true);
@@ -15,11 +21,39 @@ const UltimatePurchase = () => {
     } catch (error) {
       console.error("payment Initialization error:", error);
 
-      toast.error(error.response?.data?.message || "Unable to initialize payment. Please try again.");
+      toast.error(
+        error.response?.data?.message ||
+          "Unable to initialize payment. Please try again.",
+      );
 
       setIsLoading(false);
     }
   };
+
+  const handleVerifyPayment = useCallback(async () => {
+    setIsVerifying(true);
+
+    try {
+      const response = await api.post("/payments/ultimate/verify", {
+        reference,
+      });
+
+      toast.success(response.data.message);
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message ||
+          "Unable to verify payment. Please try again.",
+      );
+    } finally {
+      setIsVerifying(false);
+    }
+  }, [reference]);
+
+  useEffect(()=> {
+    if(reference) {
+      handleVerifyPayment();
+    }
+  }, [handleVerifyPayment, reference]);
 
   return (
     <div
