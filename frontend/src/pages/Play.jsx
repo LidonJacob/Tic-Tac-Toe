@@ -1,8 +1,27 @@
 import { useNavigate } from "react-router-dom";
 import { Gamepad2, Grid3X3, Search, ArrowLeft } from "lucide-react";
+import { useAuth } from "../context/useAuth";
 
 const Play = () => {
   const navigate = useNavigate();
+  const { user, loading } = useAuth();
+
+  const handleUltimateGameClick = () => {
+    if (loading) return;
+
+    if (!user) {
+      navigate("/account");
+      return;
+    }
+
+    if (!user.hasUltimateAccess) {
+      navigate("/ultimate-purchase");
+      return;
+    }
+
+    navigate("/ultimate-game-home");
+  };
+
   return (
     <main className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white px-4 py-12 sm:px-6">
       <section className="max-w-6xl mx-auto">
@@ -51,8 +70,8 @@ const Play = () => {
             </div>
           </div>
           <div
-            onClick={() => navigate("/ultimate-game-home")}
-            className="bg-gray-900 border border-gray-800 rounded-2xl p-6 hover:border-cyan-500/50 
+            onClick={handleUltimateGameClick}
+            className="bg-gray-900 border border-yellow-500/50 rounded-2xl p-6 hover:border-yellow-400 
             transition-all duration-300 hover:translate-y-1 hover:shadow-lg cursor-pointer
             text-center h-full flex flex-col justify-between"
           >

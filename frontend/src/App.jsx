@@ -18,6 +18,7 @@ import UltimateGameAI from "./ultimate-tic-tac-toe/pages/UltimateGameAI";
 import UltimateOnlineMultiPlayer from "./ultimate-tic-tac-toe/pages/UltimateOnlineMultiplayer";
 import Play from "./pages/Play";
 import UltimatePurchase from "./ultimate-tic-tac-toe/pages/UltimatePurchase";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -32,12 +33,54 @@ function App() {
         <Route path="/account" element={<Account />} />
         <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="/ultimate-game-home" element={<UltimateGameHome />} />
-        <Route path="/ultimate-game" element={<UltimateGame />} />
-        <Route path="/ultimate-game-modes" element={<UltimateGameModes />} />
-        <Route path="/ultimate-game-difficulty" element={<UltimateDifficulty />} />
-        <Route path="/ultimate-game-ai" element={<UltimateGameAI />} />
-        <Route path="/ultimate-game-online" element={<UltimateOnlineMultiPlayer />} />
+        <Route
+          path="/ultimate-game-home"
+          element={
+            <ProtectedRoute requireUltimateAccess>
+              <UltimateGameHome />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/ultimate-game"
+          element={
+            <ProtectedRoute requireUltimateAccess>
+              <UltimateGame />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/ultimate-game-modes"
+          element={
+            <ProtectedRoute requireUltimateAccess>
+              <UltimateGameModes />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/ultimate-game-difficulty"
+          element={
+            <ProtectedRoute requireUltimateAccess>
+              <UltimateDifficulty />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/ultimate-game-ai"
+          element={
+            <ProtectedRoute requireUltimateAccess>
+              <UltimateGameAI />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/ultimate-game-online"
+          element={
+            <ProtectedRoute requireUltimateAccess>
+              <UltimateOnlineMultiPlayer />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/play" element={<Play />} />
         <Route path="/ultimate-purchase" element={<UltimatePurchase />} />
         <Route path="*" element={<NotFound />} />
