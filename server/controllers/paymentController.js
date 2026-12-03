@@ -90,7 +90,7 @@ export const verifyUltimatePayment = async (req, res) => {
     }
 
     const response = await fetch(
-      "https://api.paystack.co/transaction/verify/${reference}",
+      `https://api.paystack.co/transaction/verify/${reference}`,
       {
         method: "GET",
         headers: {
