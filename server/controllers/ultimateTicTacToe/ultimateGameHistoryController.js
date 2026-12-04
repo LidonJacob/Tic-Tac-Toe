@@ -50,7 +50,16 @@ export const saveUltimateGameHistory = async (req, res) => {
       !["local", "ai"].includes(gameMode) ||
       !["X", "O"].includes(playerSymbol) ||
       !Array.isArray(board) ||
+      board.length !== 9 ||
+      !board.every(
+        (miniBoard) =>
+          Array.isArray(miniBoard) &&
+          miniBoard.length === 9 &&
+          miniBoard.every((square) => ["", "X", "O"].includes(square)),
+      ) ||
       !Array.isArray(miniBoardWinners) ||
+      miniBoardWinners.length !== 9 ||
+      !miniBoardWinners.every((value) => [null, "X", "O"].includes(value)) ||
       (winner !== "X" && winner !== "O" && winner !== null) ||
       typeof isDraw !== "boolean" ||
       (!winner && !isDraw)
