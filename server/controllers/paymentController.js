@@ -150,6 +150,12 @@ export const initializeUltimatePayment = async (req, res) => {
       reference: data.data.reference,
     });
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message:
+          "You already have an unresolved payment. Please Verify it before starting another one",
+      });
+    }
     console.error("payment initialization error:", error.message);
 
     return res.status(500).json({

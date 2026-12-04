@@ -37,6 +37,10 @@ const ultimatePurchaseSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+ultimatePurchaseSchema.index(
+  { user: 1 },
+  { unique: true, partialFilterExpression: { status: "pending" } },
+);
 const UltimatePurchase = mongoose.model(
   "UltimatePurchase",
   ultimatePurchaseSchema,
