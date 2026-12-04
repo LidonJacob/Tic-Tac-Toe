@@ -76,15 +76,17 @@ const UltimatePurchase = () => {
       className="h-[calc(100dvh-60px)] w-full bg-gray-950
 text-white flex flex-col items-center justify-start px-4 py-3 overflow-hidden"
     >
-      <div className="max-w-2xl text-center space-y-2 mb-3">
-        <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
-          Unlock Ultimate Tic-Tac-Toe
-        </h1>
+      {!isPurchaseSuccessfull && (
+        <div className="max-w-2xl text-center space-y-2 mb-3">
+          <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
+            Unlock Ultimate Tic-Tac-Toe
+          </h1>
 
-        <p className="text-gray-400 text-base sm:text-lg">
-          Get permanent access to the full Ultimate Tic-Tac-Toe experience.
-        </p>
-      </div>
+          <p className="text-gray-400 text-base sm:text-lg">
+            Get permanent access to the full Ultimate Tic-Tac-Toe experience.
+          </p>
+        </div>
+      )}
       <div
         className="w-full max-w-md rounded-2xl border border-cyan-500/30
 bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
@@ -136,8 +138,8 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
             )}
             {isPurchaseSuccessfull && (
               <div
-                className="mt-3 rounded-xl border border-emerald-400/30
-              bg-emerald-400/10 p-4 text-center"
+                className="mt-2 rounded-xl border border-emerald-400/30
+              bg-emerald-400/10 px-3 py-2 text-center"
               >
                 <p className="font-semibold text-cyan-400">
                   Premium Unlocked Successfully!
@@ -150,7 +152,7 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
             {isPurchaseSuccessfull && (
               <button
                 onClick={() => navigate("/ultimate-game-home")}
-                className="mt-3 w-full rounded-xl bg-yellow-400 py-3
+                className="mt-2 w-full rounded-xl bg-yellow-400 py-2
     font-bold text-gray-950 shadow-lg shadow-yellow-400/10 transition-all duration-200 hover:bg-yellow-300
     hover:shadow-yellow-400/20"
               >
