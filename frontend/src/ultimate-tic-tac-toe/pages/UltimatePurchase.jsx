@@ -107,29 +107,33 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
             </div>
           )}
           <div className="border-t border-gray-800 pt-3 mt-1 space-y-2">
-            <h3 className="text-white font-semibold">What you'll get</h3>
+            {!isPurchaseSuccessfull && (
+              <>
+                <h3 className="text-white font-semibold">What you'll get</h3>
 
-            <ul className="space-y-1.5 text-gray-300 text-sm">
-              <li className="flex items-center gap-3">
-                <span className="text-cyan-400">✓</span>
-                Permanent access to Ultimate Tic-Tac-Toe
-              </li>
+                <ul className="space-y-1.5 text-gray-300 text-sm">
+                  <li className="flex items-center gap-3">
+                    <span className="text-cyan-400">✓</span>
+                    Permanent access to Ultimate Tic-Tac-Toe
+                  </li>
 
-              <li className="flex items-center gap-3">
-                <span className="text-cyan-400">✓</span>
-                Play against AI opponents
-              </li>
+                  <li className="flex items-center gap-3">
+                    <span className="text-cyan-400">✓</span>
+                    Play against AI opponents
+                  </li>
 
-              <li className="flex items-center gap-3">
-                <span className="text-cyan-400">✓</span>
-                Play online multiplayer
-              </li>
+                  <li className="flex items-center gap-3">
+                    <span className="text-cyan-400">✓</span>
+                    Play online multiplayer
+                  </li>
 
-              <li className="flex items-center gap-3">
-                <span className="text-cyan-400">✓</span>
-                No recurring subscriptions
-              </li>
-            </ul>
+                  <li className="flex items-center gap-3">
+                    <span className="text-cyan-400">✓</span>
+                    No recurring subscriptions
+                  </li>
+                </ul>
+              </>
+            )}
             {isPurchaseSuccessfull && (
               <div
                 className="mt-3 rounded-xl border border-emerald-400/30
