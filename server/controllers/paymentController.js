@@ -169,7 +169,10 @@ export const verifyUltimatePayment = async (req, res) => {
   try {
     const { reference } = req.body;
 
-    if (!reference) {
+    if (
+      typeof reference !== "string" ||
+      !/^ultimate_[a-f0-9-]{36}$/i.test(reference)
+    ) {
       return res.status(400).json({
         message: "Payment reference is required",
       });
