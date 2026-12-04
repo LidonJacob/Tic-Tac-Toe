@@ -8,6 +8,7 @@ import gameRoutes from "./routes/gameRoutes.js";
 import ultimateGameHistoryRoutes from "./routes/ultimateTicTacToe/ultimateGameHistoryRoutes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
 import { apiLimiter } from "./middleware/rateLimitMiddleware.js";
+import { csrfProtection } from "./middleware/csrfMiddleware.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -19,6 +20,7 @@ app.use(
 );
 app.use(express.json());
 app.use(cookieParser());
+app.use(csrfProtection);
 app.use("/api", apiLimiter);
 
 app.use("/api", healthRoute);
