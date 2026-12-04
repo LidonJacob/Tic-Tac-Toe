@@ -74,9 +74,9 @@ const UltimatePurchase = () => {
   return (
     <div
       className="h-[calc(100dvh-60px)] w-full bg-gray-950
-text-white flex flex-col items-center justify-start px-4 py-5 overflow-hidden"
+text-white flex flex-col items-center justify-start px-4 py-3 overflow-hidden"
     >
-      <div className="max-w-2xl text-center space-y-2 mb-5">
+      <div className="max-w-2xl text-center space-y-2 mb-3">
         <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
           Unlock Ultimate Tic-Tac-Toe
         </h1>
@@ -98,12 +98,14 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
             One payment. Unlimited access.
           </p>
 
-          <div className="py-1">
-            <span className="text-4xl sm:text-5xl font-bold text-cyan-400">
-              KES 100
-            </span>
-            <p className="text-gray-500 text-sm mt-2">One-time payment</p>
-          </div>
+          {!isPurchaseSuccessfull && (
+            <div className="py-1">
+              <span className="text-4xl sm:text-5xl font-bold text-cyan-400">
+                KES 100
+              </span>
+              <p className="text-gray-500 text-sm mt-2">One-time payment</p>
+            </div>
+          )}
           <div className="border-t border-gray-800 pt-3 mt-1 space-y-2">
             <h3 className="text-white font-semibold">What you'll get</h3>
 
@@ -130,8 +132,8 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
             </ul>
             {isPurchaseSuccessfull && (
               <div
-                className="mt-4 rounded-lg border border-cyan-500/30
-              bg-cyan-500/10 p-3"
+                className="mt-3 rounded-xl border border-emerald-400/30
+              bg-emerald-400/10 p-4 text-center"
               >
                 <p className="font-semibold text-cyan-400">
                   Premium Unlocked Successfully!
@@ -144,9 +146,9 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
             {isPurchaseSuccessfull && (
               <button
                 onClick={() => navigate("/ultimate-game-home")}
-                className="mt-3 w-full rounded-lg bg-cyan-500 py-2.5
-    font-bold text-gray-950 hover:bg-cyan-400
-    transition-colors"
+                className="mt-3 w-full rounded-xl bg-yellow-400 py-3
+    font-bold text-gray-950 shadow-lg shadow-yellow-400/10 transition-all duration-200 hover:bg-yellow-300
+    hover:shadow-yellow-400/20"
               >
                 Play Ultimate Tic-Tac-Toe
               </button>
