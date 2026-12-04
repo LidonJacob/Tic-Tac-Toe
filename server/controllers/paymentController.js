@@ -218,6 +218,11 @@ export const verifyUltimatePayment = async (req, res) => {
     }
 
     await completeUltimatePurchase(purchase, data.data, req.user._id);
+
+    return res.status(200).json({
+      message: "Ultimate Tic-Tac-Toe unlocked successfully",
+      hasUltimateAccess: true,
+    });
   } catch (error) {
     if (error.message === "PURCHASE_ALREADY_PROCESSED" && purchase) {
       const latestPurchase = await UltimatePurchase.findById(purchase?._id);
