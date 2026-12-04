@@ -1,4 +1,5 @@
 import Game from "../models/Game.js";
+import mongoose from "mongoose";
 
 const winningCombinations = [
   [0, 1, 2],
@@ -24,7 +25,7 @@ const getWinner = (board) => {
 };
 
 export const createGame = async (req, res) => {
-  const { gameMode, aiDifficulty } = req.body;
+  const { gameMode, aiDifficulty } = req.body ?? {};
 
   if (!["player", "ai"].includes(gameMode)) {
     return res.status(400).json({ message: "Invalid game mode" });
@@ -82,6 +83,9 @@ export const getUserGames = async (req, res) => {
 export const getGameById = async (req, res) => {
   try {
     const { id } = req.params;
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({ message: "Invalid game id" });
+    }
     const userId = req.user._id;
 
     const game = await Game.findOne({
@@ -106,6 +110,9 @@ export const getGameById = async (req, res) => {
 export const updateGame = async (req, res) => {
   try {
     const { id } = req.params;
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({ message: "Invalid game id" });
+    }
     const userId = req.user._id;
     const { board, moves, status, winner, currentPlayer } = req.body;
 
@@ -149,7 +156,10 @@ export const updateGame = async (req, res) => {
     if (
       !moves.every(
         (move) =>
-          ["X", "O"].includes(move.player) &&
+          move &&
+          typeof move === "object" &&
+          !Array.isArray(move) &&
+          ["X,O"].includes(move.player) &&
           Number.isInteger(move.position) &&
           move.position >= 0 &&
           move.position <= 8,
@@ -256,8 +266,12 @@ export const updateGame = async (req, res) => {
 
 export const deleteGame = async (req, res) => {
   try {
+    const { id } = req.params;
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({ message: "Invalid game id" });
+    }
     const game = await Game.findOneAndDelete({
-      _id: req.params.id,
+      _id: id,
       "players.user": req.user._id,
       status: "ongoing",
     });
