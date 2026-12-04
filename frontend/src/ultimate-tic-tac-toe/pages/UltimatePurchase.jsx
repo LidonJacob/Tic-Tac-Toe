@@ -21,6 +21,16 @@ const UltimatePurchase = () => {
     try {
       const response = await api.post("/payments/ultimate/initialize");
 
+      if (response.data.hasUltimateAccess) {
+        setUser((currentUser) => ({
+          ...currentUser,
+          hasUltimateAccess: true,
+        }));
+
+        setIsPurchaseSuccessfull(true);
+        return;
+      }
+
       window.location.href = response.data.authorizationUrl;
     } catch (error) {
       console.error("payment Initialization error:", error);
