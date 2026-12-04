@@ -90,7 +90,13 @@ const Play = () => {
             </p>
 
             <div className="mt-6 text-cyan-400 text-sm font-semibold">
-              Play Now →
+              {loading
+                ? "Checking..."
+                : !user
+                  ? "Log In →"
+                  : !user.hasUltimateAccess
+                    ? "Unlock Now →"
+                    : "Play Now →"}
             </div>
           </div>
         </div>
