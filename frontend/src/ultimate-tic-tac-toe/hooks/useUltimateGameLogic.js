@@ -23,7 +23,7 @@ const useUltimateGameLogic = (gameMode = "local", difficulty = "easy") => {
 
   const [savedGame] = useState(() => {
     try {
-      const savedData = localStorage.getItem(storageKey);
+      const savedData = sessionStorage.getItem(storageKey);
 
       if (!savedData) return null;
 
@@ -73,7 +73,7 @@ const useUltimateGameLogic = (gameMode = "local", difficulty = "easy") => {
 
   useEffect(() => {
     try {
-      localStorage.setItem(
+      sessionStorage.setItem(
         storageKey,
         JSON.stringify({
           gameId,
