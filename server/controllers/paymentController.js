@@ -339,7 +339,13 @@ const verifyPaystackWebhookSignature = (req) => {
 };
 
 export const handlePaystackWebhook = async (req, res) => {
-  const signature = req.headers["x-paystack-signature"];
+  if (!req.rawBody) {
+    return res.sendStatus(400);
+  }
+
+  if (!verifyPaystackWebhookSignature(req)) {
+    return res.sendStatus(401);
+  }
 
   if (typeof signature !== "string" || !/^[a-f0-9]{128}$/i.test(signature)) {
     return res.sendStatus(401);
@@ -347,20 +353,6 @@ export const handlePaystackWebhook = async (req, res) => {
 
   if (!req.rawBody) {
     return res.sendStatus(400);
-  }
-
-  const expectedSignature = crypto
-    .createHmac("sha512", process.env.PAYSTACK_SECRET_KEY)
-    .update(req.rawBody)
-    .digest("hex");
-
-  const signaturesMatch = crypto.timingSafeEqual(
-    Buffer.from(signature, "hex"),
-    Buffer.from(expectedSignature, "hex"),
-  );
-
-  if (!signaturesMatch) {
-    return res.sendStatus(401);
   }
 
   if (req.body.event !== "charge.success") {
