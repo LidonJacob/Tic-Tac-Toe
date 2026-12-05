@@ -408,6 +408,11 @@ export const handlePaystackWebhook = async (req, res) => {
 
     return res.sendStatus(200);
   } catch (error) {
+    if (error.message === "PAYMENT_DETAILS_MISMATCH") {
+      console.error("paystack payment details mismatch:", purchase?.reference);
+      return res.sendStatus(200);
+    }
+
     if (error.message === "PURCHASE_ALREADY_PROCESSED" && purchase) {
       const latestPurchase = await UltimatePurchase.findById(purchase._id);
 
