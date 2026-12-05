@@ -255,6 +255,89 @@ export const verifyUltimatePayment = async (req, res) => {
   }
 };
 
+const verifyPaystackWebhookSignature = (req) => {
+  const rawBody = req.rawBody;
+
+  if (!rawBody) return false;
+
+  const newSignature = req.headers["paystack-signature"];
+
+  if (newSignature) {
+    const parts = newSignature.split(",");
+
+    let timestamp;
+
+    const signatures = [];
+
+    for (const part of parts) {
+      const [key, ...values] = part.trim().split("=");
+      const value = values.join("=");
+
+      if (key === "t") {
+        if (timestamp !== undefined || !/^\d+$/.test(value)) {
+          return false;
+        }
+        timestamp = value;
+      }
+
+      if (key === "v1") {
+        const separator = value.indexOf(":");
+
+        if (separator !== -1) {
+          signatures.push(value.slice(separator + 1));
+        }
+      }
+    }
+
+    if (!timestamp || signatures.length === 0) {
+      return false;
+    }
+
+    if (Math.abs(Math.floor(Date.now() / 1000) - Number(timestamp)) > 300) {
+      return false;
+    }
+
+    if (!process.env.PAYSTACK_WEBHOOK_SECRET) {
+      return false;
+    }
+
+    const expectedSignature = crypto
+      .createHmac("sha512", process.env.PAYSTACK_WEBHOOK_SECRET)
+      .update(`${timestamp}.`)
+      .update(rawBody)
+      .digest();
+
+    return signatures.some((signature) => {
+      if (!/^[a-f0-9]{128}$/i.test(signature)) return false;
+
+      return crypto.timingSafeEqual(
+        Buffer.from(signature, "hex"),
+        expectedSignature,
+      );
+    });
+  }
+
+  const legacySignature = req.headers["x-paystack-signature"];
+
+  if (
+    typeof legacySignature !== "string" ||
+    !/^[a-f0-9]{128}$/i.test(legacySignature) ||
+    !process.env.PAYSTACK_SECRET_KEY
+  ) {
+    return false;
+  }
+
+  const expectedSignature = crypto
+    .createHmac("sha512", process.env.PAYSTACK_SECRET_KEY)
+    .update(rawBody)
+    .digest();
+
+  return crypto.timingSafeEqual(
+    Buffer.from(legacySignature, "hex"),
+    expectedSignature,
+  );
+};
+
 export const handlePaystackWebhook = async (req, res) => {
   const signature = req.headers["x-paystack-signature"];
 
