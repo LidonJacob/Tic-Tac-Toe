@@ -18,7 +18,13 @@ app.use(
     credentials: true,
   }),
 );
-app.use(express.json());
+app.use(
+  express.json({
+    verify: (req, res, buf) => {
+      req.rawBody = Buffer.from(buf);
+    },
+  }),
+);
 app.use(cookieParser());
 app.use(csrfProtection);
 app.use("/api", apiLimiter);
