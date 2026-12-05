@@ -254,3 +254,102 @@ export const verifyUltimatePayment = async (req, res) => {
     });
   }
 };
+
+export const handlePaystackWebhook = async (req, res) => {
+  const signature = req.headers["x-paystack-signature"];
+
+  if (typeof signature !== "string" || !/^[a-f0-9]{128}$/i.test(signature)) {
+    return res.sendStatus(401);
+  }
+
+  if (!req.rawBody) {
+    return res.sendStatus(400);
+  }
+
+  const expectedSignature = crypto
+    .createHmac("sha512", process.env.PAYSTACK_SECRET_KEY)
+    .update(req.rawBody)
+    .digest("hex");
+
+  const signaturesMatch = crypto.timingSafeEqual(
+    Buffer.from(signature, "hex"),
+    Buffer.from(expectedSignature, "hex"),
+  );
+
+  if (!signaturesMatch) {
+    return res.sendStatus(401);
+  }
+
+  if (req.body.event !== "charge.success") {
+    return res.sendStatus(200);
+  }
+
+  let purchase;
+  try {
+    const transaction = req.body.data;
+
+    if (!transaction || typeof transaction.reference !== "string") {
+      return res.sendStatus(400);
+    }
+
+    purchase = await UltimatePurchase.findOne({
+      reference: transaction.reference,
+    });
+
+    if (purchase?.status === "success") {
+      return res.sendStatus(200);
+    }
+
+    if (!purchase) {
+      return res.sendStatus(200);
+    }
+
+    if (!purchase.user) {
+      return res.sendStatus(200);
+    }
+
+    if (purchase.status !== "pending") {
+      return res.sendStatus(200);
+    }
+
+    const response = await fetch(
+      `htpps://api.paystack.co/transaction/verify/${transaction.reference}`,
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+          "Content-Type": "application/json",
+        },
+      },
+    );
+
+    const verification = await response.json();
+
+    if (!response.ok || verification.status !== true) {
+      return res.sendStatus(502);
+    }
+
+    const verifiedTransaction = verification.data;
+
+    if (verifiedTransaction.status !== "success") {
+      return res.sendStatus(200);
+    }
+    await completeUltimatePurchase(
+      purchase,
+      verifiedTransaction,
+      purchase.user,
+    );
+
+    return res.sendStatus(200);
+  } catch (error) {
+    if (error.message === "PURCHASE_ALREADY_PROCESSED") {
+      const latestPurchase = await UltimatePurchase.findById(purchase._id);
+
+      if (latestPurchase.status === "success") {
+        return res.sendStatus(200);
+      }
+    }
+    console.error("Paystack webhook error:", error.message);
+
+    return res.sendStatus(500);
+  }
+};
