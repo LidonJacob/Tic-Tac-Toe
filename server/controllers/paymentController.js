@@ -262,7 +262,7 @@ const verifyPaystackWebhookSignature = (req) => {
 
   const newSignature = req.headers["paystack-signature"];
 
-  if (newSignature) {
+  if (newSignature !== undefined) {
     const parts = newSignature.split(",");
 
     let timestamp;
