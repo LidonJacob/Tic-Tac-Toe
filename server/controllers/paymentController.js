@@ -347,14 +347,6 @@ export const handlePaystackWebhook = async (req, res) => {
     return res.sendStatus(401);
   }
 
-  if (typeof signature !== "string" || !/^[a-f0-9]{128}$/i.test(signature)) {
-    return res.sendStatus(401);
-  }
-
-  if (!req.rawBody) {
-    return res.sendStatus(400);
-  }
-
   if (req.body.event !== "charge.success") {
     return res.sendStatus(200);
   }
