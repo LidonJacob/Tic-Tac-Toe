@@ -344,7 +344,7 @@ export const handlePaystackWebhook = async (req, res) => {
     if (error.message === "PURCHASE_ALREADY_PROCESSED" && purchase) {
       const latestPurchase = await UltimatePurchase.findById(purchase._id);
 
-      if (latestPurchase.status === "success") {
+      if (latestPurchase?.status === "success") {
         return res.sendStatus(200);
       }
     }
