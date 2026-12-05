@@ -313,7 +313,7 @@ export const handlePaystackWebhook = async (req, res) => {
     }
 
     const response = await fetch(
-      `htpps://api.paystack.co/transaction/verify/${transaction.reference}`,
+      `https://api.paystack.co/transaction/verify/${transaction.reference}`,
       {
         headers: {
           Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
