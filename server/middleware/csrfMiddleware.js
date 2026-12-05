@@ -13,7 +13,7 @@ export const csrfProtection = (req, res, next) => {
     return next();
   }
 
-  if (req.path === "api/payments/webhook") {
+  if (req.path === "/api/payments/webhook") {
     return next();
   }
 
