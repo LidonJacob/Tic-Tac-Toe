@@ -159,7 +159,7 @@ export const updateGame = async (req, res) => {
           move &&
           typeof move === "object" &&
           !Array.isArray(move) &&
-          ["X,O"].includes(move.player) &&
+          ["X","O"].includes(move.player) &&
           Number.isInteger(move.position) &&
           move.position >= 0 &&
           move.position <= 8,
