@@ -460,3 +460,4 @@ export const resendVerificationCode = async (req, res) => {
       .json({ message: "server error while resending verification code" });
   }
 };
+

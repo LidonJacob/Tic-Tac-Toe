@@ -1,12 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import {
-  House,
-  Gamepad2,
-  History,
-  UserRound,
-  LogOut,
-  LogIn,
-} from "lucide-react";
+import { House, Gamepad2, History, UserRound, Settings, LogOut } from "lucide-react";
 import { useAuth } from "../context/useAuth";
 import { toast } from "react-toastify";
 
@@ -50,7 +43,7 @@ const Navbar = () => {
                 className="w-10 h-10 rounded-full object-cover border-2 border-cyan-400"
               />
             ) : (
-              <UserRound
+              <Settings
                 size={18}
                 className="flex items-center gap-2 text-gray-300 hover:text-cyan-400
               transition-colors duration-200 font-me"
@@ -99,7 +92,7 @@ const Navbar = () => {
               to="/account"
               className="flex items-center gap-2 text-gray-300 hover:text-cyan-400 transition-colors duration-200 font-medium"
             >
-              <LogIn size={18} />
+              <UserRound size={18} />
               <span className="hidden sm:inline">Login</span>
             </Link>
           ))}

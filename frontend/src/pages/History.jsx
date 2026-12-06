@@ -37,15 +37,24 @@ const History = () => {
     const fetchHistory = async () => {
       try {
         if (user) {
-          const [gamesResponse, ultimateGamesResponse] = await Promise.all([
-            api.get("/games"),
-            api.get("/ultimate-game-history"),
-          ]);
+          const [gamesResponse, ultimateGamesResponse] =
+            await Promise.allSettled([
+              api.get("/games"),
+              api.get("/ultimate-game-history"),
+            ]);
 
-          setHistory([
-            ...(gamesResponse.data.games || []),
-            ...(ultimateGamesResponse.data.history || []),
-          ]);
+          if (gamesResponse.status === "rejected") {
+            throw gamesResponse.reason;
+          }
+
+          const games = gamesResponse.value.data.games || [];
+
+          const ultimateGames =
+            ultimateGamesResponse.status === "fulfilled"
+              ? ultimateGamesResponse.value.data.history || []
+              : [];
+
+          setHistory([...games, ...ultimateGames]);
         } else {
           setHistory(getGameHistory());
         }
