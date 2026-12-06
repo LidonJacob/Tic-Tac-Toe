@@ -167,6 +167,7 @@ export const loginUser = async (req, res) => {
         username: user.username,
         email: user.email,
         avatar: user.avatar,
+        hasUltimateAccess: user.hasUltimateAccess,
       },
     });
   } catch (error) {
@@ -258,6 +259,7 @@ export const googleAuth = async (req, res) => {
         username: user.username,
         email: user.email,
         avatar: user.avatar,
+        hasUltimateAccess: user.hasUltimateAccess,
       },
     });
   } catch (error) {

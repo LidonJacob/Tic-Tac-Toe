@@ -5,7 +5,10 @@ import healthRoute from "./routes/healthRoute.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import gameRoutes from "./routes/gameRoutes.js";
+import ultimateGameHistoryRoutes from "./routes/ultimateTicTacToe/ultimateGameHistoryRoutes.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
 import { apiLimiter } from "./middleware/rateLimitMiddleware.js";
+import { csrfProtection } from "./middleware/csrfMiddleware.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -15,12 +18,21 @@ app.use(
     credentials: true,
   }),
 );
-app.use(express.json());
+app.use(
+  express.json({
+    verify: (req, res, buf) => {
+      req.rawBody = Buffer.from(buf);
+    },
+  }),
+);
 app.use(cookieParser());
+app.use(csrfProtection);
 app.use("/api", apiLimiter);
 
 app.use("/api", healthRoute);
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/games", gameRoutes);
+app.use("/api/ultimate-game-history", ultimateGameHistoryRoutes);
+app.use("/api/payments", paymentRoutes);
 export default app;

@@ -1,5 +1,8 @@
 import User from "../models/User.js";
 import Game from "../models/Game.js";
+import UltimateGame from "../models/ultimateTicTacToe/UltimateGame.js";
+import UltimateGameHistory from "../models/ultimateTicTacToe/ultimateGameHistory.js";
+import UltimatePurchase from "../models/ultimateTicTacToe/UltimatePurchase.js";
 import { generateVerificationCode } from "../utils/tokenUtils.js";
 import { sendEmail } from "../utils/sendEmail.js";
 import { createHmac, timingSafeEqual } from "crypto";
@@ -455,6 +458,20 @@ export const deleteAccount = async (req, res) => {
     }
 
     await Game.deleteMany({ "players.user": req.user._id });
+
+    await UltimateGame.deleteMany({ "players.user": req.user._id });
+
+    await UltimateGameHistory.deleteMany({ user: req.user._id });
+
+    await UltimatePurchase.updateMany(
+      { user: req.user._id, status: "success" },
+      { $set: { user: null } },
+    );
+
+    await UltimatePurchase.deleteMany({
+      user: req.user._id,
+      status: { $in: ["pending", "failed"] },
+    });
 
     await user.deleteOne();
 

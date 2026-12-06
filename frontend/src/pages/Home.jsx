@@ -35,12 +35,12 @@ const Home = () => {
           </p>
 
           <button
-            onClick={() => navigate("/game")}
+            onClick={() => navigate("/play")}
             className="bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-bold px-10 py-4 
         rounded-xl text-lg transition-all duration-200 hover:scale-105 shadow-lg shadow-cyan-500/20"
           >
             {" "}
-            Play Tic-Tac-Toe
+            Play Games
           </button>
         </div>
       </section>
