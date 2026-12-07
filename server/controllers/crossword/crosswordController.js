@@ -3,12 +3,19 @@ import CrosswordProgress from "../../models/crossword/CrosswordProgress.js";
 import AppError from "../../error/AppError.js";
 
 export const getCrosswordPuzzle = async (req, res) => {
-  try {
-  } catch (error) {
-    console.error("Error fetching crossword puzzle:", error.message);
+  const userId = req.user._id;
 
-    return res.status(500).json({
-      message: "server error while fetching crossword puzzle",
-    });
+  let progress = await CrosswordProgress.findOne({ user: userId });
+
+  if (!progress) {
+    progress = await CrosswordProgress.create({ user: userId });
+  }
+
+  const puzzle = await CrosswordPuzzle.findOne({
+    puzzleNumber: progress.currentPuzzle,
+  }).select("-entries.answer");
+
+  if (!puzzle) {
+    throw new AppError("crossword puzzle not found", 404);
   }
 };
