@@ -1,11 +1,11 @@
 export const TOTAL_PUZZLES = 100;
 
 export const PUZZLE_DIFFICULTIES = {
-  Easy: {
+  EASY: {
     start: 1,
     end: 20,
   },
-  Medium: {
+  MEDIUM: {
     start: 21,
     end: 60,
   },
