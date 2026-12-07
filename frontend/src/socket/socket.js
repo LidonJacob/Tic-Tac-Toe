@@ -1,6 +1,10 @@
 import { io } from "socket.io-client";
 
-export const socket = io(import.meta.env.VITE_SERVER_URL || "http://localhost:5000", {
+const SOCKET_URL = import.meta.env.PROD
+  ? window.location.origin
+  : import.meta.env.VITE_SERVER_URL || "http://localhost:5000";
+
+export const socket = io(SOCKET_URL, {
   withCredentials: true,
-  autoConnect: false,
+  autoconnect: false,
 });
