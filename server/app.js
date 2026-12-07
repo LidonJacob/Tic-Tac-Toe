@@ -9,6 +9,7 @@ import ultimateGameHistoryRoutes from "./routes/ultimateTicTacToe/ultimateGameHi
 import paymentRoutes from "./routes/paymentRoutes.js";
 import { apiLimiter } from "./middleware/rateLimitMiddleware.js";
 import { csrfProtection } from "./middleware/csrfMiddleware.js";
+import errorMiddleware from "./middleware/errorMiddleware.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -35,4 +36,6 @@ app.use("/api/users", userRoutes);
 app.use("/api/games", gameRoutes);
 app.use("/api/ultimate-game-history", ultimateGameHistoryRoutes);
 app.use("/api/payments", paymentRoutes);
+
+app.use(errorMiddleware);
 export default app;

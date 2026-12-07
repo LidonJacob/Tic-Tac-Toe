@@ -1,0 +1,14 @@
+import CrosswordPuzzle from "../../models/crossword/CrosswordPuzzle";
+import CrosswordProgress from "../../models/crossword/CrosswordProgress";
+import AppError from "../../error/AppError";
+
+export const getCrosswordPuzzle = async (req, res) => {
+  try {
+  } catch (error) {
+    console.error("Error fetching crossword puzzle:", error.message);
+
+    return res.status(500).json({
+      message: "server error while fetching crossword puzzle",
+    });
+  }
+};
