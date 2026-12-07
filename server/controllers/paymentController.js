@@ -1,7 +1,46 @@
 import crypto from "crypto";
 import UltimatePurchase from "../models/ultimateTicTacToe/UltimatePurchase.js";
+import CrosswordPurchase from "../models/crossword/CrosswordPurchase.js";
 import User from "../models/User.js";
 import mongoose from "mongoose";
+
+const CROSSWORD_PREMIUM_AMOUNT = 7500;
+
+const completeCrosswordPurchase = async (purchase, transaction, userId) => {
+  if (
+    transaction.amount !== CROSSWORD_PREMIUM_AMOUNT ||
+    transaction.currency !== "KES" ||
+    transaction.reference !== purchase.reference ||
+    transaction.metadata?.product !== "crossword-premium" ||
+    transaction.metadata?.userId !== userId.toString() ||
+    transaction.metadata?.purchaseId !== purchase._id.toString()
+  ) {
+    throw new Error("PAYMENT_DETAILS_MISMATCH");
+  }
+
+  const session = await mongoose.startSession();
+
+  try {
+    await session.withTransaction(async () => {
+      const updatedPurchase = await CrosswordPurchase.findOneAndUpdate(
+        { _id: purchase._id, status: "pending" },
+        {
+          status: "success",
+          paystackTransactionId: transaction.id,
+          verifiedAt: new Date(),
+        },
+        { new: true, session },
+      );
+      if (!updatedPurchase) {
+        throw new Error("PURCHASE_ALREADY_PROCESSED");
+      }
+    });
+
+    return true;
+  } finally {
+    await session.endSession();
+  }
+};
 
 const completeUltimatePurchase = async (purchase, transaction, userId) => {
   if (
