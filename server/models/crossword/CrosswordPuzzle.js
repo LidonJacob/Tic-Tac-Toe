@@ -68,7 +68,7 @@ crosswordPuzzleSchema.pre("validate", function () {
 });
 
 const CrosswordPuzzle = mongoose.model(
-  "crosswordPuzzle",
+  "CrosswordPuzzle",
   crosswordPuzzleSchema,
 );
 
