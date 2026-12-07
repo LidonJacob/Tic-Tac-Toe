@@ -24,9 +24,9 @@ const crosswordProgressSchema = new mongoose.Schema(
   },
 );
 
-const crosswordProgress = mongoose.model(
+const CrosswordProgress = mongoose.model(
   "CrosswordProgress",
   crosswordProgressSchema,
 );
 
-export default crosswordProgress;
+export default CrosswordProgress;
