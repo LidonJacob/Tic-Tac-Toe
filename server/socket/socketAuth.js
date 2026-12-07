@@ -16,6 +16,11 @@ export const socketAuth = async (socket, next) => {
     const token = getToken(socket.handshake.headers.cookie);
 
     if (!token) {
+      console.error("socket authentication failed:token cookie missing", {
+        origin:socket.handshake.headers.origin,
+        hasCookie:Boolean(socket.handshake.headers.cookie),
+      });
+
       return next(new Error("Authentication error"));
     }
 
