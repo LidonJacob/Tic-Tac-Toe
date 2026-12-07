@@ -19,14 +19,7 @@ const crosswordPuzzleSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-    validate: {
-      validator: function () {
-        if (this.puzzleNumber <= 20) return this.difficulty === "EASY";
-        if (this.puzzleNumber <= 60) return this.difficulty === "MEDIUM";
-        return this.difficulty === "HARD";
-      },
-      message: "puzzle difficulty does not match its number",
-    },
+
     grid: {
       type: [[String]],
       required: true,
@@ -64,6 +57,15 @@ const crosswordPuzzleSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+crosswordPuzzleSchema.pre("validate", function () {
+  if (this.puzzleNumber <= 20 && this.difficulty !== "EASY") {
+    this.invalidate("difficulty", "puzzles 1-20 must be EASY.");
+  } else if (this.puzzleNumber <= 60 && this.difficulty !== "MEDIUM") {
+    this.invalidate("difficulty", "puzzles 21-60 must be MEDIUM");
+  } else if (this.difficulty !== "HARD") {
+    this.invalidate("difficulty", "puzzles 61-100 must be HARD.");
+  }
+});
 
 const CrosswordPuzzle = mongoose.model(
   "crosswordPuzzle",
