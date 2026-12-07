@@ -14,3 +14,7 @@ export const PUZZLE_DIFFICULTIES = {
     end: 100,
   },
 };
+
+export const FREE_PUZZLES = 20;
+
+export const CROSSWORD_PREMIUM_PRICE = 75;
