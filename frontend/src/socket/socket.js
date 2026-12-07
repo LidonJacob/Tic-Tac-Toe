@@ -6,5 +6,5 @@ const SOCKET_URL = import.meta.env.PROD
 
 export const socket = io(SOCKET_URL, {
   withCredentials: true,
-  autoconnect: false,
+  autoConnect: false,
 });

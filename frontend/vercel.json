@@ -6,7 +6,7 @@
     },
     {
       "source": "/socket.io/(.*)",
-      "destination": "https://havenplay-backend.onrender.com/api/$1"
+      "destination": "https://havenplay-backend.onrender.com/socket.io/$1"
     },
     {
       "source": "/(.*)",
