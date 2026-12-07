@@ -1,0 +1,32 @@
+import mongoose from "mongoose";
+
+const crosswordProgressSchema = new mongoose.Schema(
+  {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      unique: true,
+    },
+    completedPuzzles: {
+      type: [Number],
+      default: [],
+    },
+    currentPuzzle: {
+      type: Number,
+      default: 1,
+      min: 1,
+      max: 100,
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+const crosswordProgress = mongoose.model(
+  "CrosswordProgress",
+  crosswordProgressSchema,
+);
+
+export default crosswordProgress;
