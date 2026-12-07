@@ -1,5 +1,5 @@
-import CrosswordPuzzle from "../../models/crossword/CrosswordPuzzle";
-import CrosswordProgress from "../../models/crossword/CrosswordProgress";
+import CrosswordPuzzle from "../../models/crossword/CrosswordPuzzle.js";
+import CrosswordProgress from "../../models/crossword/CrosswordProgress.js";
 import AppError from "../../error/AppError.js";
 
 export const getCrosswordPuzzle = async (req, res) => {
