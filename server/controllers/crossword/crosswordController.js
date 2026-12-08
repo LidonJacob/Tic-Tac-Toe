@@ -139,4 +139,57 @@ export const submitCrosswordPuzzle = async (req, res) => {
   if (answers.length !== puzzle.entries.length) {
     throw new AppError("Please complete every word before submitting", 400);
   }
+
+  const submittedEntries = new Set();
+
+  for (const answer of answers) {
+    if (
+      !answer ||
+      !["ACROSS", "DOWN"].includes(answer.direction) ||
+      !Number.isInteger(answer.row) ||
+      !Number.isInteger(answer.column) ||
+      typeof answer.answer !== "string" ||
+      !answer.answer.trim()
+    ) {
+      throw new AppError("Inalid crossword entry data", 400);
+    }
+
+    const entryKey = `${answer.direction}-${answer.row}-${answer.column}`;
+
+    if (submittedEntries.has(entryKey)) {
+      throw new AppError("Duplicate crossword entry submitted", 400);
+    }
+    submittedEntries.add(entryKey);
+  }
+
+  for (const answer of answers) {
+    const entryExists = puzzle.entries.some(
+      (entry) =>
+        entry.direction === answer.direction &&
+        entry.row === answer.row &&
+        entry.column === answer.column,
+    );
+    if (!entryExists) {
+      throw new AppError("Invalid crossword entry submitted", 400);
+    }
+  }
+
+  const incorrectEntries = [];
+
+  for (const answer of answers) {
+    const puzzleEntry = puzzle.entries.find(
+      (entry) =>
+        entry.direction === answer.direction &&
+        entry.row === answer.row &&
+        entry.column === answer.column,
+    );
+
+    if (puzzleEntry.answer !== answer.answer.trim().toUpperCase()) {
+      incorrectEntries.push({
+        direction: answer.direction,
+        row: answer.row,
+        column: answer.column,
+      });
+    }
+  }
 };
