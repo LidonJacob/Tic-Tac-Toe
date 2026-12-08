@@ -7,6 +7,12 @@ export const getCrosswordPuzzle = async (req, res) => {
   const userId = req.user._id;
   const { puzzleNumber } = req.query;
 
+  let progress = await CrosswordProgress.findOne({ user: userId });
+
+  if (!progress) {
+    progress = await CrosswordProgress.create({ user: userId });
+  }
+
   const selectedPuzzle =
     puzzleNumber === undefined ? progress?.currentPuzzle : Number(puzzleNumber);
 
@@ -20,12 +26,6 @@ export const getCrosswordPuzzle = async (req, res) => {
 
   if (selectedPuzzle > progress.currentPuzzle) {
     throw new AppError("Complete previous puzzles first", 403);
-  }
-
-  let progress = await CrosswordProgress.findOne({ user: userId });
-
-  if (!progress) {
-    progress = await CrosswordProgress.create({ user: userId });
   }
 
   if (selectedPuzzle > 20) {
