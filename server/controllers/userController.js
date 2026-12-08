@@ -3,6 +3,8 @@ import Game from "../models/Game.js";
 import UltimateGame from "../models/ultimateTicTacToe/UltimateGame.js";
 import UltimateGameHistory from "../models/ultimateTicTacToe/ultimateGameHistory.js";
 import UltimatePurchase from "../models/ultimateTicTacToe/UltimatePurchase.js";
+import CrosswordProgress from "../models/crossword/CrosswordProgress.js";
+import CrosswordPurchase from "../models/crossword/CrosswordPurchase.js";
 import { generateVerificationCode } from "../utils/tokenUtils.js";
 import { sendEmail } from "../utils/sendEmail.js";
 import { createHmac, timingSafeEqual } from "crypto";
@@ -469,6 +471,18 @@ export const deleteAccount = async (req, res) => {
     );
 
     await UltimatePurchase.deleteMany({
+      user: req.user._id,
+      status: { $in: ["pending", "failed"] },
+    });
+
+    await CrosswordProgress.deleteOne({ user: req.user._id });
+
+    await CrosswordPurchase.updateMany(
+      { user: req.user._id, status: "success" },
+      { $set: { user: null } },
+    );
+
+    await CrosswordPurchase.deleteMany({
       user: req.user._id,
       status: { $in: ["pending", "failed"] },
     });
