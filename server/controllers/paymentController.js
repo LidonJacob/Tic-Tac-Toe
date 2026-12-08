@@ -43,7 +43,7 @@ const completeCrosswordPurchase = async (purchase, transaction, userId) => {
   }
 };
 
-const initializeCrosswordPayment = async (req, res) => {
+export const initializeCrosswordPayment = async (req, res) => {
   const existingPurchase = await CrosswordPurchase.findOne({
     user: req.user_id,
     status: "success",
@@ -66,7 +66,7 @@ const initializeCrosswordPayment = async (req, res) => {
   const reference = `crossword_${crypto.randomUUID()}`;
 
   const purchase = await CrosswordPurchase.create({
-    user: req.user_id,
+    user: req.user._id,
     reference,
     amount: CROSSWORD_PREMIUM_AMOUNT,
     currency: "KES",
@@ -115,7 +115,7 @@ const initializeCrosswordPayment = async (req, res) => {
 };
 
 export const verifyCrosswordPayment = async (req, res) => {
-  
+
 }
 
 const completeUltimatePurchase = async (purchase, transaction, userId) => {
