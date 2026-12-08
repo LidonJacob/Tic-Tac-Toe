@@ -1,0 +1,5660 @@
+[
+  {
+    "puzzleNumber": 1,
+    "title": "#1 Everyday Life (Easy) \u2014 Set 1",
+    "topic": "Everyday Life",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Room where meals are cooked",
+        "answer": "KITCHEN",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Table wipe at meals",
+        "answer": "NAPKIN",
+        "row": 7,
+        "column": 10
+      },
+      {
+        "direction": "across",
+        "clue": "Wakes you up on time",
+        "answer": "ALARM",
+        "row": 8,
+        "column": 10
+      },
+      {
+        "direction": "down",
+        "clue": "Cooking instructions list",
+        "answer": "RECIPE",
+        "row": 2,
+        "column": 9
+      },
+      {
+        "direction": "down",
+        "clue": "Dries hands after washing",
+        "answer": "TOWEL",
+        "row": 7,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Clothes waiting to be washed",
+        "answer": "LAUNDRY",
+        "row": 3,
+        "column": 13
+      },
+      {
+        "direction": "across",
+        "clue": "Food store run",
+        "answer": "GROCERY",
+        "row": 2,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 2,
+    "title": "#2 Everyday Life (Easy) \u2014 Set 2",
+    "topic": "Everyday Life",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Table wipe at meals",
+        "answer": "NAPKIN",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Window fabric covering",
+        "answer": "CURTAIN",
+        "row": 3,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Visitor chime at the entrance",
+        "answer": "DOORBELL",
+        "row": 5,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Room where meals are cooked",
+        "answer": "KITCHEN",
+        "row": 7,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Morning roasted beverage",
+        "answer": "COFFEE",
+        "row": 3,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Food store run",
+        "answer": "GROCERY",
+        "row": 12,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Daily trip to work or school",
+        "answer": "COMMUTE",
+        "row": 10,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Cooking instructions list",
+        "answer": "RECIPE",
+        "row": 5,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 3,
+    "title": "#3 Everyday Life (Easy) \u2014 Set 3",
+    "topic": "Everyday Life",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Daily trip to work or school",
+        "answer": "COMMUTE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Proof of purchase slip",
+        "answer": "RECEIPT",
+        "row": 4,
+        "column": 10
+      },
+      {
+        "direction": "down",
+        "clue": "Hair or teeth cleaning tool",
+        "answer": "BRUSH",
+        "row": 5,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Morning roasted beverage",
+        "answer": "COFFEE",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Holds cash and cards",
+        "answer": "WALLET",
+        "row": 10,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Window fabric covering",
+        "answer": "CURTAIN",
+        "row": 6,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 4,
+    "title": "#4 Everyday Life (Easy) \u2014 Set 4",
+    "topic": "Everyday Life",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Holds cash and cards",
+        "answer": "WALLET",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Table wipe at meals",
+        "answer": "NAPKIN",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Framed wall image",
+        "answer": "PICTURE",
+        "row": 4,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Clothes waiting to be washed",
+        "answer": "LAUNDRY",
+        "row": 11,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Wakes you up on time",
+        "answer": "ALARM",
+        "row": 9,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Food store run",
+        "answer": "GROCERY",
+        "row": 9,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Dries hands after washing",
+        "answer": "TOWEL",
+        "row": 3,
+        "column": 7
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 5,
+    "title": "#5 Everyday Life (Easy) \u2014 Set 5",
+    "topic": "Everyday Life",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Framed wall image",
+        "answer": "PICTURE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Room where meals are cooked",
+        "answer": "KITCHEN",
+        "row": 4,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Hair or teeth cleaning tool",
+        "answer": "BRUSH",
+        "row": 6,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Morning roasted beverage",
+        "answer": "COFFEE",
+        "row": 9,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Cooking instructions list",
+        "answer": "RECIPE",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "direction": "across",
+        "clue": "Short daily task outside",
+        "answer": "ERRAND",
+        "row": 12,
+        "column": 2
+      },
+      {
+        "direction": "across",
+        "clue": "Window fabric covering",
+        "answer": "CURTAIN",
+        "row": 5,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Wakes you up on time",
+        "answer": "ALARM",
+        "row": 2,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 6,
+    "title": "#6 Everyday Life (Easy) \u2014 Set 6",
+    "topic": "Everyday Life",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Window fabric covering",
+        "answer": "CURTAIN",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Table wipe at meals",
+        "answer": "NAPKIN",
+        "row": 7,
+        "column": 10
+      },
+      {
+        "direction": "down",
+        "clue": "Morning roasted beverage",
+        "answer": "COFFEE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Browns sliced bread",
+        "answer": "TOASTER",
+        "row": 7,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Wakes you up on time",
+        "answer": "ALARM",
+        "row": 8,
+        "column": 10
+      },
+      {
+        "direction": "across",
+        "clue": "Dries hands after washing",
+        "answer": "TOWEL",
+        "row": 12,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 7,
+    "title": "#7 Everyday Life (Easy) \u2014 Set 7",
+    "topic": "Everyday Life",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Visitor chime at the entrance",
+        "answer": "DOORBELL",
+        "row": 7,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Short daily task outside",
+        "answer": "ERRAND",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Cooking instructions list",
+        "answer": "RECIPE",
+        "row": 4,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Browns sliced bread",
+        "answer": "TOASTER",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Daily trip to work or school",
+        "answer": "COMMUTE",
+        "row": 10,
+        "column": 0
+      },
+      {
+        "direction": "across",
+        "clue": "Wakes you up on time",
+        "answer": "ALARM",
+        "row": 12,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Framed wall image",
+        "answer": "PICTURE",
+        "row": 8,
+        "column": 0
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 8,
+    "title": "#8 Everyday Life (Easy) \u2014 Set 8",
+    "topic": "Everyday Life",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Proof of purchase slip",
+        "answer": "RECEIPT",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Table wipe at meals",
+        "answer": "NAPKIN",
+        "row": 5,
+        "column": 9
+      },
+      {
+        "direction": "down",
+        "clue": "Clothes waiting to be washed",
+        "answer": "LAUNDRY",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Food store run",
+        "answer": "GROCERY",
+        "row": 3,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Short daily task outside",
+        "answer": "ERRAND",
+        "row": 5,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Dry goods storage cupboard",
+        "answer": "PANTRY",
+        "row": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 9,
+    "title": "#9 Everyday Life (Easy) \u2014 Set 9",
+    "topic": "Everyday Life",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Wakes you up on time",
+        "answer": "ALARM",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Cooking instructions list",
+        "answer": "RECIPE",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Clothes waiting to be washed",
+        "answer": "LAUNDRY",
+        "row": 7,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Visitor chime at the entrance",
+        "answer": "DOORBELL",
+        "row": 12,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Room where meals are cooked",
+        "answer": "KITCHEN",
+        "row": 10,
+        "column": 0
+      },
+      {
+        "direction": "across",
+        "clue": "Window fabric covering",
+        "answer": "CURTAIN",
+        "row": 9,
+        "column": 8
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 10,
+    "title": "#10 Everyday Life (Easy) \u2014 Set 10",
+    "topic": "Everyday Life",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Wakes you up on time",
+        "answer": "ALARM",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Proof of purchase slip",
+        "answer": "RECEIPT",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Daily trip to work or school",
+        "answer": "COMMUTE",
+        "row": 13,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Dry goods storage cupboard",
+        "answer": "PANTRY",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Food store run",
+        "answer": "GROCERY",
+        "row": 10,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Table wipe at meals",
+        "answer": "NAPKIN",
+        "row": 8,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Room where meals are cooked",
+        "answer": "KITCHEN",
+        "row": 2,
+        "column": 0
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 11,
+    "title": "#11 Nature and Animals (Easy) \u2014 Set 1",
+    "topic": "Nature and Animals",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Playful aquatic mammal",
+        "answer": "OTTER",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Deep gorge carved by water",
+        "answer": "CANYON",
+        "row": 3,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Woolly South American camelid",
+        "answer": "ALPACA",
+        "row": 4,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Fast bird of prey",
+        "answer": "FALCON",
+        "row": 5,
+        "column": 0
+      },
+      {
+        "direction": "across",
+        "clue": "Large plains grazer",
+        "answer": "BISON",
+        "row": 8,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Treeless cold biome",
+        "answer": "TUNDRA",
+        "row": 0,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Fungus-algae rock crust",
+        "answer": "LICHEN",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Slow-moving ice river",
+        "answer": "GLACIER",
+        "row": 2,
+        "column": 8
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 12,
+    "title": "#12 Nature and Animals (Easy) \u2014 Set 2",
+    "topic": "Nature and Animals",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Playful aquatic mammal",
+        "answer": "OTTER",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Fungus-algae rock crust",
+        "answer": "LICHEN",
+        "row": 3,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Large plains grazer",
+        "answer": "BISON",
+        "row": 4,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Slow-moving ice river",
+        "answer": "GLACIER",
+        "row": 3,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Open grassy field",
+        "answer": "MEADOW",
+        "row": 2,
+        "column": 12
+      },
+      {
+        "direction": "across",
+        "clue": "Leafy woodland spore plant",
+        "answer": "FERN",
+        "row": 8,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 13,
+    "title": "#13 Nature and Animals (Easy) \u2014 Set 3",
+    "topic": "Nature and Animals",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Deep gorge carved by water",
+        "answer": "CANYON",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Playful aquatic mammal",
+        "answer": "OTTER",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Large plains grazer",
+        "answer": "BISON",
+        "row": 3,
+        "column": 9
+      },
+      {
+        "direction": "down",
+        "clue": "Burrowing mammal with striped face",
+        "answer": "BADGER",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Open grassy field",
+        "answer": "MEADOW",
+        "row": 10,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Fungus-algae rock crust",
+        "answer": "LICHEN",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Where river meets sea",
+        "answer": "ESTUARY",
+        "row": 11,
+        "column": 0
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 14,
+    "title": "#14 Nature and Animals (Easy) \u2014 Set 4",
+    "topic": "Nature and Animals",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Fast bird of prey",
+        "answer": "FALCON",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Migratory orange-black butterfly",
+        "answer": "MONARCH",
+        "row": 4,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Mountain vent for magma",
+        "answer": "VOLCANO",
+        "row": 6,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Large plains grazer",
+        "answer": "BISON",
+        "row": 12,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Woolly South American camelid",
+        "answer": "ALPACA",
+        "row": 10,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Where river meets sea",
+        "answer": "ESTUARY",
+        "row": 6,
+        "column": 11
+      },
+      {
+        "direction": "down",
+        "clue": "Reef-building marine organism",
+        "answer": "CORAL",
+        "row": 7,
+        "column": 13
+      },
+      {
+        "direction": "across",
+        "clue": "Deep gorge carved by water",
+        "answer": "CANYON",
+        "row": 5,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 15,
+    "title": "#15 Nature and Animals (Easy) \u2014 Set 5",
+    "topic": "Nature and Animals",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Large plains grazer",
+        "answer": "BISON",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Deep gorge carved by water",
+        "answer": "CANYON",
+        "row": 2,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Flightless southern swimmer",
+        "answer": "PENGUIN",
+        "row": 4,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Mountain vent for magma",
+        "answer": "VOLCANO",
+        "row": 2,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Playful aquatic mammal",
+        "answer": "OTTER",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Burrowing mammal with striped face",
+        "answer": "BADGER",
+        "row": 7,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 16,
+    "title": "#16 Nature and Animals (Easy) \u2014 Set 6",
+    "topic": "Nature and Animals",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Deep gorge carved by water",
+        "answer": "CANYON",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Fungus-algae rock crust",
+        "answer": "LICHEN",
+        "row": 2,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Narrow mountain crest",
+        "answer": "RIDGE",
+        "row": 3,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Playful aquatic mammal",
+        "answer": "OTTER",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Migratory orange-black butterfly",
+        "answer": "MONARCH",
+        "row": 5,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Open grassy field",
+        "answer": "MEADOW",
+        "row": 2,
+        "column": 12
+      },
+      {
+        "direction": "across",
+        "clue": "Burrowing mammal with striped face",
+        "answer": "BADGER",
+        "row": 9,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 17,
+    "title": "#17 Nature and Animals (Easy) \u2014 Set 7",
+    "topic": "Nature and Animals",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Large plains grazer",
+        "answer": "BISON",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Long-legged wading bird",
+        "answer": "HERON",
+        "row": 3,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Flightless southern swimmer",
+        "answer": "PENGUIN",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Migratory orange-black butterfly",
+        "answer": "MONARCH",
+        "row": 2,
+        "column": 14
+      },
+      {
+        "direction": "down",
+        "clue": "Playful aquatic mammal",
+        "answer": "OTTER",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Narrow mountain crest",
+        "answer": "RIDGE",
+        "row": 6,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Burrowing mammal with striped face",
+        "answer": "BADGER",
+        "row": 1,
+        "column": 11
+      },
+      {
+        "direction": "across",
+        "clue": "Where river meets sea",
+        "answer": "ESTUARY",
+        "row": 10,
+        "column": 8
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 18,
+    "title": "#18 Nature and Animals (Easy) \u2014 Set 8",
+    "topic": "Nature and Animals",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Woolly South American camelid",
+        "answer": "ALPACA",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Fungus-algae rock crust",
+        "answer": "LICHEN",
+        "row": 5,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Fast bird of prey",
+        "answer": "FALCON",
+        "row": 5,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Where river meets sea",
+        "answer": "ESTUARY",
+        "row": 9,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Deep gorge carved by water",
+        "answer": "CANYON",
+        "row": 10,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Reef-building marine organism",
+        "answer": "CORAL",
+        "row": 7,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 19,
+    "title": "#19 Nature and Animals (Easy) \u2014 Set 9",
+    "topic": "Nature and Animals",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Open grassy field",
+        "answer": "MEADOW",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Narrow mountain crest",
+        "answer": "RIDGE",
+        "row": 5,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Reef-building marine organism",
+        "answer": "CORAL",
+        "row": 5,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Leafy woodland spore plant",
+        "answer": "FERN",
+        "row": 9,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Fungus-algae rock crust",
+        "answer": "LICHEN",
+        "row": 3,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Woolly South American camelid",
+        "answer": "ALPACA",
+        "row": 0,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Flightless southern swimmer",
+        "answer": "PENGUIN",
+        "row": 2,
+        "column": 8
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 20,
+    "title": "#20 Nature and Animals (Easy) \u2014 Set 10",
+    "topic": "Nature and Animals",
+    "difficulty": "Easy",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Fast bird of prey",
+        "answer": "FALCON",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Playful aquatic mammal",
+        "answer": "OTTER",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Treeless cold biome",
+        "answer": "TUNDRA",
+        "row": 9,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Reef-building marine organism",
+        "answer": "CORAL",
+        "row": 3,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Deep gorge carved by water",
+        "answer": "CANYON",
+        "row": 3,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Woolly South American camelid",
+        "answer": "ALPACA",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Slow-moving ice river",
+        "answer": "GLACIER",
+        "row": 5,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Migratory orange-black butterfly",
+        "answer": "MONARCH",
+        "row": 0,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 21,
+    "title": "#21 Science and Technology (Medium) \u2014 Set 1",
+    "topic": "Science and Technology",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Encodes or decodes media",
+        "answer": "CODEC",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Closed electrical path",
+        "answer": "CIRCUIT",
+        "row": 7,
+        "column": 9
+      },
+      {
+        "direction": "down",
+        "clue": "Metal mixture",
+        "answer": "ALLOY",
+        "row": 4,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Curved path around a body",
+        "answer": "ORBIT",
+        "row": 9,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Core of an operating system",
+        "answer": "KERNEL",
+        "row": 5,
+        "column": 1
+      },
+      {
+        "direction": "across",
+        "clue": "Base-two number system",
+        "answer": "BINARY",
+        "row": 12,
+        "column": 8
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 22,
+    "title": "#22 Science and Technology (Medium) \u2014 Set 2",
+    "topic": "Science and Technology",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Automated mechanical machine",
+        "answer": "ROBOT",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Provides network resources",
+        "answer": "SERVER",
+        "row": 2,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Focused coherent light beam",
+        "answer": "LASER",
+        "row": 4,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Modulates network signals",
+        "answer": "MODEM",
+        "row": 6,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Base-two number system",
+        "answer": "BINARY",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "direction": "across",
+        "clue": "Positive electrode",
+        "answer": "ANODE",
+        "row": 9,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Network data unit",
+        "answer": "PACKET",
+        "row": 8,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 23,
+    "title": "#23 Science and Technology (Medium) \u2014 Set 3",
+    "topic": "Science and Technology",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Metal mixture",
+        "answer": "ALLOY",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Modulates network signals",
+        "answer": "MODEM",
+        "row": 6,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Smallest digital screen dot",
+        "answer": "PIXEL",
+        "row": 9,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Core of an operating system",
+        "answer": "KERNEL",
+        "row": 2,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Automated mechanical machine",
+        "answer": "ROBOT",
+        "row": 4,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Network data unit",
+        "answer": "PACKET",
+        "row": 9,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Fast temporary memory store",
+        "answer": "CACHE",
+        "row": 3,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Quantum packet of light",
+        "answer": "PHOTON",
+        "row": 1,
+        "column": 10
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 24,
+    "title": "#24 Science and Technology (Medium) \u2014 Set 4",
+    "topic": "Science and Technology",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Quantum packet of light",
+        "answer": "PHOTON",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Core of an operating system",
+        "answer": "KERNEL",
+        "row": 4,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Provides network resources",
+        "answer": "SERVER",
+        "row": 5,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Splits white light into colors",
+        "answer": "PRISM",
+        "row": 4,
+        "column": 13
+      },
+      {
+        "direction": "down",
+        "clue": "Modulates network signals",
+        "answer": "MODEM",
+        "row": 6,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Encodes or decodes media",
+        "answer": "CODEC",
+        "row": 9,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 25,
+    "title": "#25 Science and Technology (Medium) \u2014 Set 5",
+    "topic": "Science and Technology",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Quantum packet of light",
+        "answer": "PHOTON",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Splits white light into colors",
+        "answer": "PRISM",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Neuron junction",
+        "answer": "SYNAPSE",
+        "row": 10,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Closed electrical path",
+        "answer": "CIRCUIT",
+        "row": 1,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Encodes or decodes media",
+        "answer": "CODEC",
+        "row": 4,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Positive electrode",
+        "answer": "ANODE",
+        "row": 10,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Smallest digital screen dot",
+        "answer": "PIXEL",
+        "row": 2,
+        "column": 6
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 26,
+    "title": "#26 Science and Technology (Medium) \u2014 Set 6",
+    "topic": "Science and Technology",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Automated mechanical machine",
+        "answer": "ROBOT",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Provides network resources",
+        "answer": "SERVER",
+        "row": 2,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Encodes or decodes media",
+        "answer": "CODEC",
+        "row": 6,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Base-two number system",
+        "answer": "BINARY",
+        "row": 4,
+        "column": 1
+      },
+      {
+        "direction": "across",
+        "clue": "Detects physical changes",
+        "answer": "SENSOR",
+        "row": 2,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Neuron junction",
+        "answer": "SYNAPSE",
+        "row": 9,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Quantum packet of light",
+        "answer": "PHOTON",
+        "row": 0,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Smallest digital screen dot",
+        "answer": "PIXEL",
+        "row": 0,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 27,
+    "title": "#27 Science and Technology (Medium) \u2014 Set 7",
+    "topic": "Science and Technology",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Positive electrode",
+        "answer": "ANODE",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Modulates network signals",
+        "answer": "MODEM",
+        "row": 4,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Encodes or decodes media",
+        "answer": "CODEC",
+        "row": 5,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Smallest digital screen dot",
+        "answer": "PIXEL",
+        "row": 2,
+        "column": 11
+      },
+      {
+        "direction": "down",
+        "clue": "Focused coherent light beam",
+        "answer": "LASER",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Curved path around a body",
+        "answer": "ORBIT",
+        "row": 7,
+        "column": 7
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 28,
+    "title": "#28 Science and Technology (Medium) \u2014 Set 8",
+    "topic": "Science and Technology",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Metal mixture",
+        "answer": "ALLOY",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Core of an operating system",
+        "answer": "KERNEL",
+        "row": 2,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Provides network resources",
+        "answer": "SERVER",
+        "row": 4,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Neuron junction",
+        "answer": "SYNAPSE",
+        "row": 6,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Base-two number system",
+        "answer": "BINARY",
+        "row": 9,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Network data unit",
+        "answer": "PACKET",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Positive electrode",
+        "answer": "ANODE",
+        "row": 12,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 29,
+    "title": "#29 Science and Technology (Medium) \u2014 Set 9",
+    "topic": "Science and Technology",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Network data unit",
+        "answer": "PACKET",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Quantum packet of light",
+        "answer": "PHOTON",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Curved path around a body",
+        "answer": "ORBIT",
+        "row": 11,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Automated mechanical machine",
+        "answer": "ROBOT",
+        "row": 9,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Modulates network signals",
+        "answer": "MODEM",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Encodes or decodes media",
+        "answer": "CODEC",
+        "row": 3,
+        "column": 6
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 30,
+    "title": "#30 Science and Technology (Medium) \u2014 Set 10",
+    "topic": "Science and Technology",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Neuron junction",
+        "answer": "SYNAPSE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Modulates network signals",
+        "answer": "MODEM",
+        "row": 4,
+        "column": 10
+      },
+      {
+        "direction": "across",
+        "clue": "Positive electrode",
+        "answer": "ANODE",
+        "row": 5,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Fast temporary memory store",
+        "answer": "CACHE",
+        "row": 1,
+        "column": 12
+      },
+      {
+        "direction": "down",
+        "clue": "Focused coherent light beam",
+        "answer": "LASER",
+        "row": 5,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Core of an operating system",
+        "answer": "KERNEL",
+        "row": 9,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 31,
+    "title": "#31 Geography and World Cultures (Medium) \u2014 Set 1",
+    "topic": "Geography and World Cultures",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "River mouth sediment fan",
+        "answer": "DELTA",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Japanese paper folding art",
+        "answer": "ORIGAMI",
+        "row": 3,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Bustling market street",
+        "answer": "BAZAAR",
+        "row": 4,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Shallow coastal body of water",
+        "answer": "LAGOON",
+        "row": 7,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Tiered East Asian tower",
+        "answer": "PAGODA",
+        "row": 3,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Flat-topped steep hill",
+        "answer": "MESA",
+        "row": 1,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Festive celebration",
+        "answer": "FIESTA",
+        "row": 8,
+        "column": 0
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 32,
+    "title": "#32 Geography and World Cultures (Medium) \u2014 Set 2",
+    "topic": "Geography and World Cultures",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Festive celebration",
+        "answer": "FIESTA",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Flat-topped steep hill",
+        "answer": "MESA",
+        "row": 6,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Frozen northern plain",
+        "answer": "TUNDRA",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Tiered East Asian tower",
+        "answer": "PAGODA",
+        "row": 12,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "River mouth sediment fan",
+        "answer": "DELTA",
+        "row": 3,
+        "column": 9
+      },
+      {
+        "direction": "down",
+        "clue": "Bustling market street",
+        "answer": "BAZAAR",
+        "row": 9,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Traditional draped South Asian garment",
+        "answer": "SARI",
+        "row": 14,
+        "column": 2
+      },
+      {
+        "direction": "across",
+        "clue": "Long narrow glacial inlet",
+        "answer": "FJORD",
+        "row": 3,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 33,
+    "title": "#33 Geography and World Cultures (Medium) \u2014 Set 3",
+    "topic": "Geography and World Cultures",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Seasonal wind and rain pattern",
+        "answer": "MONSOON",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Traditional draped South Asian garment",
+        "answer": "SARI",
+        "row": 7,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Chain or cluster of islands",
+        "answer": "ARCHIPELAGO",
+        "row": 10,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Bustling market street",
+        "answer": "BAZAAR",
+        "row": 9,
+        "column": 11
+      },
+      {
+        "direction": "across",
+        "clue": "Long narrow glacial inlet",
+        "answer": "FJORD",
+        "row": 14,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Tropical grass plain with scattered trees",
+        "answer": "SAVANNA",
+        "row": 12,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 34,
+    "title": "#34 Geography and World Cultures (Medium) \u2014 Set 4",
+    "topic": "Geography and World Cultures",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Traditional Japanese robe",
+        "answer": "KIMONO",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Frozen northern plain",
+        "answer": "TUNDRA",
+        "row": 5,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Traveling desert merchant group",
+        "answer": "CARAVAN",
+        "row": 10,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "River mouth sediment fan",
+        "answer": "DELTA",
+        "row": 5,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Tropical grass plain with scattered trees",
+        "answer": "SAVANNA",
+        "row": 5,
+        "column": 11
+      },
+      {
+        "direction": "down",
+        "clue": "Shallow coastal body of water",
+        "answer": "LAGOON",
+        "row": 9,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Festive celebration",
+        "answer": "FIESTA",
+        "row": 0,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 35,
+    "title": "#35 Geography and World Cultures (Medium) \u2014 Set 5",
+    "topic": "Geography and World Cultures",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Frozen northern plain",
+        "answer": "TUNDRA",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Festive celebration",
+        "answer": "FIESTA",
+        "row": 2,
+        "column": 9
+      },
+      {
+        "direction": "down",
+        "clue": "Ring-shaped coral island",
+        "answer": "ATOLL",
+        "row": 6,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Seasonal wind and rain pattern",
+        "answer": "MONSOON",
+        "row": 5,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Tiered East Asian tower",
+        "answer": "PAGODA",
+        "row": 2,
+        "column": 11
+      },
+      {
+        "direction": "across",
+        "clue": "Shallow coastal body of water",
+        "answer": "LAGOON",
+        "row": 10,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Traditional draped South Asian garment",
+        "answer": "SARI",
+        "row": 3,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "River mouth sediment fan",
+        "answer": "DELTA",
+        "row": 6,
+        "column": 0
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 36,
+    "title": "#36 Geography and World Cultures (Medium) \u2014 Set 6",
+    "topic": "Geography and World Cultures",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Seasonal wind and rain pattern",
+        "answer": "MONSOON",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Traveling desert merchant group",
+        "answer": "CARAVAN",
+        "row": 1,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Vast North African desert",
+        "answer": "SAHARA",
+        "row": 4,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Ring-shaped coral island",
+        "answer": "ATOLL",
+        "row": 2,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Japanese paper folding art",
+        "answer": "ORIGAMI",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Festive celebration",
+        "answer": "FIESTA",
+        "row": 1,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 37,
+    "title": "#37 Geography and World Cultures (Medium) \u2014 Set 7",
+    "topic": "Geography and World Cultures",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Japanese paper folding art",
+        "answer": "ORIGAMI",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Frozen northern plain",
+        "answer": "TUNDRA",
+        "row": 2,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Bustling market street",
+        "answer": "BAZAAR",
+        "row": 2,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Seasonal wind and rain pattern",
+        "answer": "MONSOON",
+        "row": 7,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Festive celebration",
+        "answer": "FIESTA",
+        "row": 10,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "River mouth sediment fan",
+        "answer": "DELTA",
+        "row": 5,
+        "column": 1
+      },
+      {
+        "direction": "across",
+        "clue": "Long narrow glacial inlet",
+        "answer": "FJORD",
+        "row": 12,
+        "column": 7
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 38,
+    "title": "#38 Geography and World Cultures (Medium) \u2014 Set 8",
+    "topic": "Geography and World Cultures",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Vast North African desert",
+        "answer": "SAHARA",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "River mouth sediment fan",
+        "answer": "DELTA",
+        "row": 3,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Long narrow glacial inlet",
+        "answer": "FJORD",
+        "row": 3,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Bustling market street",
+        "answer": "BAZAAR",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Chain or cluster of islands",
+        "answer": "ARCHIPELAGO",
+        "row": 11,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Vast treeless grassland plain",
+        "answer": "STEPPE",
+        "row": 9,
+        "column": 10
+      },
+      {
+        "direction": "down",
+        "clue": "Ring-shaped coral island",
+        "answer": "ATOLL",
+        "row": 1,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Traditional Japanese robe",
+        "answer": "KIMONO",
+        "row": 8,
+        "column": 14
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 39,
+    "title": "#39 Geography and World Cultures (Medium) \u2014 Set 9",
+    "topic": "Geography and World Cultures",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Seasonal wind and rain pattern",
+        "answer": "MONSOON",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Tropical grass plain with scattered trees",
+        "answer": "SAVANNA",
+        "row": 2,
+        "column": 10
+      },
+      {
+        "direction": "down",
+        "clue": "Traditional draped South Asian garment",
+        "answer": "SARI",
+        "row": 7,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Chain or cluster of islands",
+        "answer": "ARCHIPELAGO",
+        "row": 5,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Vast treeless grassland plain",
+        "answer": "STEPPE",
+        "row": 0,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Long narrow glacial inlet",
+        "answer": "FJORD",
+        "row": 9,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 40,
+    "title": "#40 Geography and World Cultures (Medium) \u2014 Set 10",
+    "topic": "Geography and World Cultures",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Chain or cluster of islands",
+        "answer": "ARCHIPELAGO",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Long narrow glacial inlet",
+        "answer": "FJORD",
+        "row": 5,
+        "column": 12
+      },
+      {
+        "direction": "down",
+        "clue": "Japanese paper folding art",
+        "answer": "ORIGAMI",
+        "row": 6,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Seasonal wind and rain pattern",
+        "answer": "MONSOON",
+        "row": 11,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Tropical grass plain with scattered trees",
+        "answer": "SAVANNA",
+        "row": 1,
+        "column": 10
+      },
+      {
+        "direction": "down",
+        "clue": "Flat-topped steep hill",
+        "answer": "MESA",
+        "row": 6,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Shallow coastal body of water",
+        "answer": "LAGOON",
+        "row": 9,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 41,
+    "title": "#41 History and Inventions (Medium) \u2014 Set 1",
+    "topic": "History and Inventions",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Swinging clock regulator",
+        "answer": "PENDULUM",
+        "row": 7,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Pulped paper craft material",
+        "answer": "PAPIER",
+        "row": 5,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Blacksmith hammering block",
+        "answer": "ANVIL",
+        "row": 3,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Alfred Nobel explosive invention",
+        "answer": "DYNAMITE",
+        "row": 5,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Precision thickness gauge",
+        "answer": "CALIPER",
+        "row": 3,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Roman water transport channel",
+        "answer": "AQUEDUCT",
+        "row": 12,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Movable-type book press",
+        "answer": "PRINTING",
+        "row": 2,
+        "column": 13
+      },
+      {
+        "direction": "across",
+        "clue": "Rotary fluid-driven engine",
+        "answer": "TURBINE",
+        "row": 10,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 42,
+    "title": "#42 History and Inventions (Medium) \u2014 Set 2",
+    "topic": "History and Inventions",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Precision thickness gauge",
+        "answer": "CALIPER",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Magnetic navigation instrument",
+        "answer": "COMPASS",
+        "row": 3,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Early long-distance wire message system",
+        "answer": "TELEGRAPH",
+        "row": 6,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Alfred Nobel explosive invention",
+        "answer": "DYNAMITE",
+        "row": 5,
+        "column": 1
+      },
+      {
+        "direction": "across",
+        "clue": "Blacksmith hammering block",
+        "answer": "ANVIL",
+        "row": 12,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Ancient circular rotational invention",
+        "answer": "WHEEL",
+        "row": 9,
+        "column": 7
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 43,
+    "title": "#43 History and Inventions (Medium) \u2014 Set 3",
+    "topic": "History and Inventions",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Edison early sound recorder",
+        "answer": "PHONOGRAPH",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Magnetic navigation instrument",
+        "answer": "COMPASS",
+        "row": 6,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Ship steering blade",
+        "answer": "RUDDER",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Swinging clock regulator",
+        "answer": "PENDULUM",
+        "row": 7,
+        "column": 10
+      },
+      {
+        "direction": "across",
+        "clue": "Air-pumping forge tool",
+        "answer": "BELLOWS",
+        "row": 11,
+        "column": 0
+      },
+      {
+        "direction": "across",
+        "clue": "Alfred Nobel explosive invention",
+        "answer": "DYNAMITE",
+        "row": 14,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Rotary fluid-driven engine",
+        "answer": "TURBINE",
+        "row": 8,
+        "column": 0
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 44,
+    "title": "#44 History and Inventions (Medium) \u2014 Set 4",
+    "topic": "History and Inventions",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Pulped paper craft material",
+        "answer": "PAPIER",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Roman water transport channel",
+        "answer": "AQUEDUCT",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Edison early sound recorder",
+        "answer": "PHONOGRAPH",
+        "row": 0,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Swinging clock regulator",
+        "answer": "PENDULUM",
+        "row": 0,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Magnetic navigation instrument",
+        "answer": "COMPASS",
+        "row": 4,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Historical star-measuring device",
+        "answer": "ASTROLABE",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "direction": "across",
+        "clue": "Movable-type book press",
+        "answer": "PRINTING",
+        "row": 11,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Ship steering blade",
+        "answer": "RUDDER",
+        "row": 9,
+        "column": 7
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 45,
+    "title": "#45 History and Inventions (Medium) \u2014 Set 5",
+    "topic": "History and Inventions",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Precision thickness gauge",
+        "answer": "CALIPER",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Pulped paper craft material",
+        "answer": "PAPIER",
+        "row": 5,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Air-pumping forge tool",
+        "answer": "BELLOWS",
+        "row": 4,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Historical star-measuring device",
+        "answer": "ASTROLABE",
+        "row": 10,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient circular rotational invention",
+        "answer": "WHEEL",
+        "row": 8,
+        "column": 13
+      },
+      {
+        "direction": "across",
+        "clue": "Shadow-casting timepiece",
+        "answer": "SUNDIAL",
+        "row": 12,
+        "column": 7
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 46,
+    "title": "#46 History and Inventions (Medium) \u2014 Set 6",
+    "topic": "History and Inventions",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Pulped paper craft material",
+        "answer": "PAPIER",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Rotary fluid-driven engine",
+        "answer": "TURBINE",
+        "row": 3,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Ancient circular rotational invention",
+        "answer": "WHEEL",
+        "row": 9,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Historical star-measuring device",
+        "answer": "ASTROLABE",
+        "row": 5,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Ship steering blade",
+        "answer": "RUDDER",
+        "row": 1,
+        "column": 12
+      },
+      {
+        "direction": "across",
+        "clue": "Precision thickness gauge",
+        "answer": "CALIPER",
+        "row": 1,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Roman water transport channel",
+        "answer": "AQUEDUCT",
+        "row": 3,
+        "column": 0
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 47,
+    "title": "#47 History and Inventions (Medium) \u2014 Set 7",
+    "topic": "History and Inventions",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Pulped paper craft material",
+        "answer": "PAPIER",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Swinging clock regulator",
+        "answer": "PENDULUM",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Historical star-measuring device",
+        "answer": "ASTROLABE",
+        "row": 4,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Early long-distance wire message system",
+        "answer": "TELEGRAPH",
+        "row": 12,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Ancient circular rotational invention",
+        "answer": "WHEEL",
+        "row": 12,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Movable-type book press",
+        "answer": "PRINTING",
+        "row": 2,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Ship steering blade",
+        "answer": "RUDDER",
+        "row": 8,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Shadow-casting timepiece",
+        "answer": "SUNDIAL",
+        "row": 7,
+        "column": 12
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 48,
+    "title": "#48 History and Inventions (Medium) \u2014 Set 8",
+    "topic": "History and Inventions",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Rotary fluid-driven engine",
+        "answer": "TURBINE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Swinging clock regulator",
+        "answer": "PENDULUM",
+        "row": 6,
+        "column": 10
+      },
+      {
+        "direction": "across",
+        "clue": "Historical star-measuring device",
+        "answer": "ASTROLABE",
+        "row": 11,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Pulped paper craft material",
+        "answer": "PAPIER",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Precision thickness gauge",
+        "answer": "CALIPER",
+        "row": 1,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Roman water transport channel",
+        "answer": "AQUEDUCT",
+        "row": 0,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 49,
+    "title": "#49 History and Inventions (Medium) \u2014 Set 9",
+    "topic": "History and Inventions",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Movable-type book press",
+        "answer": "PRINTING",
+        "row": 7,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Precision thickness gauge",
+        "answer": "CALIPER",
+        "row": 3,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Pulped paper craft material",
+        "answer": "PAPIER",
+        "row": 4,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Blacksmith hammering block",
+        "answer": "ANVIL",
+        "row": 5,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Rotary fluid-driven engine",
+        "answer": "TURBINE",
+        "row": 7,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Navigational angle instrument",
+        "answer": "SEXTANT",
+        "row": 12,
+        "column": 2
+      },
+      {
+        "direction": "across",
+        "clue": "Air-pumping forge tool",
+        "answer": "BELLOWS",
+        "row": 10,
+        "column": 7
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 50,
+    "title": "#50 History and Inventions (Medium) \u2014 Set 10",
+    "topic": "History and Inventions",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Early long-distance wire message system",
+        "answer": "TELEGRAPH",
+        "row": 7,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient circular rotational invention",
+        "answer": "WHEEL",
+        "row": 4,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Ship steering blade",
+        "answer": "RUDDER",
+        "row": 2,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Swinging clock regulator",
+        "answer": "PENDULUM",
+        "row": 6,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Air-pumping forge tool",
+        "answer": "BELLOWS",
+        "row": 11,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Weaving frame for cloth",
+        "answer": "LOOM",
+        "row": 13,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Roman water transport channel",
+        "answer": "AQUEDUCT",
+        "row": 3,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Alfred Nobel explosive invention",
+        "answer": "DYNAMITE",
+        "row": 9,
+        "column": 6
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 51,
+    "title": "#51 Sports and Entertainment (Medium) \u2014 Set 1",
+    "topic": "Sports and Entertainment",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Net defender",
+        "answer": "GOALIE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Match official enforcing rules",
+        "answer": "REFEREE",
+        "row": 6,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Stage front drape",
+        "answer": "CURTAIN",
+        "row": 10,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Pleasing simultaneous musical notes",
+        "answer": "HARMONY",
+        "row": 5,
+        "column": 13
+      },
+      {
+        "direction": "across",
+        "clue": "Golfer bag carrier",
+        "answer": "CADDIE",
+        "row": 12,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Foul punishment in sports",
+        "answer": "PENALTY",
+        "row": 7,
+        "column": 11
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 52,
+    "title": "#52 Sports and Entertainment (Medium) \u2014 Set 2",
+    "topic": "Sports and Entertainment",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Elimination sports contest",
+        "answer": "TOURNEY",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Official team player list",
+        "answer": "ROSTER",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Foul punishment in sports",
+        "answer": "PENALTY",
+        "row": 1,
+        "column": 10
+      },
+      {
+        "direction": "across",
+        "clue": "Net defender",
+        "answer": "GOALIE",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Long-distance footrace",
+        "answer": "MARATHON",
+        "row": 5,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Mid-air ball return",
+        "answer": "VOLLEY",
+        "row": 0,
+        "column": 13
+      },
+      {
+        "direction": "across",
+        "clue": "Short high-speed race",
+        "answer": "SPRINT",
+        "row": 9,
+        "column": 0
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 53,
+    "title": "#53 Sports and Entertainment (Medium) \u2014 Set 3",
+    "topic": "Sports and Entertainment",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Pleasing simultaneous musical notes",
+        "answer": "HARMONY",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Extra performance by demand",
+        "answer": "ENCORE",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Foul punishment in sports",
+        "answer": "PENALTY",
+        "row": 9,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Golfer bag carrier",
+        "answer": "CADDIE",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Short high-speed race",
+        "answer": "SPRINT",
+        "row": 4,
+        "column": 12
+      },
+      {
+        "direction": "across",
+        "clue": "Net defender",
+        "answer": "GOALIE",
+        "row": 10,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Large sports arena",
+        "answer": "STADIUM",
+        "row": 8,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Official team player list",
+        "answer": "ROSTER",
+        "row": 4,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 54,
+    "title": "#54 Sports and Entertainment (Medium) \u2014 Set 4",
+    "topic": "Sports and Entertainment",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Match official enforcing rules",
+        "answer": "REFEREE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Written drama or film text",
+        "answer": "SCRIPT",
+        "row": 5,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Foul punishment in sports",
+        "answer": "PENALTY",
+        "row": 9,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Classical instrumental composition",
+        "answer": "SONATA",
+        "row": 5,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Short high-speed race",
+        "answer": "SPRINT",
+        "row": 0,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Long-distance footrace",
+        "answer": "MARATHON",
+        "row": 2,
+        "column": 6
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 55,
+    "title": "#55 Sports and Entertainment (Medium) \u2014 Set 5",
+    "topic": "Sports and Entertainment",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Large sports arena",
+        "answer": "STADIUM",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Net defender",
+        "answer": "GOALIE",
+        "row": 3,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Elimination sports contest",
+        "answer": "TOURNEY",
+        "row": 4,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Afternoon theater or film show",
+        "answer": "MATINEE",
+        "row": 0,
+        "column": 11
+      },
+      {
+        "direction": "across",
+        "clue": "Narrative song or poem",
+        "answer": "BALLAD",
+        "row": 1,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Short high-speed race",
+        "answer": "SPRINT",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Written drama or film text",
+        "answer": "SCRIPT",
+        "row": 10,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 56,
+    "title": "#56 Sports and Entertainment (Medium) \u2014 Set 6",
+    "topic": "Sports and Entertainment",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Golfer bag carrier",
+        "answer": "CADDIE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Afternoon theater or film show",
+        "answer": "MATINEE",
+        "row": 2,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Net defender",
+        "answer": "GOALIE",
+        "row": 5,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Large sports arena",
+        "answer": "STADIUM",
+        "row": 3,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Elimination sports contest",
+        "answer": "TOURNEY",
+        "row": 1,
+        "column": 12
+      },
+      {
+        "direction": "down",
+        "clue": "Repeated song refrain",
+        "answer": "CHORUS",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Long-distance footrace",
+        "answer": "MARATHON",
+        "row": 10,
+        "column": 2
+      },
+      {
+        "direction": "across",
+        "clue": "Short high-speed race",
+        "answer": "SPRINT",
+        "row": 12,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 57,
+    "title": "#57 Sports and Entertainment (Medium) \u2014 Set 7",
+    "topic": "Sports and Entertainment",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Narrative song or poem",
+        "answer": "BALLAD",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Foul punishment in sports",
+        "answer": "PENALTY",
+        "row": 3,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Long-distance footrace",
+        "answer": "MARATHON",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Net defender",
+        "answer": "GOALIE",
+        "row": 10,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Match official enforcing rules",
+        "answer": "REFEREE",
+        "row": 5,
+        "column": 12
+      },
+      {
+        "direction": "across",
+        "clue": "Extra performance by demand",
+        "answer": "ENCORE",
+        "row": 4,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 58,
+    "title": "#58 Sports and Entertainment (Medium) \u2014 Set 8",
+    "topic": "Sports and Entertainment",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Narrative song or poem",
+        "answer": "BALLAD",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Stage front drape",
+        "answer": "CURTAIN",
+        "row": 3,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Afternoon theater or film show",
+        "answer": "MATINEE",
+        "row": 9,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Long-distance footrace",
+        "answer": "MARATHON",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Foul punishment in sports",
+        "answer": "PENALTY",
+        "row": 13,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Match official enforcing rules",
+        "answer": "REFEREE",
+        "row": 5,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Official team player list",
+        "answer": "ROSTER",
+        "row": 0,
+        "column": 12
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 59,
+    "title": "#59 Sports and Entertainment (Medium) \u2014 Set 9",
+    "topic": "Sports and Entertainment",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Pleasing simultaneous musical notes",
+        "answer": "HARMONY",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Net defender",
+        "answer": "GOALIE",
+        "row": 6,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Classical instrumental composition",
+        "answer": "SONATA",
+        "row": 4,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Elimination sports contest",
+        "answer": "TOURNEY",
+        "row": 11,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Mid-air ball return",
+        "answer": "VOLLEY",
+        "row": 2,
+        "column": 10
+      },
+      {
+        "direction": "across",
+        "clue": "Narrative song or poem",
+        "answer": "BALLAD",
+        "row": 4,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Stage front drape",
+        "answer": "CURTAIN",
+        "row": 8,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Written drama or film text",
+        "answer": "SCRIPT",
+        "row": 13,
+        "column": 0
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 60,
+    "title": "#60 Sports and Entertainment (Medium) \u2014 Set 10",
+    "topic": "Sports and Entertainment",
+    "difficulty": "Medium",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Short high-speed race",
+        "answer": "SPRINT",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Match official enforcing rules",
+        "answer": "REFEREE",
+        "row": 3,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Official team player list",
+        "answer": "ROSTER",
+        "row": 5,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Elimination sports contest",
+        "answer": "TOURNEY",
+        "row": 3,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Extra performance by demand",
+        "answer": "ENCORE",
+        "row": 10,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Written drama or film text",
+        "answer": "SCRIPT",
+        "row": 9,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 61,
+    "title": "#61 Advanced Science (Hard) \u2014 Set 1",
+    "topic": "Advanced Science",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Reduction-oxidation electron transfer",
+        "answer": "REDOX",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Multidimensional mathematical array",
+        "answer": "TENSOR",
+        "row": 6,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Cell division producing identical nuclei",
+        "answer": "MITOSIS",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Biological protein catalyst",
+        "answer": "ENZYME",
+        "row": 4,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Variant atom with different neutrons",
+        "answer": "ISOTOPE",
+        "row": 9,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Lowers activation energy",
+        "answer": "CATALYST",
+        "row": 2,
+        "column": 11
+      },
+      {
+        "direction": "across",
+        "clue": "Luminous active galactic core",
+        "answer": "QUASAR",
+        "row": 11,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 62,
+    "title": "#62 Advanced Science (Hard) \u2014 Set 2",
+    "topic": "Advanced Science",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Long repeating molecular chain",
+        "answer": "POLYMER",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Variant atom with different neutrons",
+        "answer": "ISOTOPE",
+        "row": 1,
+        "column": 9
+      },
+      {
+        "direction": "down",
+        "clue": "Electron probability region",
+        "answer": "ORBITAL",
+        "row": 1,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Elementary fermion like electron",
+        "answer": "LEPTON",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Change in nucleotide sequence",
+        "answer": "MUTATION",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Force-carrying subatomic particle",
+        "answer": "BOSON",
+        "row": 13,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Luminous active galactic core",
+        "answer": "QUASAR",
+        "row": 10,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Complete organism DNA set",
+        "answer": "GENOME",
+        "row": 0,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 63,
+    "title": "#63 Advanced Science (Hard) \u2014 Set 3",
+    "topic": "Advanced Science",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Reduction-oxidation electron transfer",
+        "answer": "REDOX",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Angular unit based on arc length",
+        "answer": "RADIAN",
+        "row": 5,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Ionized fourth state of matter",
+        "answer": "PLASMA",
+        "row": 9,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Luminous active galactic core",
+        "answer": "QUASAR",
+        "row": 5,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Change in nucleotide sequence",
+        "answer": "MUTATION",
+        "row": 4,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Complete organism DNA set",
+        "answer": "GENOME",
+        "row": 11,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 64,
+    "title": "#64 Advanced Science (Hard) \u2014 Set 4",
+    "topic": "Advanced Science",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Reduction-oxidation electron transfer",
+        "answer": "REDOX",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Complete organism DNA set",
+        "answer": "GENOME",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Biological protein catalyst",
+        "answer": "ENZYME",
+        "row": 9,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Elementary fermion like electron",
+        "answer": "LEPTON",
+        "row": 5,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Long repeating molecular chain",
+        "answer": "POLYMER",
+        "row": 1,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Electron probability region",
+        "answer": "ORBITAL",
+        "row": 2,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Multidimensional mathematical array",
+        "answer": "TENSOR",
+        "row": 8,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 65,
+    "title": "#65 Advanced Science (Hard) \u2014 Set 5",
+    "topic": "Advanced Science",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Measure of thermodynamic disorder",
+        "answer": "ENTROPY",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Elementary fermion like electron",
+        "answer": "LEPTON",
+        "row": 4,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Reduction-oxidation electron transfer",
+        "answer": "REDOX",
+        "row": 5,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Force-carrying subatomic particle",
+        "answer": "BOSON",
+        "row": 9,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Electron probability region",
+        "answer": "ORBITAL",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Long repeating molecular chain",
+        "answer": "POLYMER",
+        "row": 7,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Multidimensional mathematical array",
+        "answer": "TENSOR",
+        "row": 12,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Ionized fourth state of matter",
+        "answer": "PLASMA",
+        "row": 9,
+        "column": 8
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 66,
+    "title": "#66 Advanced Science (Hard) \u2014 Set 6",
+    "topic": "Advanced Science",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Multidimensional mathematical array",
+        "answer": "TENSOR",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Lowers activation energy",
+        "answer": "CATALYST",
+        "row": 5,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Cell division producing identical nuclei",
+        "answer": "MITOSIS",
+        "row": 1,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Nearly massless neutral particle",
+        "answer": "NEUTRINO",
+        "row": 7,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Change in nucleotide sequence",
+        "answer": "MUTATION",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "direction": "across",
+        "clue": "Complete organism DNA set",
+        "answer": "GENOME",
+        "row": 14,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 67,
+    "title": "#67 Advanced Science (Hard) \u2014 Set 7",
+    "topic": "Advanced Science",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Variant atom with different neutrons",
+        "answer": "ISOTOPE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Multidimensional mathematical array",
+        "answer": "TENSOR",
+        "row": 3,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Measure of thermodynamic disorder",
+        "answer": "ENTROPY",
+        "row": 5,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Elementary fermion like electron",
+        "answer": "LEPTON",
+        "row": 3,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Ionized fourth state of matter",
+        "answer": "PLASMA",
+        "row": 7,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Biological protein catalyst",
+        "answer": "ENZYME",
+        "row": 11,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Luminous active galactic core",
+        "answer": "QUASAR",
+        "row": 9,
+        "column": 7
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 68,
+    "title": "#68 Advanced Science (Hard) \u2014 Set 8",
+    "topic": "Advanced Science",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Measure of thermodynamic disorder",
+        "answer": "ENTROPY",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Nearly massless neutral particle",
+        "answer": "NEUTRINO",
+        "row": 4,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Linear operator scaling factor",
+        "answer": "EIGENVALUE",
+        "row": 9,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Change in nucleotide sequence",
+        "answer": "MUTATION",
+        "row": 11,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Long repeating molecular chain",
+        "answer": "POLYMER",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Biological protein catalyst",
+        "answer": "ENZYME",
+        "row": 4,
+        "column": 14
+      },
+      {
+        "direction": "down",
+        "clue": "Lowers activation energy",
+        "answer": "CATALYST",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Complete organism DNA set",
+        "answer": "GENOME",
+        "row": 7,
+        "column": 0
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 69,
+    "title": "#69 Advanced Science (Hard) \u2014 Set 9",
+    "topic": "Advanced Science",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Lowers activation energy",
+        "answer": "CATALYST",
+        "row": 7,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Biological protein catalyst",
+        "answer": "ENZYME",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Luminous active galactic core",
+        "answer": "QUASAR",
+        "row": 3,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Linear operator scaling factor",
+        "answer": "EIGENVALUE",
+        "row": 9,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Angular unit based on arc length",
+        "answer": "RADIAN",
+        "row": 8,
+        "column": 11
+      },
+      {
+        "direction": "across",
+        "clue": "Complete organism DNA set",
+        "answer": "GENOME",
+        "row": 5,
+        "column": 6
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 70,
+    "title": "#70 Advanced Science (Hard) \u2014 Set 10",
+    "topic": "Advanced Science",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Cell division producing identical nuclei",
+        "answer": "MITOSIS",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Complete organism DNA set",
+        "answer": "GENOME",
+        "row": 3,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Multidimensional mathematical array",
+        "answer": "TENSOR",
+        "row": 4,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Luminous active galactic core",
+        "answer": "QUASAR",
+        "row": 4,
+        "column": 10
+      },
+      {
+        "direction": "down",
+        "clue": "Reduction-oxidation electron transfer",
+        "answer": "REDOX",
+        "row": 1,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Measure of thermodynamic disorder",
+        "answer": "ENTROPY",
+        "row": 2,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Nearly massless neutral particle",
+        "answer": "NEUTRINO",
+        "row": 9,
+        "column": 6
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 71,
+    "title": "#71 World History and Civilizations (Hard) \u2014 Set 1",
+    "topic": "World History and Civilizations",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Multi-territory sovereign realm",
+        "answer": "EMPIRE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient bound manuscript volume",
+        "answer": "CODEX",
+        "row": 4,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "High royal advisor in ancient states",
+        "answer": "VIZIER",
+        "row": 2,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Roman official protecting plebeians",
+        "answer": "TRIBUNE",
+        "row": 3,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Official population count",
+        "answer": "CENSUS",
+        "row": 1,
+        "column": 11
+      },
+      {
+        "direction": "across",
+        "clue": "Early Mesoamerican civilization",
+        "answer": "OLMECS",
+        "row": 4,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient Greek citizen foot soldier",
+        "answer": "HOPLITE",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient Egyptian reed writing sheet",
+        "answer": "PAPYRUS",
+        "row": 5,
+        "column": 6
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 72,
+    "title": "#72 World History and Civilizations (Hard) \u2014 Set 2",
+    "topic": "World History and Civilizations",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Ancient Egyptian reed writing sheet",
+        "answer": "PAPYRUS",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Roman governing council",
+        "answer": "SENATE",
+        "row": 7,
+        "column": 10
+      },
+      {
+        "direction": "down",
+        "clue": "Official royal messenger",
+        "answer": "HERALD",
+        "row": 4,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Sovereign rule by king or queen",
+        "answer": "MONARCHY",
+        "row": 3,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Multi-territory sovereign realm",
+        "answer": "EMPIRE",
+        "row": 3,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "High royal advisor in ancient states",
+        "answer": "VIZIER",
+        "row": 0,
+        "column": 10
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 73,
+    "title": "#73 World History and Civilizations (Hard) \u2014 Set 3",
+    "topic": "World History and Civilizations",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Ancient Mesopotamian cradle civilization",
+        "answer": "SUMERIA",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Roman governing council",
+        "answer": "SENATE",
+        "row": 6,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Ancient bound manuscript volume",
+        "answer": "CODEX",
+        "row": 11,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient Greek citizen foot soldier",
+        "answer": "HOPLITE",
+        "row": 3,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Early Mesoamerican civilization",
+        "answer": "OLMECS",
+        "row": 4,
+        "column": 9
+      },
+      {
+        "direction": "down",
+        "clue": "Multi-territory sovereign realm",
+        "answer": "EMPIRE",
+        "row": 4,
+        "column": 12
+      },
+      {
+        "direction": "down",
+        "clue": "Historical or sacred remnant",
+        "answer": "RELIC",
+        "row": 0,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 74,
+    "title": "#74 World History and Civilizations (Hard) \u2014 Set 4",
+    "topic": "World History and Civilizations",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Fortified urban stronghold",
+        "answer": "CITADEL",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Roman governing council",
+        "answer": "SENATE",
+        "row": 2,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Ancient Egyptian ruler",
+        "answer": "PHARAOH",
+        "row": 5,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Ancient Mesopotamian cradle civilization",
+        "answer": "SUMERIA",
+        "row": 3,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient bound manuscript volume",
+        "answer": "CODEX",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Official population count",
+        "answer": "CENSUS",
+        "row": 10,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Official royal messenger",
+        "answer": "HERALD",
+        "row": 5,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 75,
+    "title": "#75 World History and Civilizations (Hard) \u2014 Set 5",
+    "topic": "World History and Civilizations",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Official royal messenger",
+        "answer": "HERALD",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Fortified urban stronghold",
+        "answer": "CITADEL",
+        "row": 3,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Ancient bound manuscript volume",
+        "answer": "CODEX",
+        "row": 3,
+        "column": 9
+      },
+      {
+        "direction": "down",
+        "clue": "Official population count",
+        "answer": "CENSUS",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient Mesopotamian cradle civilization",
+        "answer": "SUMERIA",
+        "row": 1,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Early Mesoamerican civilization",
+        "answer": "OLMECS",
+        "row": 9,
+        "column": 8
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 76,
+    "title": "#76 World History and Civilizations (Hard) \u2014 Set 6",
+    "topic": "World History and Civilizations",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Persian provincial governor",
+        "answer": "SATRAP",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient Egyptian ruler",
+        "answer": "PHARAOH",
+        "row": 3,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Roman official protecting plebeians",
+        "answer": "TRIBUNE",
+        "row": 6,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Early Mesoamerican civilization",
+        "answer": "OLMECS",
+        "row": 12,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Official royal messenger",
+        "answer": "HERALD",
+        "row": 4,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Ancient Mesopotamian cradle civilization",
+        "answer": "SUMERIA",
+        "row": 10,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Fortified urban stronghold",
+        "answer": "CITADEL",
+        "row": 0,
+        "column": 10
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 77,
+    "title": "#77 World History and Civilizations (Hard) \u2014 Set 7",
+    "topic": "World History and Civilizations",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Roman public square",
+        "answer": "FORUM",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient Greek citizen foot soldier",
+        "answer": "HOPLITE",
+        "row": 6,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Fortified urban stronghold",
+        "answer": "CITADEL",
+        "row": 12,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Persian provincial governor",
+        "answer": "SATRAP",
+        "row": 8,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient Egyptian reed writing sheet",
+        "answer": "PAPYRUS",
+        "row": 2,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Roman official protecting plebeians",
+        "answer": "TRIBUNE",
+        "row": 10,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Sovereign rule by king or queen",
+        "answer": "MONARCHY",
+        "row": 3,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Hereditary ruling family line",
+        "answer": "DYNASTY",
+        "row": 2,
+        "column": 12
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 78,
+    "title": "#78 World History and Civilizations (Hard) \u2014 Set 8",
+    "topic": "World History and Civilizations",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Ancient bound manuscript volume",
+        "answer": "CODEX",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Sovereign rule by king or queen",
+        "answer": "MONARCHY",
+        "row": 2,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "High royal advisor in ancient states",
+        "answer": "VIZIER",
+        "row": 3,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Fortified urban stronghold",
+        "answer": "CITADEL",
+        "row": 4,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Official population count",
+        "answer": "CENSUS",
+        "row": 3,
+        "column": 12
+      },
+      {
+        "direction": "down",
+        "clue": "Official royal messenger",
+        "answer": "HERALD",
+        "row": 1,
+        "column": 10
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 79,
+    "title": "#79 World History and Civilizations (Hard) \u2014 Set 9",
+    "topic": "World History and Civilizations",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Roman governing council",
+        "answer": "SENATE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Roman official protecting plebeians",
+        "answer": "TRIBUNE",
+        "row": 1,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Ancient Mesopotamian cradle civilization",
+        "answer": "SUMERIA",
+        "row": 2,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Sovereign rule by king or queen",
+        "answer": "MONARCHY",
+        "row": 4,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient bound manuscript volume",
+        "answer": "CODEX",
+        "row": 4,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Hereditary ruling family line",
+        "answer": "DYNASTY",
+        "row": 11,
+        "column": 1
+      },
+      {
+        "direction": "across",
+        "clue": "Official royal messenger",
+        "answer": "HERALD",
+        "row": 10,
+        "column": 7
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 80,
+    "title": "#80 World History and Civilizations (Hard) \u2014 Set 10",
+    "topic": "World History and Civilizations",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Roman public square",
+        "answer": "FORUM",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient Greek citizen foot soldier",
+        "answer": "HOPLITE",
+        "row": 6,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Historical or sacred remnant",
+        "answer": "RELIC",
+        "row": 10,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "High royal advisor in ancient states",
+        "answer": "VIZIER",
+        "row": 12,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Ancient Mesopotamian cradle civilization",
+        "answer": "SUMERIA",
+        "row": 5,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Roman governing council",
+        "answer": "SENATE",
+        "row": 5,
+        "column": 9
+      },
+      {
+        "direction": "down",
+        "clue": "Persian provincial governor",
+        "answer": "SATRAP",
+        "row": 3,
+        "column": 13
+      },
+      {
+        "direction": "across",
+        "clue": "Ancient Egyptian reed writing sheet",
+        "answer": "PAPYRUS",
+        "row": 3,
+        "column": 7
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 81,
+    "title": "#81 Literature, Language and Arts (Hard) \u2014 Set 1",
+    "topic": "Literature, Language and Arts",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Wet-plaster mural painting",
+        "answer": "FRESCO",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Repeated initial consonant sounds",
+        "answer": "ALLITERATION",
+        "row": 1,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Woven painting surface",
+        "answer": "CANVAS",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Smallest meaningful language unit",
+        "answer": "MORPHEME",
+        "row": 6,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Non-literal fixed expression",
+        "answer": "IDIOM",
+        "row": 11,
+        "column": 2
+      },
+      {
+        "direction": "across",
+        "clue": "Short moral tale often with animals",
+        "answer": "FABLE",
+        "row": 3,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 82,
+    "title": "#82 Literature, Language and Arts (Hard) \u2014 Set 2",
+    "topic": "Literature, Language and Arts",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Woven painting surface",
+        "answer": "CANVAS",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Acid-incised metal printmaking",
+        "answer": "ETCHING",
+        "row": 2,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Repeated initial consonant sounds",
+        "answer": "ALLITERATION",
+        "row": 0,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Non-literal fixed expression",
+        "answer": "IDIOM",
+        "row": 10,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Implicit figure of speech",
+        "answer": "METAPHOR",
+        "row": 0,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Ironical critique of folly",
+        "answer": "SATIRE",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Grouped lines in a poem",
+        "answer": "STANZA",
+        "row": 2,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 83,
+    "title": "#83 Literature, Language and Arts (Hard) \u2014 Set 3",
+    "topic": "Literature, Language and Arts",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Ironical critique of folly",
+        "answer": "SATIRE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Fourteen-line poetic form",
+        "answer": "SONNET",
+        "row": 2,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Egg-yolk pigment medium",
+        "answer": "TEMPERA",
+        "row": 2,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Grouped lines in a poem",
+        "answer": "STANZA",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Woven painting surface",
+        "answer": "CANVAS",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "direction": "across",
+        "clue": "Long narrative heroic poem",
+        "answer": "EPIC",
+        "row": 3,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Acid-incised metal printmaking",
+        "answer": "ETCHING",
+        "row": 1,
+        "column": 11
+      },
+      {
+        "direction": "down",
+        "clue": "Sentence structure rules",
+        "answer": "SYNTAX",
+        "row": 0,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 84,
+    "title": "#84 Literature, Language and Arts (Hard) \u2014 Set 4",
+    "topic": "Literature, Language and Arts",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Ironical critique of folly",
+        "answer": "SATIRE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Woven painting surface",
+        "answer": "CANVAS",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Mournful reflective poem",
+        "answer": "ELEGY",
+        "row": 5,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Long narrative heroic poem",
+        "answer": "EPIC",
+        "row": 5,
+        "column": 9
+      },
+      {
+        "direction": "down",
+        "clue": "Acid-incised metal printmaking",
+        "answer": "ETCHING",
+        "row": 1,
+        "column": 11
+      },
+      {
+        "direction": "across",
+        "clue": "Short moral tale often with animals",
+        "answer": "FABLE",
+        "row": 10,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 85,
+    "title": "#85 Literature, Language and Arts (Hard) \u2014 Set 5",
+    "topic": "Literature, Language and Arts",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Egg-yolk pigment medium",
+        "answer": "TEMPERA",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Sentence structure rules",
+        "answer": "SYNTAX",
+        "row": 4,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Non-literal fixed expression",
+        "answer": "IDIOM",
+        "row": 3,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Ironical critique of folly",
+        "answer": "SATIRE",
+        "row": 2,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Mournful reflective poem",
+        "answer": "ELEGY",
+        "row": 5,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Grouped lines in a poem",
+        "answer": "STANZA",
+        "row": 2,
+        "column": 10
+      },
+      {
+        "direction": "down",
+        "clue": "Ordinary non-metrical writing",
+        "answer": "PROSE",
+        "row": 7,
+        "column": 7
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 86,
+    "title": "#86 Literature, Language and Arts (Hard) \u2014 Set 6",
+    "topic": "Literature, Language and Arts",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Ironical critique of folly",
+        "answer": "SATIRE",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Sentence structure rules",
+        "answer": "SYNTAX",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Grouped lines in a poem",
+        "answer": "STANZA",
+        "row": 6,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Acid-incised metal printmaking",
+        "answer": "ETCHING",
+        "row": 7,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Mournful reflective poem",
+        "answer": "ELEGY",
+        "row": 8,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Long narrative heroic poem",
+        "answer": "EPIC",
+        "row": 8,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Ordinary non-metrical writing",
+        "answer": "PROSE",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "direction": "across",
+        "clue": "Artistic or literary category",
+        "answer": "GENRE",
+        "row": 12,
+        "column": 7
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 87,
+    "title": "#87 Literature, Language and Arts (Hard) \u2014 Set 7",
+    "topic": "Literature, Language and Arts",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Artistic or literary category",
+        "answer": "GENRE",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Repeated initial consonant sounds",
+        "answer": "ALLITERATION",
+        "row": 2,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Grouped lines in a poem",
+        "answer": "STANZA",
+        "row": 9,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Ironical critique of folly",
+        "answer": "SATIRE",
+        "row": 9,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Mournful reflective poem",
+        "answer": "ELEGY",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Short moral tale often with animals",
+        "answer": "FABLE",
+        "row": 14,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 88,
+    "title": "#88 Literature, Language and Arts (Hard) \u2014 Set 8",
+    "topic": "Literature, Language and Arts",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Artistic or literary category",
+        "answer": "GENRE",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Long narrative heroic poem",
+        "answer": "EPIC",
+        "row": 7,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Ordinary non-metrical writing",
+        "answer": "PROSE",
+        "row": 3,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Wet-plaster mural painting",
+        "answer": "FRESCO",
+        "row": 4,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Matching terminal word sounds",
+        "answer": "RHYME",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Fourteen-line poetic form",
+        "answer": "SONNET",
+        "row": 4,
+        "column": 11
+      },
+      {
+        "direction": "across",
+        "clue": "Sentence structure rules",
+        "answer": "SYNTAX",
+        "row": 6,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 89,
+    "title": "#89 Literature, Language and Arts (Hard) \u2014 Set 9",
+    "topic": "Literature, Language and Arts",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Woven painting surface",
+        "answer": "CANVAS",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Repeated initial consonant sounds",
+        "answer": "ALLITERATION",
+        "row": 0,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Short moral tale often with animals",
+        "answer": "FABLE",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Wet-plaster mural painting",
+        "answer": "FRESCO",
+        "row": 10,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Mournful reflective poem",
+        "answer": "ELEGY",
+        "row": 5,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Implicit figure of speech",
+        "answer": "METAPHOR",
+        "row": 0,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Acid-incised metal printmaking",
+        "answer": "ETCHING",
+        "row": 3,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Matching terminal word sounds",
+        "answer": "RHYME",
+        "row": 0,
+        "column": 12
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 90,
+    "title": "#90 Literature, Language and Arts (Hard) \u2014 Set 10",
+    "topic": "Literature, Language and Arts",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Repeated initial consonant sounds",
+        "answer": "ALLITERATION",
+        "row": 7,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Non-literal fixed expression",
+        "answer": "IDIOM",
+        "row": 5,
+        "column": 10
+      },
+      {
+        "direction": "across",
+        "clue": "Matching terminal word sounds",
+        "answer": "RHYME",
+        "row": 9,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Short moral tale often with animals",
+        "answer": "FABLE",
+        "row": 4,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Ironical critique of folly",
+        "answer": "SATIRE",
+        "row": 5,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Egg-yolk pigment medium",
+        "answer": "TEMPERA",
+        "row": 7,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 91,
+    "title": "#91 General Knowledge Challenge (Hard) \u2014 Set 1",
+    "topic": "General Knowledge Challenge",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Wandering member of a group",
+        "answer": "NOMAD",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Minimum members needed to vote",
+        "answer": "QUORUM",
+        "row": 2,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Medieval forerunner of chemistry",
+        "answer": "ALCHEMY",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Line of longitude",
+        "answer": "MERIDIAN",
+        "row": 11,
+        "column": 7
+      },
+      {
+        "direction": "across",
+        "clue": "Self-contradictory statement",
+        "answer": "PARADOX",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "General agreement among a group",
+        "answer": "CONSENSUS",
+        "row": 6,
+        "column": 14
+      },
+      {
+        "direction": "across",
+        "clue": "Factual historical record",
+        "answer": "CHRONICLE",
+        "row": 9,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 92,
+    "title": "#92 General Knowledge Challenge (Hard) \u2014 Set 2",
+    "topic": "General Knowledge Challenge",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Forefront of a movement",
+        "answer": "VANGUARD",
+        "row": 7,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Medieval forerunner of chemistry",
+        "answer": "ALCHEMY",
+        "row": 7,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Minimum members needed to vote",
+        "answer": "QUORUM",
+        "row": 12,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Subterranean burial network",
+        "answer": "CATACOMB",
+        "row": 9,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Wandering member of a group",
+        "answer": "NOMAD",
+        "row": 3,
+        "column": 10
+      },
+      {
+        "direction": "across",
+        "clue": "Factual historical record",
+        "answer": "CHRONICLE",
+        "row": 3,
+        "column": 6
+      },
+      {
+        "direction": "across",
+        "clue": "Pithy pointed saying",
+        "answer": "EPIGRAM",
+        "row": 11,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Line of longitude",
+        "answer": "MERIDIAN",
+        "row": 5,
+        "column": 13
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 93,
+    "title": "#93 General Knowledge Challenge (Hard) \u2014 Set 3",
+    "topic": "General Knowledge Challenge",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Subterranean burial network",
+        "answer": "CATACOMB",
+        "row": 7,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Forefront of a movement",
+        "answer": "VANGUARD",
+        "row": 6,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "General agreement among a group",
+        "answer": "CONSENSUS",
+        "row": 6,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Intricate winding maze",
+        "answer": "LABYRINTH",
+        "row": 6,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Sign of something to come",
+        "answer": "HARBINGER",
+        "row": 4,
+        "column": 10
+      },
+      {
+        "direction": "across",
+        "clue": "Self-evident starting premise",
+        "answer": "AXIOM",
+        "row": 5,
+        "column": 10
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 94,
+    "title": "#94 General Knowledge Challenge (Hard) \u2014 Set 4",
+    "topic": "General Knowledge Challenge",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Intricate winding maze",
+        "answer": "LABYRINTH",
+        "row": 7,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Highest point in the sky",
+        "answer": "ZENITH",
+        "row": 2,
+        "column": 11
+      },
+      {
+        "direction": "down",
+        "clue": "Minimum members needed to vote",
+        "answer": "QUORUM",
+        "row": 4,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Line of longitude",
+        "answer": "MERIDIAN",
+        "row": 0,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Self-evident starting premise",
+        "answer": "AXIOM",
+        "row": 9,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Pithy pointed saying",
+        "answer": "EPIGRAM",
+        "row": 0,
+        "column": 3
+      },
+      {
+        "direction": "across",
+        "clue": "Sign of something to come",
+        "answer": "HARBINGER",
+        "row": 2,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 95,
+    "title": "#95 General Knowledge Challenge (Hard) \u2014 Set 5",
+    "topic": "General Knowledge Challenge",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Sign of something to come",
+        "answer": "HARBINGER",
+        "row": 7,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "General agreement among a group",
+        "answer": "CONSENSUS",
+        "row": 5,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Wandering member of a group",
+        "answer": "NOMAD",
+        "row": 10,
+        "column": 8
+      },
+      {
+        "direction": "down",
+        "clue": "Collection of works or assets",
+        "answer": "PORTFOLIO",
+        "row": 5,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Minimum members needed to vote",
+        "answer": "QUORUM",
+        "row": 12,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Factual historical record",
+        "answer": "CHRONICLE",
+        "row": 6,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Extreme day-length astronomical point",
+        "answer": "SOLSTICE",
+        "row": 0,
+        "column": 10
+      },
+      {
+        "direction": "across",
+        "clue": "Celestial body alignment shadow",
+        "answer": "ECLIPSE",
+        "row": 2,
+        "column": 8
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 96,
+    "title": "#96 General Knowledge Challenge (Hard) \u2014 Set 6",
+    "topic": "General Knowledge Challenge",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Fortified defense or stronghold",
+        "answer": "BASTION",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Highest point in the sky",
+        "answer": "ZENITH",
+        "row": 3,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Extreme day-length astronomical point",
+        "answer": "SOLSTICE",
+        "row": 6,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Collection of works or assets",
+        "answer": "PORTFOLIO",
+        "row": 11,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Self-evident starting premise",
+        "answer": "AXIOM",
+        "row": 8,
+        "column": 3
+      },
+      {
+        "direction": "down",
+        "clue": "Subterranean burial network",
+        "answer": "CATACOMB",
+        "row": 0,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 97,
+    "title": "#97 General Knowledge Challenge (Hard) \u2014 Set 7",
+    "topic": "General Knowledge Challenge",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Pithy pointed saying",
+        "answer": "EPIGRAM",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Forefront of a movement",
+        "answer": "VANGUARD",
+        "row": 2,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Highest point in the sky",
+        "answer": "ZENITH",
+        "row": 4,
+        "column": 7
+      },
+      {
+        "direction": "down",
+        "clue": "Medieval forerunner of chemistry",
+        "answer": "ALCHEMY",
+        "row": 3,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "Self-evident starting premise",
+        "answer": "AXIOM",
+        "row": 8,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Subterranean burial network",
+        "answer": "CATACOMB",
+        "row": 7,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Factual historical record",
+        "answer": "CHRONICLE",
+        "row": 3,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 98,
+    "title": "#98 General Knowledge Challenge (Hard) \u2014 Set 8",
+    "topic": "General Knowledge Challenge",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Self-contradictory statement",
+        "answer": "PARADOX",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Forefront of a movement",
+        "answer": "VANGUARD",
+        "row": 6,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Medieval forerunner of chemistry",
+        "answer": "ALCHEMY",
+        "row": 11,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Line of longitude",
+        "answer": "MERIDIAN",
+        "row": 13,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Subterranean burial network",
+        "answer": "CATACOMB",
+        "row": 7,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Wandering member of a group",
+        "answer": "NOMAD",
+        "row": 3,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Highest point in the sky",
+        "answer": "ZENITH",
+        "row": 3,
+        "column": 6
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 99,
+    "title": "#99 General Knowledge Challenge (Hard) \u2014 Set 9",
+    "topic": "General Knowledge Challenge",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Wandering member of a group",
+        "answer": "NOMAD",
+        "row": 7,
+        "column": 5
+      },
+      {
+        "direction": "down",
+        "clue": "Forefront of a movement",
+        "answer": "VANGUARD",
+        "row": 6,
+        "column": 8
+      },
+      {
+        "direction": "across",
+        "clue": "Pithy pointed saying",
+        "answer": "EPIGRAM",
+        "row": 12,
+        "column": 4
+      },
+      {
+        "direction": "across",
+        "clue": "General agreement among a group",
+        "answer": "CONSENSUS",
+        "row": 10,
+        "column": 1
+      },
+      {
+        "direction": "down",
+        "clue": "Self-contradictory statement",
+        "answer": "PARADOX",
+        "row": 5,
+        "column": 2
+      },
+      {
+        "direction": "down",
+        "clue": "Fortified defense or stronghold",
+        "answer": "BASTION",
+        "row": 1,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "puzzleNumber": 100,
+    "title": "#100 General Knowledge Challenge (Hard) \u2014 Set 10",
+    "topic": "General Knowledge Challenge",
+    "difficulty": "Hard",
+    "entries": [
+      {
+        "direction": "across",
+        "clue": "Self-contradictory statement",
+        "answer": "PARADOX",
+        "row": 7,
+        "column": 4
+      },
+      {
+        "direction": "down",
+        "clue": "Minimum members needed to vote",
+        "answer": "QUORUM",
+        "row": 4,
+        "column": 6
+      },
+      {
+        "direction": "down",
+        "clue": "Factual historical record",
+        "answer": "CHRONICLE",
+        "row": 4,
+        "column": 9
+      },
+      {
+        "direction": "across",
+        "clue": "Medieval forerunner of chemistry",
+        "answer": "ALCHEMY",
+        "row": 12,
+        "column": 5
+      },
+      {
+        "direction": "across",
+        "clue": "Pithy pointed saying",
+        "answer": "EPIGRAM",
+        "row": 9,
+        "column": 0
+      },
+      {
+        "direction": "down",
+        "clue": "Extreme day-length astronomical point",
+        "answer": "SOLSTICE",
+        "row": 2,
+        "column": 0
+      },
+      {
+        "direction": "across",
+        "clue": "Celestial body alignment shadow",
+        "answer": "ECLIPSE",
+        "row": 10,
+        "column": 8
+      }
+    ]
+  }
+]
