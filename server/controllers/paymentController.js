@@ -135,7 +135,7 @@ export const verifyCrosswordPayment = async (req, res) => {
   if (purchase.status === "success") {
     return res.status(200).json({
       message: "Crossword Premium is already unlocked.",
-      hasCrosswordAcess: true,
+      hasCrosswordAccess: true,
     });
   }
 
