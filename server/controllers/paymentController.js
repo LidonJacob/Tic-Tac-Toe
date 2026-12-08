@@ -78,7 +78,7 @@ export const initializeCrosswordPayment = async (req, res) => {
       method: "POST",
       headers: {
         Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
-        "content-type": "application/json",
+        "Content-Type": "application/json",
       },
       body: JSON.stringify({
         email: req.user.email,
@@ -115,8 +115,61 @@ export const initializeCrosswordPayment = async (req, res) => {
 };
 
 export const verifyCrosswordPayment = async (req, res) => {
+  const { reference } = req.body;
 
-}
+  if (
+    typeof reference !== "string" ||
+    !/^crossword_[a-f0-9-]{36}$/i.test(reference)
+  ) {
+    throw new AppError("invalid payment reference.", 400);
+  }
+  const purchase = await CrosswordPurchase.findOne({
+    reference,
+    user: req.user._id,
+  });
+
+  if (!purchase) {
+    throw new AppError("Crossword premium payment not found.", 404);
+  }
+
+  if (purchase.status === "success") {
+    return res.status(200).json({
+      message: "Crossword Premium is already unlocked.",
+      hasCrosswordAcess: true,
+    });
+  }
+
+  if (purchase.status !== "pending") {
+    throw new AppError("This payment cannot be verified.", 400);
+  }
+
+  const response = await fetch(
+    `https://api.paystack.co/transaction/verify/${reference}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer $ {process.env.PAYSTACK_SECRET_KEY}`,
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  const data = await response.json();
+
+  if (!response.ok || !data.status) {
+    throw new AppError(data.message || "Payment verification failed.", 502);
+  }
+
+  if (data.data.status !== "success") {
+    throw new AppError("Payment was not successfull", 400);
+  }
+
+  await completeCrosswordPurchase(purchase, data.data, req.user._id);
+
+  return res.status(200).json({
+    message: "Crossword Premium Unlocked Successfully",
+    hasCrosswordAccess: true,
+  });
+};
 
 const completeUltimatePurchase = async (purchase, transaction, userId) => {
   if (
