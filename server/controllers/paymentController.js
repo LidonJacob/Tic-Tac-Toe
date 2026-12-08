@@ -77,12 +77,8 @@ export const initializeCrosswordPayment = async (req, res) => {
       );
     }
 
-    if (data.data.status === success) {
-      await completeCrosswordPurchase(
-        pendingPurchase.$assertPopulated,
-        data.data,
-        req.user._id,
-      );
+    if (data.data.status === "success") {
+      await completeCrosswordPurchase(pendingPurchase, data.data, req.user._id);
       return res.status(200).json({
         message:
           "Your previous payment was successfull.Crossword Premium is now unlocked",
@@ -582,6 +578,16 @@ export const handlePaystackWebhook = async (req, res) => {
     purchase = await UltimatePurchase.findOne({
       reference: transaction.reference,
     });
+
+    let isCrosswordPurchase = false;
+
+    if (!purchase) {
+      purchase = await CrosswordPurchase.findOne({
+        reference: transaction.refernce,
+      });
+
+      isCrosswordPurchase = Boolean(purchase);
+    }
 
     if (purchase?.status === "success") {
       return res.sendStatus(200);
