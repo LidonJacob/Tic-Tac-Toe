@@ -14,6 +14,7 @@ export const getCrosswordPuzzle = async (req, res) => {
   }
 
   if (
+    (puzzleNumber !== undefined && typeof puzzleNumber !== "string") ||
     !Number.isInteger(selectedPuzzle) ||
     selectedPuzzle < 1 ||
     selectedPuzzle > 100
