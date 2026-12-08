@@ -114,6 +114,10 @@ const initializeCrosswordPayment = async (req, res) => {
   });
 };
 
+export const verifyCrosswordPayment = async (req, res) => {
+  
+}
+
 const completeUltimatePurchase = async (purchase, transaction, userId) => {
   if (
     transaction.amount !== 10000 ||
