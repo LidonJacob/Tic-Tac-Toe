@@ -568,6 +568,7 @@ export const handlePaystackWebhook = async (req, res) => {
   }
 
   let purchase;
+  let isCrosswordPurchase = false;
   try {
     const transaction = req.body.data;
 
@@ -579,11 +580,9 @@ export const handlePaystackWebhook = async (req, res) => {
       reference: transaction.reference,
     });
 
-    let isCrosswordPurchase = false;
-
     if (!purchase) {
       purchase = await CrosswordPurchase.findOne({
-        reference: transaction.refernce,
+        reference: transaction.reference,
       });
 
       isCrosswordPurchase = Boolean(purchase);
@@ -626,11 +625,19 @@ export const handlePaystackWebhook = async (req, res) => {
     if (verifiedTransaction.status !== "success") {
       return res.sendStatus(200);
     }
-    await completeUltimatePurchase(
-      purchase,
-      verifiedTransaction,
-      purchase.user,
-    );
+    if (isCrosswordPurchase) {
+      await completeCrosswordPurchase(
+        purchase,
+        verifiedTransaction,
+        purchase.user,
+      );
+    } else {
+      await completeUltimatePurchase(
+        purchase,
+        verifiedTransaction,
+        purchase.user,
+      );
+    }
 
     return res.sendStatus(200);
   } catch (error) {
