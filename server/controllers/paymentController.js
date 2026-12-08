@@ -58,10 +58,45 @@ export const initializeCrosswordPayment = async (req, res) => {
     status: "pending",
   });
   if (pendingPurchase) {
-    throw new AppError(
-      "A Crossword Premium payment is already being processed.",
-      409,
+    const response = await fetch(
+      `https://api.paystack.co/transaction/verify/${pendingPurchase.reference}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+          "Content-Type": "application/json",
+        },
+      },
     );
+    const data = await response.json();
+
+    if (!response.ok || !data.status) {
+      throw new AppError(
+        "Unable to check your existing payment. Please try again.",
+        502,
+      );
+    }
+
+    if (data.data.status === success) {
+      await completeCrosswordPurchase(
+        pendingPurchase.$assertPopulated,
+        data.data,
+        req.user._id,
+      );
+      return res.status(200).json({
+        message:
+          "Your previous payment was successfull.Crossword Premium is now unlocked",
+        hasCrosswordAccess: true,
+      });
+    }
+    if (data.data.status === "failed" || data.data.status === "abandoned") {
+      await pendingPurchase.updateOne({ status: "failed" });
+    } else {
+      throw new AppError(
+        "You already have an unresolved payment. Please verify it before starting another one.",
+        409,
+      );
+    }
   }
 
   const reference = `crossword_${crypto.randomUUID()}`;
