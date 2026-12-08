@@ -73,7 +73,7 @@ export const initializeCrosswordPayment = async (req, res) => {
   });
 
   const response = await fetch(
-    "https://api/paystack.co/transaction/initialize",
+    "https://api.paystack.co/transaction/initialize",
     {
       method: "POST",
       headers: {
