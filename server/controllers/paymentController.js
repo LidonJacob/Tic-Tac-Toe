@@ -123,7 +123,7 @@ export const verifyCrosswordPayment = async (req, res) => {
   ) {
     throw new AppError("invalid payment reference.", 400);
   }
-  const purchase = await CrosswordPurchase.findOne({
+  let purchase = await CrosswordPurchase.findOne({
     reference,
     user: req.user._id,
   });
