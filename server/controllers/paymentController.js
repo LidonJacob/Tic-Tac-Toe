@@ -22,7 +22,7 @@ const completeCrosswordPurchase = async (purchase, transaction, userId) => {
   const session = await mongoose.startSession();
 
   try {
-    await session.withTransaction(async () => {
+    const result = await session.withTransaction(async () => {
       const updatedPurchase = await CrosswordPurchase.findOneAndUpdate(
         { _id: purchase._id, status: "pending" },
         {
@@ -33,11 +33,12 @@ const completeCrosswordPurchase = async (purchase, transaction, userId) => {
         { new: true, session },
       );
       if (!updatedPurchase) {
-        throw new Error("PURCHASE_ALREADY_PROCESSED");
+        return false;
       }
+      return true;
     });
 
-    return true;
+    return result;
   } finally {
     await session.endSession();
   }
@@ -123,7 +124,7 @@ export const verifyCrosswordPayment = async (req, res) => {
   ) {
     throw new AppError("invalid payment reference.", 400);
   }
-  let purchase = await CrosswordPurchase.findOne({
+  const purchase = await CrosswordPurchase.findOne({
     reference,
     user: req.user._id,
   });
@@ -163,7 +164,23 @@ export const verifyCrosswordPayment = async (req, res) => {
     throw new AppError("Payment was not successfull", 400);
   }
 
-  await completeCrosswordPurchase(purchase, data.data, req.user._id);
+  const completed = await completeCrosswordPurchase(
+    purchase,
+    data.data,
+    req.user._id,
+  );
+
+  if (!completed) {
+    const latestPurchase = await CrosswordPurchase.findById(purchase._id);
+
+    if (latestPurchase?.status === "success") {
+      return res.status(200).json({
+        message: "Crossword Premium is already unlocked.",
+        hasCrosswordAccess: true,
+      });
+    }
+    throw new AppError("This purchase has already been processed", 409);
+  }
 
   return res.status(200).json({
     message: "Crossword Premium Unlocked Successfully",
