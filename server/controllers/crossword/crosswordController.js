@@ -5,6 +5,22 @@ import AppError from "../../error/AppError.js";
 
 export const getCrosswordPuzzle = async (req, res) => {
   const userId = req.user._id;
+  const { puzzleNumber } = req.query;
+
+  const selectedPuzzle =
+    puzzleNumber === undefined ? progress?.currentPuzzle : Number(puzzleNumber);
+
+  if (
+    !Number.isInteger(selectedPuzzle) ||
+    selectedPuzzle < 1 ||
+    selectedPuzzle > 100
+  ) {
+    throw new AppError("Invalid crossword puzzle number", 400);
+  }
+
+  if (selectedPuzzle > progress.currentPuzzle) {
+    throw new AppError("Complete previous puzzles first", 403);
+  }
 
   let progress = await CrosswordProgress.findOne({ user: userId });
 
@@ -12,7 +28,7 @@ export const getCrosswordPuzzle = async (req, res) => {
     progress = await CrosswordProgress.create({ user: userId });
   }
 
-  if (progress.currentPuzzle > 20) {
+  if (selectedPuzzle > 20) {
     const purchase = await CrosswordPurchase.findOne({
       user: userId,
       status: "success",
@@ -24,7 +40,7 @@ export const getCrosswordPuzzle = async (req, res) => {
   }
 
   const puzzle = await CrosswordPuzzle.findOne({
-    puzzleNumber: progress.currentPuzzle,
+    puzzleNumber: selectedPuzzle,
   }).select("-entries.answer");
 
   if (!puzzle) {
