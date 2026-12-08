@@ -19,7 +19,11 @@ const crosswordPuzzleSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-
+    topic: {
+      type: String,
+      required: true,
+      trim: true,
+    },
     grid: {
       type: [[String]],
       required: true,
