@@ -3,6 +3,7 @@ import UltimatePurchase from "../models/ultimateTicTacToe/UltimatePurchase.js";
 import CrosswordPurchase from "../models/crossword/CrosswordPurchase.js";
 import User from "../models/User.js";
 import mongoose from "mongoose";
+import AppError from "../error/AppError.js";
 
 const CROSSWORD_PREMIUM_AMOUNT = 7500;
 
@@ -40,6 +41,77 @@ const completeCrosswordPurchase = async (purchase, transaction, userId) => {
   } finally {
     await session.endSession();
   }
+};
+
+const initializeCrosswordPayment = async (req, res) => {
+  const existingPurchase = await CrosswordPurchase.findOne({
+    user: req.user_id,
+    status: "success",
+  });
+  if (existingPurchase) {
+    throw new AppError("Crossword Premium is already unlocked", 409);
+  }
+
+  const pendingPurchase = await CrosswordPurchase.findOne({
+    user: req.user._id,
+    status: "pending",
+  });
+  if (pendingPurchase) {
+    throw new AppError(
+      "A Crossword Premium payment is already being processed.",
+      409,
+    );
+  }
+
+  const reference = `crossword_${crypto.randomUUID()}`;
+
+  const purchase = await CrosswordPurchase.create({
+    user: req.user_id,
+    reference,
+    amount: CROSSWORD_PREMIUM_AMOUNT,
+    currency: "KES",
+  });
+
+  const response = await fetch(
+    "https://api/paystack.co/transaction/initialize",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        email: req.user.email,
+        amount: CROSSWORD_PREMIUM_AMOUNT,
+        currency: "KES",
+        reference,
+        metadata: {
+          product: "crossword-premium",
+          userId: req.user._id.toString(),
+          purchaseId: purchase._id.toString(),
+        },
+      }),
+    },
+  );
+
+  const data = await response.json();
+
+  if (!response.ok || !data.status) {
+    await CrosswordPurchase.findByIdAndUpdate(purchase._id, {
+      status: "failed",
+    });
+
+    throw new AppError(
+      data.message || "unable to initialize Crossword premium payment",
+      502,
+    );
+  }
+
+  res.status(200).json({
+    status: "success",
+    authorizationUrl: data.data.authorization_url,
+    reference: data.data.reference,
+  });
 };
 
 const completeUltimatePurchase = async (purchase, transaction, userId) => {
