@@ -631,6 +631,15 @@ export const handlePaystackWebhook = async (req, res) => {
         verifiedTransaction,
         purchase.user,
       );
+
+      if (!completed) {
+        const latestPurchase = await CrosswordPurchase.findById(purchase._id);
+
+        if (latestPurchase?.status === "success") {
+          return res.sendStatus(200);
+        }
+        return res.sendStatus(500);
+      }
     } else {
       await completeUltimatePurchase(
         purchase,
@@ -647,7 +656,11 @@ export const handlePaystackWebhook = async (req, res) => {
     }
 
     if (error.message === "PURCHASE_ALREADY_PROCESSED" && purchase) {
-      const latestPurchase = await UltimatePurchase.findById(purchase._id);
+      const purchaseModel = isCrosswordPurchase
+        ? CrosswordPurchase
+        : UltimatePurchase;
+
+      const latestPurchase = await purchaseModel.findById(purchase._id);
 
       if (latestPurchase?.status === "success") {
         return res.sendStatus(200);

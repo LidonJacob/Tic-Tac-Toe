@@ -3,6 +3,8 @@ import { protect } from "../middleware/authMiddleware.js";
 import {
   initializeUltimatePayment,
   verifyUltimatePayment,
+  initializeCrosswordPayment,
+  verifyCrosswordPayment,
   handlePaystackWebhook,
 } from "../controllers/paymentController.js";
 
