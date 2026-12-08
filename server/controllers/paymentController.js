@@ -45,7 +45,7 @@ const completeCrosswordPurchase = async (purchase, transaction, userId) => {
 
 export const initializeCrosswordPayment = async (req, res) => {
   const existingPurchase = await CrosswordPurchase.findOne({
-    user: req.user_id,
+    user: req.user._id,
     status: "success",
   });
   if (existingPurchase) {
