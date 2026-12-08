@@ -13,9 +13,6 @@ export const getCrosswordPuzzle = async (req, res) => {
     progress = await CrosswordProgress.create({ user: userId });
   }
 
-  const selectedPuzzle =
-    puzzleNumber === undefined ? progress?.currentPuzzle : Number(puzzleNumber);
-
   if (
     !Number.isInteger(selectedPuzzle) ||
     selectedPuzzle < 1 ||
