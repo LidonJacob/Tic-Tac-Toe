@@ -626,7 +626,7 @@ export const handlePaystackWebhook = async (req, res) => {
       return res.sendStatus(200);
     }
     if (isCrosswordPurchase) {
-      await completeCrosswordPurchase(
+      const completed = await completeCrosswordPurchase(
         purchase,
         verifiedTransaction,
         purchase.user,
