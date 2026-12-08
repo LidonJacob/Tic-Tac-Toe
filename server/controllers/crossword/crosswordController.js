@@ -87,7 +87,7 @@ export const checkCrosswordWord = async (req, res) => {
   );
 
   if (!entry) {
-    throw new AppError("Crosword entry not found", 404);
+    throw new AppError("Crossword entry not found", 404);
   }
 
   const isCorrect = entry.answer === answer.trim().toUpperCase();
@@ -151,7 +151,7 @@ export const submitCrosswordPuzzle = async (req, res) => {
       typeof answer.answer !== "string" ||
       !answer.answer.trim()
     ) {
-      throw new AppError("Inalid crossword entry data", 400);
+      throw new AppError("Invalid crossword entry data", 400);
     }
 
     const entryKey = `${answer.direction}-${answer.row}-${answer.column}`;
@@ -192,4 +192,28 @@ export const submitCrosswordPuzzle = async (req, res) => {
       });
     }
   }
+
+  if (incorrectEntries.length > 0) {
+    return res.status(200).json({
+      completed: false,
+      incorrectEntries,
+      message: "Some answers are incorrect. Please try again.",
+    });
+  }
+
+  if (!progress.completedPuzzles.includes(puzzleNumber)) {
+    progress.completedPuzzles.push(puzzleNumber);
+  }
+
+  if (puzzleNumber === progress.currentPuzzle && puzzleNumber < 100) {
+    progress.currentPuzzle += 1;
+  }
+
+  await progress.save();
+
+  return res.status(200).json({
+    completed: true,
+    message: "puzzle completed successfully!",
+    progress,
+  });
 };
