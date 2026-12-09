@@ -35,7 +35,7 @@ const placeEntry = (grid, entry) => {
     ) {
       throw new Error(`Puzzle entry ${answer} extends outside the grid`);
     }
-  }
+  
 
   const letter = answer[i].toUpperCase();
   const existingLetter = grid[currentRow][currentColumn];
@@ -46,7 +46,9 @@ const placeEntry = (grid, entry) => {
     );
   }
   grid[currentRow][currentColumn] = letter;
-};
+}
+}
+
 
 const normalizeDifficulty = (difficulty) => difficulty.toUpperCase();
 
