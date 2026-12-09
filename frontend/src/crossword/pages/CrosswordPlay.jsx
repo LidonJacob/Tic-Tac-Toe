@@ -1,5 +1,69 @@
+import useCrosswordProgress from "../hooks/useCrosswordProgress";
+
 const CrosswordPlay = () => {
-  return <div>CrossworsPlay</div>;
+  const {
+    puzzles,
+    completedPuzzles,
+    currentPuzzle,
+    hasPremiumAccess,
+    loading,
+    error,
+  } = useCrosswordProgress();
+
+  if (loading) {
+    return <div className="text-white text-center">Loading Puzzles...</div>;
+  }
+
+  if (error) {
+    return <div className="text-red-400 text-center">{error}</div>;
+  }
+  return (
+    <div
+      className="h-[calc(100dvh-60px)] w-full overflow-hidden bg-gray-950 
+    text-white flex flex-col items-center justify-center gap-3
+    px-4 py-3"
+    >
+      <div className="w-full max-w-6xl flex flex-col items-center gap-3">
+        <div className="w-full text-center">
+          <h1
+            className="text-2xl sm:text-3xl font-bold
+          text-cyan-400"
+          >
+            Crossword
+          </h1>
+          <h2 className="text-lg sm:text-xl font-semibold text-white mt-1">
+            Puzzle 1
+          </h2>
+        </div>
+      </div>
+      <div className="w-full flex justify-end">
+        <button
+          className="px-4 py-2 bg-cyan-600
+        hover:bg-cyan-500 text-white text-sm font-semibold
+        rounded-lg transition"
+        >
+          {" "}
+          Hint{" "}
+        </button>
+      </div>
+      <div className="flex-1 min-h-0 w-full flex items-center justify-center"></div>
+      <div className="w-full flex items-center justify-between">
+        <button
+          disabled
+          className="px-5 py-2 bg-gray-800 text-gray-500 rounded-lg cursor-not-allowed"
+        >
+          Previous
+        </button>
+
+        <button
+          disabled
+          className="px-5 py-2 bg-gray-800 text-gray-500 rounded-lg cursor-not-allowed"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  );
 };
 
 export default CrosswordPlay;

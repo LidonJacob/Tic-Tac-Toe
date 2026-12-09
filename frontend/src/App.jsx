@@ -34,6 +34,7 @@ const UltimatePurchase = lazy(
   () => import("./ultimate-tic-tac-toe/pages/UltimatePurchase"),
 );
 const CrosswordHome = lazy(() => import("./crossword/pages/CrosswordHome"));
+const CrosswordPlay = lazy(() => import("./crossword/pages/CrosswordPlay"));
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
@@ -115,6 +116,15 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/crossword/play"
+            element={
+              <ProtectedRoute>
+                <CrosswordPlay />
+              </ProtectedRoute>
+            }
+          />
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
