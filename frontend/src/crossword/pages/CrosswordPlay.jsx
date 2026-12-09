@@ -39,7 +39,7 @@ const CrosswordPlay = () => {
         className="w-full max-w-6xl flex flex-col items-center gap-3
       flex-1 min-h-0"
       >
-        <div className="w-full text-center">
+        <div className="w-full text-center shrink-0">
           <h1
             className="text-2xl sm:text-3xl font-bold
           text-cyan-400"
