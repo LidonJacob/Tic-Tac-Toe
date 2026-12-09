@@ -193,7 +193,7 @@ const seedPuzzles = async () => {
 
   const result = await CrosswordPuzzle.bulkWrite(operations);
 
-  console.log("Crossword puzzles seedes successfully");
+  console.log("Crossword puzzles seeded successfully");
   console.log(`Inserted: ${result.upsertedCount}`);
   console.log(`updated: ${result.modifiedCount}`);
 };
