@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { BookOpen, Crown, Brain } from "lucide-react";
 
 const CrosswordHome = () => {
   const navigate = useNavigate();
