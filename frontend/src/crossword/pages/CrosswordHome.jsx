@@ -1,4 +1,7 @@
+import { useNavigate } from "react-router-dom";
+
 const CrosswordHome = () => {
+  const navigate = useNavigate();
   return (
     <main className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white px-4 py-4 sm:py-6">
       <section className="max-w-6xl mx-auto">
@@ -18,6 +21,33 @@ const CrosswordHome = () => {
           <div className="w-full bg-gray-800 rounded-full h-2">
             <div className="bg-cyan-400 h-2 rounded-full w-0" />
           </div>
+        </div>
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="bg-gray-900 border border-gray-800 rounded-xl p-4">
+            <h3 className="text-green-400 font-semibold mb-2">Free Access</h3>
+            <p className="text-gray-400 text-sm">
+              Enjoy the first 20 crossword puzzles for free.
+            </p>
+          </div>
+
+          <div className="bg-gray-900 border border-yellow-500/40 rounded-xl p-4">
+            <h3 className="text-yellow-400 font-semibold mb-2">
+              Premium Access
+            </h3>
+            <p className="text-gray-400 text-sm">
+              Unlock the remaining 80 puzzles with a one-time KES 75 purchase.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-6 flex justify-center">
+          <button
+            onClick={() => navigate("/crossword/play")}
+            className="bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-semibold
+          px-8 py-3 rounded-xl transition-colors duration-200"
+          >
+            Start Playing
+          </button>
         </div>
       </section>
     </main>
