@@ -35,20 +35,19 @@ const placeEntry = (grid, entry) => {
     ) {
       throw new Error(`Puzzle entry ${answer} extends outside the grid`);
     }
-  
 
-  const letter = answer[i].toUpperCase();
-  const existingLetter = grid[currentRow][currentColumn];
+    const letter = answer[i].toUpperCase();
+    const existingLetter = grid[currentRow][currentColumn];
 
-  if (existingLetter && existingLetter !== letter) {
-    throw new Error(
-      `letter conflict in "${answer}" at row ${currentRow}, column ${currentColumn}`,
-    );
+    if (existingLetter && existingLetter !== letter) {
+      throw new Error(
+        `Letter conflict in "${answer}" at row ${currentRow}, column ${currentColumn}`,
+      );
+    }
+
+    grid[currentRow][currentColumn] = letter;
   }
-  grid[currentRow][currentColumn] = letter;
-}
-}
-
+};
 
 const normalizeDifficulty = (difficulty) => difficulty.toUpperCase();
 
