@@ -17,7 +17,8 @@ const loadPuzzles = async () => {
   return JSON.parse(fileContent);
 };
 
-const createEmptyGrid = () => Array.from({ length: 15 }, () => (15).fill(""));
+const createEmptyGrid = () =>
+  Array.from({ length: 15 }, () => Array(15).fill(""));
 
 const placeEntry = (grid, entry) => {
   const { direction, answer, row, column } = entry;
@@ -43,8 +44,8 @@ const placeEntry = (grid, entry) => {
     throw new Error(
       `letter conflict in "${answer}" at row ${currentRow}, column ${currentColumn}`,
     );
-    grid[currentRow][currentColumn] = letter;
   }
+  grid[currentRow][currentColumn] = letter;
 };
 
 const normalizeDifficulty = (difficulty) => difficulty.toUpperCase();
@@ -120,7 +121,7 @@ const validatePuzzleDifficulties = (puzzles) => {
   });
 };
 
-const validateEntryCoordinates = (puzzle) => {
+const validateEntryCoordinates = (puzzles) => {
   puzzles.forEach((puzzle) => {
     puzzle.entries.forEach((entry) => {
       if (
