@@ -69,11 +69,15 @@ export const getCrosswordPuzzle = async (req, res) => {
 
   const puzzle = await CrosswordPuzzle.findOne({
     puzzleNumber: selectedPuzzle,
-  }).select("-entries.answer -grid");
+  });
 
   if (!puzzle) {
     throw new AppError("crossword puzzle not found", 404);
   }
+
+  const playableGrid = puzzle.grid.map((row) =>
+    row.map((cell) => Boolean(cell)),
+  );
 
   res.status(200).json({
     puzzle,
