@@ -69,7 +69,7 @@ export const getCrosswordPuzzle = async (req, res) => {
 
   const puzzle = await CrosswordPuzzle.findOne({
     puzzleNumber: selectedPuzzle,
-  }).select("-entries.answer");
+  }).select("-entries.answer -grid");
 
   if (!puzzle) {
     throw new AppError("crossword puzzle not found", 404);
