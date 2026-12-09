@@ -110,9 +110,9 @@ function App() {
           <Route
             path="/crossword"
             element={
-              <protectedRoute>
+              <ProtectedRoute>
                 <CrosswordHome />{" "}
-              </protectedRoute>
+              </ProtectedRoute>
             }
           />
           <Route path="*" element={<NotFound />} />
