@@ -177,14 +177,32 @@ const validatePuzzles = (puzzles) => {
   return puzzles.map(transformPuzzle);
 };
 
-const testPuzzleData = async () => {
+const seedPuzzles = async () => {
   const puzzles = await loadPuzzles();
   const transformedPuzzles = validatePuzzles(puzzles);
 
-  console.log(`successfully validated ${transformedPuzzles.length} puzzles`);
+  await connectDB();
+
+  const operations = transformedPuzzles.map((puzzle) => ({
+    updateOne: {
+      filter: { puzzleNumber: puzzle.puzzleNumber },
+      update: { $set: puzzle },
+      upsert: true,
+    },
+  }));
+
+  const result = await CrosswordPuzzle.bulkWrite(operations);
+
+  console.log("Crossword puzzles seedes successfully");
+  console.log(`Inserted: ${result.upsertedCount}`);
+  console.log(`updated: ${result.modifiedCount}`);
 };
 
-testPuzzleData().catch((error) => {
-  console.error("Crossword validation failed", error.message);
-  process.exitCode = 1;
-});
+seedPuzzles()
+  .catch((error) => {
+    console.error(`Crossword seeding failed`, error.message);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    await mongoose.disconnect();
+  });
