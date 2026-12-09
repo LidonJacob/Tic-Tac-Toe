@@ -195,7 +195,7 @@ const seedPuzzles = async () => {
 
   console.log("Crossword puzzles seeded successfully");
   console.log(`Inserted: ${result.upsertedCount}`);
-  console.log(`updated: ${result.modifiedCount}`);
+  console.log(`Updated: ${result.modifiedCount}`);
 };
 
 seedPuzzles()
