@@ -18,33 +18,6 @@ const CrosswordHome = () => {
           <div className="w-full bg-gray-800 rounded-full h-2">
             <div className="bg-cyan-400 h-2 rounded-full w-0" />
           </div>
-
-          <p className="text-gray-500 text-sm mt-2">
-            Complete puzzles to track your crossword journey
-          </p>
-        </div>
-
-        <div className="mt-6 mb-4">
-          <h2 className="text-2xl font-bold text-white">Puzzle Journey</h2>
-          <p className="text-gray-400 text-sm mt-2">
-            Choose a puzzle and put your vocabulary to the test{" "}
-          </p>
-        </div>
-        <div className="mb-6">
-          <div className="flex justify-between items-center mb-4">
-            <div>
-              <h3 className="text-xl font-bold text-green-400">Easy</h3>
-              <p className="text-gray-400 text-sm">Puzzles 1-20</p>
-            </div>
-            <span
-              className="text-xs font-semibold text-green-400
-            bg-green-400/10 px-3 py-1 rounded-full"
-            >
-              FREE
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-10 gap-2"></div>
         </div>
       </section>
     </main>
