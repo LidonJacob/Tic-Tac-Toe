@@ -66,7 +66,7 @@ const CrosswordPlay = () => {
         >
           <CrosswordGrid grid={puzzle.grid} />
         </div>
-        <div className="w-full flex items-center justify-between">
+        <div className="w-full flex items-center justify-between gap-6">
           <button
             disabled
             className="px-5 py-2 bg-gray-800 text-gray-500 rounded-lg cursor-not-allowed"
