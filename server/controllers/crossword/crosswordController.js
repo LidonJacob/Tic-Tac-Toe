@@ -79,8 +79,23 @@ export const getCrosswordPuzzle = async (req, res) => {
     row.map((cell) => Boolean(cell)),
   );
 
+  const playableEntries = puzzle.entries.map((entry) => ({
+    direction: entry.direction,
+    clue: entry.clue,
+    row: entry.row,
+    column: entry.column,
+    length: entry.answer.length,
+  }));
+
   res.status(200).json({
-    puzzle,
+    puzzle: {
+      puzzleNumber: puzzle.puzzleNumber,
+      title: puzzle.title,
+      topic: puzzle.topic,
+      difficulty: puzzle.difficulty,
+      grid: playableGrid,
+      entries: playableEntries,
+    },
     progress,
   });
 };
