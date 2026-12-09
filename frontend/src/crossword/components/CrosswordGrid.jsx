@@ -1,9 +1,6 @@
 const CrosswordGrid = ({ grid }) => {
   return (
-    <div
-      className="grid grid-cols-15 gap-0.5 w-full max-w-150 max-h-[calc(100dvh-360px)]
-    aspect-square"
-    >
+    <div className="grid grid-cols-15 gap-0.5 size-[min(min(80vw,50dvh),500px)]">
       {grid.map((row, rowIndex) =>
         row.map((isActive, columnIndex) => (
           <div
