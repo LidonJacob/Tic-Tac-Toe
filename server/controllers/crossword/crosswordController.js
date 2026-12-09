@@ -3,6 +3,33 @@ import CrosswordProgress from "../../models/crossword/CrosswordProgress.js";
 import CrosswordPurchase from "../../models/crossword/CrosswordPurchase.js";
 import AppError from "../../error/AppError.js";
 
+export const getCrosswordJourney = async (req, res) => {
+  const userId = req.user._id;
+
+  let progress = await CrosswordProgress.findOne({ user: userId });
+
+  if (!progress) {
+    progress = await CrosswordProgress.create({ user: userId });
+  }
+
+  const [puzzles, purchase] = await Promise.all([
+    CrosswordPuzzle.find()
+      .select("puzzleNumber difficulty -_id")
+      .sort({ puzzleNumber: 1 }),
+
+    CrosswordPurchase.findOne({
+      user: userId,
+      status: "success",
+    }),
+  ]);
+
+  res.status(200).json({
+    puzzles,
+    progress,
+    hasPremiumAccess: Boolean(purchase),
+  });
+};
+
 export const getCrosswordPuzzle = async (req, res) => {
   const userId = req.user._id;
   const { puzzleNumber } = req.query;
