@@ -1,0 +1,23 @@
+import api from "../../services/api";
+
+export const getCrosswordJourney = async () => {
+  const response = await api.get("/crossword/journey");
+  return response.data;
+};
+
+export const getCrosswordPuzzle = async (puzzleNumber) => {
+  const response = await api.get("/crossword", {
+    params: { puzzleNumber },
+  });
+  return response.data;
+};
+
+export const checkCrosswordWord = async (wordData) => {
+  const response = await api.post("/crossword/check-word", wordData);
+  return response.data;
+};
+
+export const submitCrosswordPuzzle = async (submissionData) => {
+  const response = await api.post("/crossword/submit", submissionData);
+  return response.data;
+};
