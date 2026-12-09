@@ -55,11 +55,34 @@ const CrosswordHome = () => {
             className="bg-gray-900 border border-yellow-500/40 rounded-2xl p-6
           hover:border-yellow-400 transition-all duration-300"
           >
+            <div
+              className="w-12 h-12 rounded-xl bg-yellow-500/10
+            flex items-center justify-center mb-4"
+            >
+              <Crown size={24} className="text-yellow-400" />
+            </div>
             <h3 className="text-yellow-400 font-semibold mb-2">
               Premium Access
             </h3>
             <p className="text-gray-400 text-sm">
               Unlock the remaining 80 puzzles with a one-time KES 75 purchase.
+            </p>
+          </div>
+          <div
+            className="bg-gray-900 border border-gray-800 rounded-2xl p-6
+  hover:border-cyan-500/50 transition-all duration-300 md:col-span-2"
+          >
+            <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-4">
+              <Brain size={24} className="text-cyan-400" />
+            </div>
+
+            <h3 className="text-cyan-400 font-semibold mb-2">
+              Three Difficulty Levels
+            </h3>
+
+            <p className="text-gray-400 text-sm">
+              Explore Easy, Medium, and Hard puzzles, with each level offering
+              new challenges to test and improve your vocabulary.
             </p>
           </div>
         </div>
