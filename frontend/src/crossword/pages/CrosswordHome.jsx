@@ -23,23 +23,6 @@ const CrosswordHome = () => {
             <div className="bg-cyan-400 h-2 rounded-full w-0" />
           </div>
         </div>
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-gray-900 border border-gray-800 rounded-xl p-4">
-            <h3 className="text-green-400 font-semibold mb-2">Free Access</h3>
-            <p className="text-gray-400 text-sm">
-              Enjoy the first 20 crossword puzzles for free.
-            </p>
-          </div>
-
-          <div className="bg-gray-900 border border-yellow-500/40 rounded-xl p-4">
-            <h3 className="text-yellow-400 font-semibold mb-2">
-              Premium Access
-            </h3>
-            <p className="text-gray-400 text-sm">
-              Unlock the remaining 80 puzzles with a one-time KES 75 purchase.
-            </p>
-          </div>
-        </div>
 
         <div className="mt-6 flex justify-center">
           <button
@@ -49,6 +32,36 @@ const CrosswordHome = () => {
           >
             Start Playing
           </button>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div
+            className="bg-gray-900 border border-gray-800 rounded-2xl p-6
+          hover:border-green-500/50 transition-all duration-300"
+          >
+            <div
+              className="w-12 h-12 rounded-xl bg-green-500/10
+            flex items-center justify-center mb-4"
+            >
+              <BookOpen size={24} className="text-green-400" />
+            </div>
+            <h3 className="text-green-400 font-semibold mb-2">Free Access</h3>
+            <p className="text-gray-400 text-sm">
+              Enjoy the first 20 crossword puzzles for free.
+            </p>
+          </div>
+
+          <div
+            className="bg-gray-900 border border-yellow-500/40 rounded-2xl p-6
+          hover:border-yellow-400 transition-all duration-300"
+          >
+            <h3 className="text-yellow-400 font-semibold mb-2">
+              Premium Access
+            </h3>
+            <p className="text-gray-400 text-sm">
+              Unlock the remaining 80 puzzles with a one-time KES 75 purchase.
+            </p>
+          </div>
         </div>
       </section>
     </main>
