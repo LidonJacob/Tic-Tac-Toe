@@ -34,7 +34,7 @@ const CrosswordHome = () => {
           </button>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div
             className="bg-gray-900 border border-gray-800 rounded-2xl p-6
           hover:border-green-500/50 transition-all duration-300"
@@ -70,7 +70,7 @@ const CrosswordHome = () => {
           </div>
           <div
             className="bg-gray-900 border border-gray-800 rounded-2xl p-6
-  hover:border-cyan-500/50 transition-all duration-300 md:col-span-2"
+  hover:border-cyan-500/50 transition-all duration-300"
           >
             <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-4">
               <Brain size={24} className="text-cyan-400" />
