@@ -1,4 +1,6 @@
 import useCrosswordProgress from "../hooks/useCrosswordProgress";
+import CrosswordGrid from "../components/CrosswordGrid";
+import useCrosswordPuzzle from "../hooks/useCrosswordPuzzle";
 
 const CrosswordPlay = () => {
   const {
@@ -10,12 +12,22 @@ const CrosswordPlay = () => {
     error,
   } = useCrosswordProgress();
 
-  if (loading) {
+  const {
+    puzzle,
+    loading: puzzleLoading,
+    error: puzzleError,
+  } = useCrosswordPuzzle(1);
+
+  if (loading || puzzleLoading) {
     return <div className="text-white text-center">Loading Puzzles...</div>;
   }
 
   if (error) {
     return <div className="text-red-400 text-center">{error}</div>;
+  }
+
+  if (puzzleError) {
+    return <div className="text-red-400 text-center">{puzzleError}</div>;
   }
   return (
     <div
@@ -35,7 +47,7 @@ const CrosswordPlay = () => {
             Crossword
           </h1>
           <h2 className="text-lg sm:text-xl font-semibold text-white mt-1">
-            Puzzle 1
+            {puzzle.topic}
           </h2>
         </div>
         <div className="w-full flex justify-end">
@@ -48,7 +60,12 @@ const CrosswordPlay = () => {
             Hint{" "}
           </button>
         </div>
-        <div className="flex-1 min-h-0 w-full flex items-center justify-center"></div>
+        <div
+          className="flex-1 min-h-0 w-full flex items-center
+        justify-center"
+        >
+          <CrosswordGrid grid={puzzle.grid} />
+        </div>
         <div className="w-full flex items-center justify-between">
           <button
             disabled
