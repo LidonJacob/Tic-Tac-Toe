@@ -131,7 +131,7 @@ const validateEntryCoordinates = (puzzles) => {
         entry.row < 0 ||
         entry.column < 0
       ) {
-        throw new Error(`Invaliid cordinates in puzzle ${puzzle.puzzleNumber}`);
+        throw new Error(`Invalid coordinates in puzzle ${puzzle.puzzleNumber}`);
       }
     });
   });
