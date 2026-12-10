@@ -98,6 +98,86 @@ const CrosswordGrid = ({
     }
   };
 
+  const handleKeyDown = (event, row, column) => {
+    const movements = {
+      ArrowLeft: { direction: "ACROSS", row: 0, column: -1 },
+      ArrowRight: { direction: "ACROSS", row: 0, column: 1 },
+      ArrowUp: { direction: "DOWN", row: -1, column: 0 },
+      ArrowDown: { direction: "DOWN", row: 1, column: 0 },
+    };
+
+    const movement = movements[event.key];
+
+    if (event.key === "Enter") {
+      const matchingEntries = getEntriesForCell(entries, row, column);
+
+      if (matchingEntries.length === 2) {
+        event.preventDefault();
+        setActiveDirection(activeDirection === "ACROSS" ? "DOWN" : "ACROSS");
+      }
+      return;
+    }
+
+    if (event.key === "Backspace") {
+      event.preventDefault();
+
+      if (!letters[`${row}-${column}`]) {
+        const entry = getEntriesForCell(entries, row, column).find(
+          (item) => item.direction === activeDirection,
+        );
+
+        if (!entry) return;
+
+        const previousRow = activeDirection === "DOWN" ? row - 1 : row;
+        const previousColumn =
+          activeDirection === "ACROSS" ? column - 1 : column;
+
+        const isWithinEntry =
+          activeDirection === "ACROSS"
+            ? previousColumn >= entry.column
+            : previousRow >= entry.row;
+
+        if (!isWithinEntry) return;
+
+        setSelectedCell({ row: previousRow, column: previousColumn });
+
+        document
+          .querySelector(`[data-cell="${previousRow} - ${previousColumn}"]`)
+          ?.focus();
+      }
+
+      setLetters((prev) => ({
+        ...prev,
+        [`${row}-${column}`]: "",
+      }));
+    }
+
+    if (!movement) return;
+
+    event.preventDefault();
+
+    const entry = getEntriesForCell(entries, row, column).find(
+      (item) => item.direction === movement.direction,
+    );
+
+    if (!entry) return;
+
+    const nextRow = row + movement.row;
+    const nextColumn = column + movement.column;
+
+    const isWithinEntry =
+      movement.direction === "ACROSS"
+        ? nextColumn >= entry.column && nextColumn < entry.column + entry.length
+        : nextRow >= entry.row && nextRow < entry.row + entry.length;
+
+    if (!isWithinEntry) return;
+
+    setActiveDirection(movement.direction);
+    setSelectedCell({ row: nextRow, column: nextColumn });
+
+    document.querySelector(`[data-cell="${nextRow}-${nextColumn}"]`)?.focus();
+  };
+
   const activeEntry = selectedCell
     ? getEntriesForCell(entries, selectedCell.row, selectedCell.column).find(
         (entry) => entry.direction === activeDirection,
@@ -158,6 +238,9 @@ const CrosswordGrid = ({
                       columnIndex,
                       event.target.value,
                     )
+                  }
+                  onKeyDown={(event) =>
+                    handleKeyDown(event, rowIndex, columnIndex)
                   }
                   className="absolute inset-0 w-full h-full bg-transparent
     text-center text-sm sm:text-base font-bold uppercase
