@@ -12,7 +12,7 @@ const CrosswordGrid = ({ grid, entries }) => {
     >
       {grid.map((row, rowIndex) =>
         row.map((isActive, columnIndex) => {
-          const cellNumber = clueNumbers.get(`${rowIndex}-${columnIndex}`);
+          const cellNumber = clueNumbers.get(`${rowIndex} - ${columnIndex}`);
 
           return (
             <div
@@ -32,8 +32,8 @@ const CrosswordGrid = ({ grid, entries }) => {
             >
               {cellNumber && (
                 <span
-                  className="absolute top-0 left-0 text-[8px]
-              text-gray-900"
+                  className="absolute top-0 left-0 text-[10px]
+              text-gray-600 font-bold"
                 >
                   {cellNumber}
                 </span>
