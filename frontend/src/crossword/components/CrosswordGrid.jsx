@@ -1,11 +1,15 @@
-import { useState } from "react";
 import getClueNumbers from "../utils/getClueNumbers";
 import getEntriesForCell from "../utils/getEntriesForCell";
 
-const CrosswordGrid = ({ grid, entries }) => {
+const CrosswordGrid = ({
+  grid,
+  entries,
+  selectedCell,
+  setSelectedCell,
+  activeDirection,
+  setActiveDirection,
+}) => {
   const clueNumbers = getClueNumbers(entries);
-  const [selectedCell, setSelectedCell] = useState(null);
-  const [activeDirection, setActiveDirection] = useState("ACROSS");
 
   const handleClick = (row, column) => {
     const matchingEntries = getEntriesForCell(entries, row, column);

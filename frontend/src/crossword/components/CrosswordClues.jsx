@@ -1,6 +1,6 @@
 import getClueNumbers from "../utils/getClueNumbers";
 
-const CrosswordClues = ({ entries }) => {
+const CrosswordClues = ({ entries, setSelectedCell, setActiveDirection }) => {
   const clueNumbers = getClueNumbers(entries);
   const acrossClues = entries.filter((entry) => entry.direction === "ACROSS");
 
@@ -23,7 +23,14 @@ const CrosswordClues = ({ entries }) => {
         </h3>
         <ul>
           {acrossClues.map((entry, index) => (
-            <li key={index}>
+            <li
+              key={index}
+              onClick={() => {
+                setSelectedCell({ row: entry.row, column: entry.column });
+                setActiveDirection("ACROSS");
+              }}
+              className="cursor-pointer"
+            >
               {clueNumbers.get(`${entry.row} - ${entry.column}`)}. {entry.clue}
             </li>
           ))}
@@ -39,7 +46,14 @@ const CrosswordClues = ({ entries }) => {
         </h3>
         <ul>
           {downClues.map((entry, index) => (
-            <li key={index}>
+            <li
+              key={index}
+              onClick={() => {
+                setSelectedCell({ row: entry.row, column: entry.column });
+                setActiveDirection("DOWN");
+              }}
+              className="cursor-pointer"
+            >
               {clueNumbers.get(`${entry.row} - ${entry.column}`)}. {entry.clue}
             </li>
           ))}

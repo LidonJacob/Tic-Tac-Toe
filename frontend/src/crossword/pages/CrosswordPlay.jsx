@@ -7,6 +7,7 @@ import CrosswordClues from "../components/CrosswordClues";
 const CrosswordPlay = () => {
   const [selectedCell, setSelectedCell] = useState(null);
   const [activeDirection, setActiveDirection] = useState("ACROSS");
+
   const {
     puzzles,
     completedPuzzles,
@@ -56,11 +57,22 @@ const CrosswordPlay = () => {
         </div>
         <div className="flex-1 min-h-0 w-full flex items-center justify-center gap-8">
           <div>
-            <CrosswordClues entries={puzzle.entries} />
+            <CrosswordClues
+              entries={puzzle.entries}
+              setSelectedCell={setSelectedCell}
+              setActiveDirection={setActiveDirection}
+            />
           </div>
 
           <div className="flex flex-col items-center justify-center gap-6 min-h-0 shrink-0">
-            <CrosswordGrid grid={puzzle.grid} entries={puzzle.entries} />
+            <CrosswordGrid
+              grid={puzzle.grid}
+              entries={puzzle.entries}
+              selectedCell={selectedCell}
+              setSelectedCell={setSelectedCell}
+              activeDirection={activeDirection}
+              setActiveDirection={setActiveDirection}
+            />
 
             <div className="flex items-center justify-center gap-6 shrink-0">
               <button
