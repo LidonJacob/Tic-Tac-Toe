@@ -4,12 +4,67 @@ import getEntriesForCell from "../utils/getEntriesForCell";
 const CrosswordGrid = ({
   grid,
   entries,
+  letters,
+  setLetters,
   selectedCell,
   setSelectedCell,
   activeDirection,
   setActiveDirection,
 }) => {
   const clueNumbers = getClueNumbers(entries);
+
+  const handleLetterChange = (row, column, value) => {
+    const letter = value
+      .toUpperCase()
+      .replace(/[^A-Z]/g, "")
+      .slice(-1);
+
+    setLetters((prev) => ({
+      ...prev,
+      [`${row}-${column}`]: letter,
+    }));
+
+    if (!letter || !activeEntry) return;
+
+    let nextRow = row;
+    let nextColumn = column;
+
+    const moveToNextCell = () => {
+      if (activeDirection === "ACROSS") {
+        nextColumn++;
+      } else {
+        nextRow++;
+      }
+
+      while (
+        (activeDirection === "ACROSS"
+          ? nextColumn < activeEntry.column + activeEntry.length
+          : nextRow < activeEntry.roe + activeEntry.length) &&
+        letters[`${nextRow}-${nextColumn}`]
+      ) {
+        if (activeDirection === "ACROSS") {
+          nextColumn++;
+        } else {
+          nextRow++;
+        }
+      }
+
+      const isWithinWord =
+        activeDirection === "ACROSS"
+          ? nextColumn < activeEntry.column + activeEntry.length
+          : nextRow < activeEntry.row + activeEntry.length;
+
+      if (isWithinWord) {
+        setSelectedCell({ row: nextRow, column: nextColumn });
+
+        document
+          .querySelector(`[data-cell="${nextRow}-${nextColumn}"]`)
+          ?.focus();
+      }
+    };
+
+    moveToNextCell();
+  };
 
   const handleClick = (row, column) => {
     const matchingEntries = getEntriesForCell(entries, row, column);
@@ -89,6 +144,24 @@ const CrosswordGrid = ({
                   {cellNumber}
                 </span>
               )}{" "}
+              {isActive && (
+                <input
+                  type="text"
+                  maxLength={1}
+                  data-cell={`${rowIndex}-${columnIndex}`}
+                  value={letters[`${rowIndex}-${columnIndex}`] || ""}
+                  onChange={(event) =>
+                    handleLetterChange(
+                      rowIndex,
+                      columnIndex,
+                      event.target.value,
+                    )
+                  }
+                  className="absolute inset-0 w-full h-full bg-transparent
+    text-center text-sm sm:text-base font-bold uppercase
+    text-gray-900 outline-none"
+                />
+              )}
             </div>
           );
         }),
