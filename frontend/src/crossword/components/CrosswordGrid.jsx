@@ -38,24 +38,27 @@ const CrosswordGrid = ({
         : row === activeEntry.row + activeEntry.length - 1;
 
     if (isWordEnd) {
-      const answer = Array.from({ length: activeEntry.length }, (_, index) => {
-        const cellRow =
-          activeDirection === "DOWN"
-            ? activeEntry.row + index
-            : activeEntry.row;
+      const answerLetters = Array.from(
+        { length: activeEntry.length },
+        (_, index) => {
+          const cellRow =
+            activeDirection === "DOWN"
+              ? activeEntry.row + index
+              : activeEntry.row;
 
-        const cellColumn =
-          activeDirection === "ACROSS"
-            ? activeEntry.column + index
-            : activeEntry.column;
+          const cellColumn =
+            activeDirection === "ACROSS"
+              ? activeEntry.column + index
+              : activeEntry.column;
 
-        return cellRow === row && cellColumn === column
-          ? letter
-          : letters[`${cellRow}-${cellColumn}`] || "";
-      }).join("");
+          return cellRow === row && cellColumn === column
+            ? letter
+            : letters[`${cellRow}-${cellColumn}`] || "";
+        },
+      );
 
-      if (answer.length === activeEntry.length && !answer.includes(" ")) {
-        onWordComplete(activeEntry, answer);
+      if (answerLetters.every(Boolean)) {
+        onWordComplete(activeEntry, answerLetters.join(""));
       }
     }
 
