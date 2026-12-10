@@ -1,9 +1,47 @@
 import { useState } from "react";
 import getClueNumbers from "../utils/getClueNumbers";
+import getEntriesForCell from "../utils/getEntriesForCell";
 
 const CrosswordGrid = ({ grid, entries }) => {
   const clueNumbers = getClueNumbers(entries);
   const [selectedCell, setSelectedCell] = useState(null);
+  const [activeDirection, setActiveDirection] = useState("ACROSS");
+
+  const handleClick = (row, column) => {
+    const matchingEntries = getEntriesForCell(entries, row, column);
+
+    if (matchingEntries.length === 0) return;
+
+    setSelectedCell({ row, column });
+
+    const hasAcross = matchingEntries.some(
+      (entry) => entry.direction === "ACROSS",
+    );
+
+    const hasDown = matchingEntries.some((entry) => entry.direction === "DOWN");
+
+    if (hasAcross && !hasDown) {
+      setActiveDirection("ACROSS");
+    }
+
+    if (hasDown && !hasAcross) {
+      setActiveDirection("DOWN");
+    }
+
+    if (
+      hasAcross &&
+      hasDown &&
+      !matchingEntries.some((entry) => entry.direction === activeDirection)
+    ) {
+      setActiveDirection("ACROSS");
+    }
+  };
+
+  const activeEntry = selectedCell
+    ? getEntriesForCell(entries, selectedCell.row, selectedCell.column).find(
+        (entry) => entry.direction === activeDirection,
+      )
+    : null;
 
   return (
     <div
@@ -14,12 +52,19 @@ const CrosswordGrid = ({ grid, entries }) => {
         row.map((isActive, columnIndex) => {
           const cellNumber = clueNumbers.get(`${rowIndex} - ${columnIndex}`);
 
+          const isHighlighted =
+            activeEntry &&
+            (activeEntry.direction === "ACROSS"
+              ? rowIndex === activeEntry.row &&
+                columnIndex >= activeEntry.column &&
+                columnIndex < activeEntry.column + activeEntry.length
+              : columnIndex === activeEntry.column &&
+                rowIndex >= activeEntry.row &&
+                rowIndex < activeEntry.row + activeEntry.length);
+
           return (
             <div
-              onClick={() =>
-                isActive &&
-                setSelectedCell({ row: rowIndex, column: columnIndex })
-              }
+              onClick={() => isActive && handleClick(rowIndex, columnIndex)}
               key={`${rowIndex}-${columnIndex}`}
               className={`relative aspect-square border ${
                 !isActive
@@ -27,7 +72,9 @@ const CrosswordGrid = ({ grid, entries }) => {
                   : selectedCell?.row === rowIndex &&
                       selectedCell?.column === columnIndex
                     ? "bg-cyan-300 border-cyan-400"
-                    : "bg-white border-gray-700"
+                    : isHighlighted
+                      ? "bg-cyan-100 border-cyan-300"
+                      : "bg-white border-gray-700"
               }`}
             >
               {cellNumber && (

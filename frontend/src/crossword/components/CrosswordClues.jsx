@@ -7,6 +7,7 @@ const CrosswordClues = ({ entries }) => {
   const downClues = entries.filter((entry) => entry.direction === "DOWN");
   return (
     <div>
+      <h1>CLUES</h1>
       <div>
         <h3>Across</h3>
         <ul>
