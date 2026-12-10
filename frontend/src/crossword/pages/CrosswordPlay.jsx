@@ -53,8 +53,8 @@ const CrosswordPlay = () => {
         </div>
 
         <div
-          className="flex-1 min-h-0 w-full flex items-center
-          justify-center gap-8"
+          className="flex flex-col items-center justify-center gap-6
+          min-h-0 shrink-0"
         >
           <div>
             <CrosswordClues entries={puzzle.entries} />
@@ -62,26 +62,26 @@ const CrosswordPlay = () => {
 
           <div className="flex items-center justify-center min-h-0">
             <CrosswordGrid grid={puzzle.grid} />
+            <div className="w-full flex items-center justify-center gap-6 shrink-0">
+              <button
+                disabled
+                className="px-5 py-2 bg-gray-800 text-gray-500 rounded-lg cursor-not-allowed"
+              >
+                Previous
+              </button>
+
+              <button className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold rounded-lg transition">
+                Hint
+              </button>
+
+              <button
+                disabled
+                className="px-5 py-2 bg-gray-800 text-gray-500 rounded-lg cursor-not-allowed"
+              >
+                Next
+              </button>
+            </div>
           </div>
-        </div>
-        <div className="w-full flex items-center justify-center gap-6 shrink-0">
-          <button
-            disabled
-            className="px-5 py-2 bg-gray-800 text-gray-500 rounded-lg cursor-not-allowed"
-          >
-            Previous
-          </button>
-
-          <button className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold rounded-lg transition">
-            Hint
-          </button>
-
-          <button
-            disabled
-            className="px-5 py-2 bg-gray-800 text-gray-500 rounded-lg cursor-not-allowed"
-          >
-            Next
-          </button>
         </div>
       </div>
     </div>
