@@ -3,6 +3,7 @@ import useCrosswordProgress from "../hooks/useCrosswordProgress";
 import CrosswordGrid from "../components/CrosswordGrid";
 import useCrosswordPuzzle from "../hooks/useCrosswordPuzzle";
 import CrosswordClues from "../components/CrosswordClues";
+import { checkCrosswordWord } from "../services/crosswordService";
 
 const CrosswordPlay = () => {
   const [selectedCell, setSelectedCell] = useState(null);
@@ -18,6 +19,27 @@ const CrosswordPlay = () => {
     loading,
     error,
   } = useCrosswordProgress();
+
+  const handleWordCheck = async (entry, answer) => {
+    try {
+      const result = await checkCrosswordWord({
+        puzzleNumber: 1,
+        direction: entry.direction,
+        row: entry.row,
+        column: entry.column,
+        answer,
+      });
+
+      const statusKey = `${entry.direction}-${entry.row}-${entry.column}`;
+
+      setWordStatuses((prev) => ({
+        ...prev,
+        [statusKey]: result.correct ? "correct" : "incorrect",
+      }));
+    } catch (error) {
+      console.error("Word Validation failed", error);
+    }
+  };
 
   const {
     puzzle,
@@ -76,6 +98,7 @@ const CrosswordPlay = () => {
               setSelectedCell={setSelectedCell}
               activeDirection={activeDirection}
               setActiveDirection={setActiveDirection}
+              onWordComplete={handleWordCheck}
             />
 
             <div className="flex items-center justify-center gap-6 shrink-0">

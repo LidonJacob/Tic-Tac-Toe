@@ -11,6 +11,7 @@ const CrosswordGrid = ({
   setSelectedCell,
   activeDirection,
   setActiveDirection,
+  onWordComplete,
 }) => {
   const clueNumbers = getClueNumbers(entries);
   const lastBackspaceIntersection = useRef(null);
@@ -276,7 +277,7 @@ const CrosswordGrid = ({
               {cellNumber && (
                 <span
                   className="absolute top-0 left-0 text-[10px]
-              text-gray-600 font-bold"
+              text-gray-600"
                 >
                   {cellNumber}
                 </span>
