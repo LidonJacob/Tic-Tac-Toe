@@ -1,6 +1,8 @@
 import { useState } from "react";
+import getClueNumbers from "../utils/getClueNumbers";
 
-const CrosswordGrid = ({ grid }) => {
+const CrosswordGrid = ({ grid, entries }) => {
+  const clueNumbers = getClueNumbers(entries);
   const [selectedCell, setSelectedCell] = useState(null);
 
   return (
@@ -9,23 +11,28 @@ const CrosswordGrid = ({ grid }) => {
       shrink-0 aspect-square"
     >
       {grid.map((row, rowIndex) =>
-        row.map((isActive, columnIndex) => (
-          <div
-            onClick={() =>
-              isActive &&
-              setSelectedCell({ row: rowIndex, column: columnIndex })
-            }
-            key={`${rowIndex}-${columnIndex}`}
-            className={`aspect-square border ${
-              !isActive
-                ? "bg-gray-800 border-gray-700"
-                : selectedCell?.row === rowIndex &&
-                    selectedCell?.column === columnIndex
-                  ? "bg-cyan-300 border-cyan-400"
-                  : "bg-white border-gray-700"
-            }`}
-          />
-        )),
+        row.map((isActive, columnIndex) => {
+          const cellNumber = clueNumbers.get(`${rowIndex} - ${columnIndex}`);
+
+          return (
+            <div
+            
+              onClick={() =>
+                isActive &&
+                setSelectedCell({ row: rowIndex, column: columnIndex })
+              }
+              key={`${rowIndex}-${columnIndex}`}
+              className={`aspect-square border ${
+                !isActive
+                  ? "bg-gray-800 border-gray-700"
+                  : selectedCell?.row === rowIndex &&
+                      selectedCell?.column === columnIndex
+                    ? "bg-cyan-300 border-cyan-400"
+                    : "bg-white border-gray-700"
+              }`}
+            />
+          );
+        }),
       )}
     </div>
   );

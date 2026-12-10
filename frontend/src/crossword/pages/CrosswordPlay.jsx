@@ -57,7 +57,7 @@ const CrosswordPlay = () => {
           </div>
 
           <div className="flex flex-col items-center justify-center gap-6 min-h-0 shrink-0">
-            <CrosswordGrid grid={puzzle.grid} />
+            <CrosswordGrid grid={puzzle.grid} entries={puzzle.entries} />
 
             <div className="flex items-center justify-center gap-6 shrink-0">
               <button
