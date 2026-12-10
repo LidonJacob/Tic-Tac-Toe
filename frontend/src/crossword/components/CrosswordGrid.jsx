@@ -12,17 +12,16 @@ const CrosswordGrid = ({ grid, entries }) => {
     >
       {grid.map((row, rowIndex) =>
         row.map((isActive, columnIndex) => {
-          const cellNumber = clueNumbers.get(`${rowIndex} - ${columnIndex}`);
+          const cellNumber = clueNumbers.get(`${rowIndex}-${columnIndex}`);
 
           return (
             <div
-            
               onClick={() =>
                 isActive &&
                 setSelectedCell({ row: rowIndex, column: columnIndex })
               }
               key={`${rowIndex}-${columnIndex}`}
-              className={`aspect-square border ${
+              className={`relative aspect-square border ${
                 !isActive
                   ? "bg-gray-800 border-gray-700"
                   : selectedCell?.row === rowIndex &&
@@ -30,7 +29,16 @@ const CrosswordGrid = ({ grid, entries }) => {
                     ? "bg-cyan-300 border-cyan-400"
                     : "bg-white border-gray-700"
               }`}
-            />
+            >
+              {cellNumber && (
+                <span
+                  className="absolute top-0 left-0 text-[8px]
+              text-gray-900"
+                >
+                  {cellNumber}
+                </span>
+              )}{" "}
+            </div>
           );
         }),
       )}
