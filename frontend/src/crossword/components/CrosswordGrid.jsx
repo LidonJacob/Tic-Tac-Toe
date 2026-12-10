@@ -32,6 +32,33 @@ const CrosswordGrid = ({
     let nextRow = row;
     let nextColumn = column;
 
+    const isWordEnd =
+      activeDirection === "ACROSS"
+        ? column === activeEntry.column + activeEntry.length - 1
+        : row === activeEntry.row + activeEntry.length - 1;
+
+    if (isWordEnd) {
+      const answer = Array.from({ length: activeEntry.length }, (_, index) => {
+        const cellRow =
+          activeDirection === "DOWN"
+            ? activeEntry.row + index
+            : activeEntry.row;
+
+        const cellColumn =
+          activeDirection === "ACROSS"
+            ? activeEntry.column + index
+            : activeEntry.column;
+
+        return cellRow === row && cellColumn === column
+          ? letter
+          : letters[`${cellRow}-${cellColumn}`] || "";
+      }).join("");
+
+      if (answer.length === activeEntry.length) {
+        onWordComplete(activeEntry, answer);
+      }
+    }
+
     const moveToNextCell = () => {
       if (activeDirection === "ACROSS") {
         nextColumn++;
