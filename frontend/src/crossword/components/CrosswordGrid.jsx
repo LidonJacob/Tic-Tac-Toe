@@ -39,7 +39,7 @@ const CrosswordGrid = ({
       while (
         (activeDirection === "ACROSS"
           ? nextColumn < activeEntry.column + activeEntry.length
-          : nextRow < activeEntry.roe + activeEntry.length) &&
+          : nextRow < activeEntry.row + activeEntry.length) &&
         letters[`${nextRow}-${nextColumn}`]
       ) {
         if (activeDirection === "ACROSS") {
@@ -87,12 +87,14 @@ const CrosswordGrid = ({
       setActiveDirection("DOWN");
     }
 
-    if (
-      hasAcross &&
-      hasDown &&
-      !matchingEntries.some((entry) => entry.direction === activeDirection)
-    ) {
-      setActiveDirection("ACROSS");
+    if (hasAcross && hasDown) {
+      if (selectedCell?.row === row && selectedCell?.column === column) {
+        setActiveDirection(activeDirection === "ACROSS" ? "DOWN" : "ACROSS");
+      } else if (
+        !matchingEntries.some((entry) => entry.direction === activeDirection)
+      ) {
+        setActiveDirection("ACROSS");
+      }
     }
   };
 
