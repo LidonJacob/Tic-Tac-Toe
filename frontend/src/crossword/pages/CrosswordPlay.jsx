@@ -51,18 +51,15 @@ const CrosswordPlay = () => {
             Topic: {puzzle.topic}
           </h2>
         </div>
-
-        <div
-          className="flex flex-col items-center justify-center gap-6
-          min-h-0 shrink-0"
-        >
+        <div className="flex-1 min-h-0 w-full flex items-center justify-center gap-8">
           <div>
             <CrosswordClues entries={puzzle.entries} />
           </div>
 
-          <div className="flex items-center justify-center min-h-0">
+          <div className="flex flex-col items-center justify-center gap-6 min-h-0 shrink-0">
             <CrosswordGrid grid={puzzle.grid} />
-            <div className="w-full flex items-center justify-center gap-6 shrink-0">
+
+            <div className="flex items-center justify-center gap-6 shrink-0">
               <button
                 disabled
                 className="px-5 py-2 bg-gray-800 text-gray-500 rounded-lg cursor-not-allowed"
