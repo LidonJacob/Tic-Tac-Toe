@@ -6,10 +6,21 @@ const CrosswordClues = ({ entries }) => {
 
   const downClues = entries.filter((entry) => entry.direction === "DOWN");
   return (
-    <div>
-      <h1>CLUES</h1>
+    <div
+      className="w-72 max-h-full overflow-y-auto
+    bg-gray-900 border border-gray-800 rounded-xl p-4
+    "
+    >
+      <h1 className="text-lg font-bold text-cyan-400 mb-4 text-center">
+        CLUES
+      </h1>
       <div>
-        <h3>Across</h3>
+        <h3
+          className="text-sm font-bold uppercase tracking-wider
+        text-cyan-300 mb-2"
+        >
+          Across
+        </h3>
         <ul>
           {acrossClues.map((entry, index) => (
             <li key={index}>
@@ -20,10 +31,15 @@ const CrosswordClues = ({ entries }) => {
       </div>
 
       <div>
-        <h3>Down</h3>
+        <h3
+          className="text-sm font-bold uppercase tracking-wider
+        text-cyan-300 mb-2"
+        >
+          Down
+        </h3>
         <ul>
           {downClues.map((entry, index) => (
-          <li key={index}>
+            <li key={index}>
               {clueNumbers.get(`${entry.row} - ${entry.column}`)}. {entry.clue}
             </li>
           ))}

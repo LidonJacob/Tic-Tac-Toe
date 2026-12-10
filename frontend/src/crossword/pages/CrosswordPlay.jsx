@@ -1,9 +1,12 @@
+import { useState } from "react";
 import useCrosswordProgress from "../hooks/useCrosswordProgress";
 import CrosswordGrid from "../components/CrosswordGrid";
 import useCrosswordPuzzle from "../hooks/useCrosswordPuzzle";
 import CrosswordClues from "../components/CrosswordClues";
 
 const CrosswordPlay = () => {
+  const [selectedCell, setSelectedCell] = useState(null);
+  const [activeDirection, setActiveDirection] = useState("ACROSS");
   const {
     puzzles,
     completedPuzzles,
