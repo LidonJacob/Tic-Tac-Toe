@@ -62,6 +62,37 @@ const CrosswordGrid = ({
         document
           .querySelector(`[data-cell="${nextRow}-${nextColumn}"]`)
           ?.focus();
+      } else {
+        const isWordEnd =
+          activeDirection === "ACROSS"
+            ? column === activeEntry.column + activeEntry.length - 1
+            : row === activeEntry.row + activeEntry.length - 1;
+
+        if (!isWordEnd) return;
+
+        const crossingEntry = getEntriesForCell(entries, row, column).find(
+          (entry) => entry.direction !== activeDirection,
+        );
+
+        if (!crossingEntry) return;
+
+        const nextCrossingRow =
+          crossingEntry.direction === "DOWN" ? row + 1 : row;
+
+        const nextCrossingColumn =
+          crossingEntry.direction === "ACROSS" ? column + 1 : column;
+
+        setActiveDirection(crossingEntry.direction);
+        setSelectedCell({
+          row: nextCrossingRow,
+          column: nextCrossingColumn,
+        });
+
+        document
+          .querySelector(
+            `[data-cell="${nextCrossingRow}-${nextCrossingColumn}"]`,
+          )
+          ?.focus();
       }
     };
 
@@ -253,7 +284,6 @@ const CrosswordGrid = ({
               {isActive && (
                 <input
                   type="text"
-                  maxLength={1}
                   data-cell={`${rowIndex}-${columnIndex}`}
                   value={letters[`${rowIndex}-${columnIndex}`] || ""}
                   onChange={(event) =>
