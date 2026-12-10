@@ -54,7 +54,7 @@ const CrosswordGrid = ({
           : letters[`${cellRow}-${cellColumn}`] || "";
       }).join("");
 
-      if (answer.length === activeEntry.length) {
+      if (answer.length === activeEntry.length && !answer.includes(" ")) {
         onWordComplete(activeEntry, answer);
       }
     }
