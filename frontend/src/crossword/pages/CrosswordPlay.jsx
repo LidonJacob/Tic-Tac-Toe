@@ -1,6 +1,7 @@
 import useCrosswordProgress from "../hooks/useCrosswordProgress";
 import CrosswordGrid from "../components/CrosswordGrid";
 import useCrosswordPuzzle from "../hooks/useCrosswordPuzzle";
+import CrosswordClues from "../components/CrosswordClues";
 
 const CrosswordPlay = () => {
   const {
@@ -47,31 +48,32 @@ const CrosswordPlay = () => {
             Crossword
           </h1>
           <h2 className="text-lg sm:text-xl font-semibold text-white mt-1">
-            {puzzle.topic}
+            Topic: {puzzle.topic}
           </h2>
         </div>
-        <div className="w-full flex justify-end">
-          <button
-            className="px-4 py-2 bg-cyan-600
-        hover:bg-cyan-500 text-white text-sm font-semibold
-        rounded-lg transition"
-          >
-            {" "}
-            Hint{" "}
-          </button>
-        </div>
+
         <div
           className="flex-1 min-h-0 w-full flex items-center
-        justify-center"
+          justify-center gap-8"
         >
-          <CrosswordGrid grid={puzzle.grid} />
+          <div>
+            <CrosswordClues entries={puzzle.entries} />
+          </div>
+
+          <div className="flex items-center justify-center min-h-0">
+            <CrosswordGrid grid={puzzle.grid} />
+          </div>
         </div>
-        <div className="w-full flex items-center justify-between gap-6">
+        <div className="w-full flex items-center justify-center gap-6 shrink-0">
           <button
             disabled
             className="px-5 py-2 bg-gray-800 text-gray-500 rounded-lg cursor-not-allowed"
           >
             Previous
+          </button>
+
+          <button className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold rounded-lg transition">
+            Hint
           </button>
 
           <button
