@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import getClueNumbers from "../utils/getClueNumbers";
 import getEntriesForCell from "../utils/getEntriesForCell";
 
@@ -12,6 +13,7 @@ const CrosswordGrid = ({
   setActiveDirection,
 }) => {
   const clueNumbers = getClueNumbers(entries);
+  const lastBackspaceIntersection = useRef(null);
 
   const handleLetterChange = (row, column, value) => {
     const letter = value
@@ -121,6 +123,22 @@ const CrosswordGrid = ({
     if (event.key === "Backspace") {
       event.preventDefault();
 
+      const matchingEntries = getEntriesForCell(entries, row, column);
+
+      const isIntersection = matchingEntries.length === 2;
+
+      if (isIntersection) {
+        const cellKey = `${row}-${column}`;
+
+        if (lastBackspaceIntersection.current === cellKey) {
+          setActiveDirection(activeDirection === "DOWN" ? "ACROSS" : "DOWN");
+
+          lastBackspaceIntersection.current = null;
+          return;
+        }
+        lastBackspaceIntersection.current = cellKey;
+      }
+
       if (!letters[`${row}-${column}`]) {
         const entry = getEntriesForCell(entries, row, column).find(
           (item) => item.direction === activeDirection,
@@ -142,8 +160,14 @@ const CrosswordGrid = ({
         setSelectedCell({ row: previousRow, column: previousColumn });
 
         document
-          .querySelector(`[data-cell="${previousRow} - ${previousColumn}"]`)
+          .querySelector(`[data-cell="${previousRow}-${previousColumn}"]`)
           ?.focus();
+
+        setLetters((prev) => ({
+          ...prev,
+          [`${previousRow}-${previousColumn}`]: "",
+        }));
+        return;
       }
 
       setLetters((prev) => ({
