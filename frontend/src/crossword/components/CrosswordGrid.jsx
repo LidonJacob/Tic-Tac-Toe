@@ -5,8 +5,8 @@ const CrosswordGrid = ({ grid }) => {
 
   return (
     <div
-      className="grid grid-cols-15 gap-0.5 h-full aspect-square
-    w-auto max-w-full"
+      className="grid grid-cols-15 gap-0.5 w-[min(65-vw,calc(100dvh-300px),560)]
+      shrink-0 aspect-square"
     >
       {grid.map((row, rowIndex) =>
         row.map((isActive, columnIndex) => (
