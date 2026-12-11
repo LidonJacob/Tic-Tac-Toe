@@ -3,7 +3,10 @@ import useCrosswordProgress from "../hooks/useCrosswordProgress";
 import CrosswordGrid from "../components/CrosswordGrid";
 import useCrosswordPuzzle from "../hooks/useCrosswordPuzzle";
 import CrosswordClues from "../components/CrosswordClues";
-import { checkCrosswordWord } from "../services/crosswordService";
+import {
+  checkCrosswordWord,
+  submitCrosswordPuzzle,
+} from "../services/crosswordService";
 
 const CrosswordPlay = () => {
   const [selectedCell, setSelectedCell] = useState(null);
@@ -41,6 +44,11 @@ const CrosswordPlay = () => {
     }
   };
 
+  const isPuzzleSolved = puzzle?.entries?.every((entry) => {
+    const statusKey = `${entry.direction}-${entry.row}-${entry.column}`;
+    return wordStatuses[statusKey] === "correct";
+  });
+
   const {
     puzzle,
     loading: puzzleLoading,
@@ -77,7 +85,9 @@ const CrosswordPlay = () => {
           </h1>
           <h1>Puzzle: {puzzle.puzzleNumber}</h1>
           <h2 className="text-lg sm:text-xl font-semibold text-white mt-1">
-            Topic: {puzzle.topic}
+            {isPuzzleSolved
+              ? "Congratulations! You can Move to the next stage."
+              : `Topic: ${puzzle.topic}`}
           </h2>
         </div>
         <div className="flex-1 min-h-0 w-full flex items-start justify-center gap-8">
