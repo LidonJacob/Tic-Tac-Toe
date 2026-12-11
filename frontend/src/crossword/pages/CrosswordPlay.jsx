@@ -99,6 +99,7 @@ const CrosswordPlay = () => {
               activeDirection={activeDirection}
               setActiveDirection={setActiveDirection}
               onWordComplete={handleWordCheck}
+              wordStatuses={wordStatuses}
             />
 
             <div className="flex items-center justify-center gap-6 shrink-0">

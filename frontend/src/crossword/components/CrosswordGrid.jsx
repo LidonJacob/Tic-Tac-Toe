@@ -12,6 +12,7 @@ const CrosswordGrid = ({
   activeDirection,
   setActiveDirection,
   onWordComplete,
+  wordStatuses,
 }) => {
   const clueNumbers = getClueNumbers(entries);
   const lastBackspaceIntersection = useRef(null);
