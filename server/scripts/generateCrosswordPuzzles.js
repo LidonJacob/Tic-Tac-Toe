@@ -12,8 +12,40 @@ const puzzles = JSON.parse(fs.readFileSync(inputPath, "utf-8"));
 const getEntryCells = (entry) => {
   return [...entry.answer].map((letter, index) => ({
     row: entry.row + (entry.direction.toUpperCase() === "DOWN" ? index : 0),
+    column:
+      entry.column + (entry.direction.toUpperCase() === "ACROSS" ? index : 0),
     letter,
   }));
+};
+
+const validateCrossings = (entries, puzzleNumber) => {
+  const occupiedCells = new Map();
+
+  entries.forEach((entry) => {
+    getEntryCells(entry).forEach((cell) => {
+      const key = `${cell.row},${cell.column}`;
+      const existing = occupiedCells.get(key);
+
+      if (existing && existing.letter !== cell.letter) {
+        console.error("Crossing conflict", {
+          puzzleNumber,
+          cell: key,
+          firstEntry: existing,
+          secondEntry: {
+            clue: entry.clue,
+            answer: entry.answer,
+            letter: cell.letter,
+          },
+        });
+      } else if (!existing) {
+        occupiedCells.set(key, {
+          clue: entry.clue,
+          answer: entry.answer,
+          letter: cell.letter,
+        });
+      }
+    });
+  });
 };
 
 const getCrossingLetters = (entry, entries) => {
@@ -33,6 +65,10 @@ const getCrossingLetters = (entry, entries) => {
 };
 
 const firstPuzzle = puzzles[0];
+
+puzzles.forEach((puzzle) => {
+  validateCrossings(puzzle.entries, puzzles.puzzleNumber);
+});
 
 firstPuzzle.entries.forEach((entry) => {
   const crossings = getCrossingLetters(entry, firstPuzzle.entries);
