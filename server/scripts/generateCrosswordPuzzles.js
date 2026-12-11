@@ -118,6 +118,15 @@ const getCrossingLetters = (entry, entries) => {
     .filter(Boolean);
 };
 
+const getFixedLetterPattern = (entry, entries) => {
+  const pattern = Array(entry.answer.length).fill("_");
+
+  getCrossingLetters(entry, entries).forEach(({ index, letter }) => {
+    pattern[index] = letter;
+  });
+  return pattern.join("");
+};
+
 const firstPuzzle = puzzles[0];
 
 puzzles.forEach((puzzle) => {
