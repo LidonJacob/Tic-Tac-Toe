@@ -54,7 +54,11 @@ const CrosswordPlay = () => {
 
   const handleNext = async () => {
     if (completedPuzzles.includes(puzzleNumber)) {
-      navigate(`/crossword/play?puzzleNumber=${puzzleNumber + 1}`);
+      navigate(
+        puzzleNumber === 100
+          ? "/crossword/completed"
+          : `/crossword/play?puzzleNumber=${puzzleNumber + 1}`,
+      );
       return;
     }
 
@@ -78,7 +82,11 @@ const CrosswordPlay = () => {
         answers,
       });
       if (result.completed) {
-        navigate(`/crossword/play?puzzleNumber=${puzzleNumber + 1}`);
+        navigate(
+          puzzleNumber === 100
+            ? "/crossword/completed"
+            : `/crossword/play?puzzleNumber=${puzzleNumber + 1}`,
+        );
       } else {
         toast.error(
           result.message || "some answers are incorrect. please try again.",

@@ -67,7 +67,7 @@ const Navbar = () => {
           className="flex items-center gap-2 text-gray-300 hover:text-cyan-400 transition-colors duration-200 font-medium"
         >
           <Gamepad2 size={18} />
-          <span className="hidden sm:inline">Play</span>
+          <span className="hidden sm:inline">Games</span>
         </Link>
 
         <Link
