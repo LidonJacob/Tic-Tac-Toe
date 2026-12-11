@@ -62,7 +62,7 @@ const findDuplicateAnswers = (puzzles) => {
 
   puzzles.forEach((puzzle) => {
     puzzle.entries.forEach((entry) => {
-      const answer = entry.answer.toUpperCase();
+      const answer = entry.answer.trim().toUpperCase();
 
       if (!answerMap.has(answer)) {
         answerMap.set(answer, []);
@@ -85,7 +85,7 @@ const findDuplicateClues = (puzzles) => {
 
   puzzles.forEach((puzzle) => {
     puzzle.entries.forEach((entry) => {
-      const clue = entry.clue.trim().toLowerCase();
+      const clue = entry.clue.trim().toLowerCase().replace(/\s+/g, "");
 
       if (!clueMap.has(clue)) {
         clueMap.set(clue, []);
@@ -144,7 +144,7 @@ const duplicateClues = findDuplicateClues(puzzles);
 console.log("\nDuplicate clue groups:", duplicateClues.length);
 
 const repeatedClueEntries = duplicateClues.reduce(
-  (total, [, occurrences]) => total + occurrences.length,
+  (total, [, occurrences]) => total + occurrences.length - 1,
   0,
 );
 
@@ -156,9 +156,9 @@ const affectedPuzzles = new Set(
 
 console.log("Puzzles affected:", affectedPuzzles.size);
 
-const maxClueOccurrences = Math.max(
-  ...duplicateClues.map(([, occurrences]) => occurrences.length),
-);
+const maxClueOccurrences = duplicateClues.length
+  ? Math.max(...duplicateClues.map(([, occurences]) => occurences.length))
+  : 0;
 
 console.log("Maximum occurrences of one clue:", maxClueOccurrences);
 
