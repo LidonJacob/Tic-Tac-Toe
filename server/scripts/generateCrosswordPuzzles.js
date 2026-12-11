@@ -85,8 +85,7 @@ const findDuplicateClues = (puzzles) => {
 
   puzzles.forEach((puzzle) => {
     puzzle.entries.forEach((entry) => {
-      const clue = entry.clue.trim().toLowerCase().replace(/\s+/g, "");
-
+      const clue = entry.clue.trim().toLowerCase().replace(/\s+/g, " ");
       if (!clueMap.has(clue)) {
         clueMap.set(clue, []);
       }
