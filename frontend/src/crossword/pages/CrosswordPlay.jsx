@@ -88,6 +88,10 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
     }
   };
 
+  const handlePrevious = () => {
+    navigate(`/crossword/play?puzzleNumber=${puzzleNumber - 1}`);
+  };
+
   const handleNext = async () => {
     if (completedPuzzles.includes(puzzleNumber)) {
       navigate(
@@ -197,8 +201,13 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
 
             <div className="flex items-center justify-center gap-6 shrink-0">
               <button
-                disabled
-                className="px-5 py-2 bg-gray-800 text-gray-500 rounded-lg cursor-not-allowed"
+                onClick={handlePrevious}
+                disabled={puzzleNumber === 1}
+                className={`px-5 py-2 rounded-lg transition ${
+                  puzzleNumber === 1
+                    ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                    : "bg-cyan-600 hover:bg-cyan-500 text-white"
+                }`}
               >
                 Previous
               </button>
