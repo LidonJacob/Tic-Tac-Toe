@@ -44,16 +44,18 @@ const CrosswordPlay = () => {
     }
   };
 
-  const isPuzzleSolved = puzzle?.entries?.every((entry) => {
-    const statusKey = `${entry.direction}-${entry.row}-${entry.column}`;
-    return wordStatuses[statusKey] === "correct";
-  });
+ 
 
   const {
     puzzle,
     loading: puzzleLoading,
     error: puzzleError,
   } = useCrosswordPuzzle(1);
+
+   const isPuzzleSolved = puzzle?.entries?.every((entry) => {
+    const statusKey = `${entry.direction}-${entry.row}-${entry.column}`;
+    return wordStatuses[statusKey] === "correct";
+  });
 
   if (loading || puzzleLoading) {
     return <div className="text-white text-center">Loading Puzzles...</div>;
