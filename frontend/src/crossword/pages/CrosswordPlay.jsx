@@ -24,33 +24,36 @@ const CrosswordPlay = () => {
 
   return (
     <CrosswordPlaySession
+      key={puzzleNumber}
       puzzleNumber={puzzleNumber}
       completedPuzzles={completedPuzzles}
     />
   );
 };
 
-const CrosswordPlaySession = (puzzleNumber, completedPuzzles) => {
+const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
   const navigate = useNavigate();
 
-  const {
-    puzzles,
-    completedPuzzles,
-    currentPuzzle,
-    hasPremiumAccess,
-    loading,
-    error,
-  } = useCrosswordProgress();
+  const sessionKey = `crossword-puzzle-${puzzleNumber}`;
 
-  const puzzleNumber =
-    Number(searchParams.get("puzzleNumber")) || currentPuzzle;
-
-  
+  const [savedSession] = useState(() => {
+    const saved = sessionStorage.getItem(sessionKey);
+    return saved ? JSON.parse(saved) : {};
+  });
 
   const [selectedCell, setSelectedCell] = useState(null);
   const [activeDirection, setActiveDirection] = useState("ACROSS");
-  const [letters, setLetters] = useState({});
-  const [wordStatuses, setWordStatuses] = useState({});
+  const [letters, setLetters] = useState(savedSession.letters || {});
+  const [wordStatuses, setWordStatuses] = useState(
+    savedSession.wordStatuses || {},
+  );
+
+  useEffect(() => {
+    sessionStorage.setItem(
+      sessionKey,
+      JSON.stringify({ letters, wordStatuses }),
+    );
+  }, [sessionKey, letters, wordStatuses]);
 
   const handleWordCheck = async (entry, answer) => {
     try {
