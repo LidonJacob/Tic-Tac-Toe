@@ -37,45 +37,39 @@ const CrosswordGrid = ({
       .replace(/[^A-Z]/g, "")
       .slice(-1);
 
+    clearWordStatusesForCell(row, column);
+
     setLetters((prev) => ({
       ...prev,
       [`${row}-${column}`]: letter,
     }));
 
-    if (!letter || !activeEntry) return;
+    if (!letter) return;
 
     let nextRow = row;
     let nextColumn = column;
 
-    const isWordEnd =
-      activeDirection === "ACROSS"
-        ? column === activeEntry.column + activeEntry.length - 1
-        : row === activeEntry.row + activeEntry.length - 1;
+    if (!activeEntry) return;
 
-    if (isWordEnd) {
-      const answerLetters = Array.from(
-        { length: activeEntry.length },
-        (_, index) => {
-          const cellRow =
-            activeDirection === "DOWN"
-              ? activeEntry.row + index
-              : activeEntry.row;
+    const affectedEntries = getEntriesForCell(entries, row, column);
 
-          const cellColumn =
-            activeDirection === "ACROSS"
-              ? activeEntry.column + index
-              : activeEntry.column;
+    affectedEntries.forEach((entry) => {
+      const answerLetters = Array.from({ length: entry.length }, (_, index) => {
+        const cellRow =
+          entry.direction === "DOWN" ? entry.row + index : entry.row;
 
-          return cellRow === row && cellColumn === column
-            ? letter
-            : letters[`${cellRow}-${cellColumn}`] || "";
-        },
-      );
+        const cellColumn =
+          entry.direction === "ACROSS" ? entry.column + index : entry.column;
+
+        return cellRow === row && cellColumn === column
+          ? letter
+          : letters[`${cellRow}-${cellColumn}`] || "";
+      });
 
       if (answerLetters.every(Boolean)) {
-        onWordComplete(activeEntry, answerLetters.join(""));
+        onWordComplete(entry, answerLetters.join(""));
       }
-    }
+    });
 
     const moveToNextCell = () => {
       if (activeDirection === "ACROSS") {
@@ -320,7 +314,12 @@ const CrosswordGrid = ({
               ]
             : null;
 
-          const cellStatus = activeStatus || otherStatus;
+          const cellStatus =
+            activeStatus === "correct" || otherStatus === "correct"
+              ? "correct"
+              : activeStatus === "incorrect" || otherStatus === "incorrect"
+                ? "incorrect"
+                : null;
 
           const isHighlighted =
             activeEntry &&
