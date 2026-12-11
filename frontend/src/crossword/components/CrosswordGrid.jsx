@@ -13,9 +13,23 @@ const CrosswordGrid = ({
   setActiveDirection,
   onWordComplete,
   wordStatuses,
+  setWordStatuses,
 }) => {
   const clueNumbers = getClueNumbers(entries);
   const lastBackspaceIntersection = useRef(null);
+
+  const clearWordStatusesForCell = (row, column) => {
+    const affectedEntries = getEntriesForCell(entries, row, column);
+
+    setWordStatuses((prev) => {
+      const updated = { ...prev };
+
+      affectedEntries.forEach((entry) => {
+        delete updated[`${entry.direction}-${entry.row}-${entry.column}`];
+      });
+      return updated;
+    });
+  };
 
   const handleLetterChange = (row, column, value) => {
     const letter = value
@@ -226,12 +240,16 @@ const CrosswordGrid = ({
           .querySelector(`[data-cell="${previousRow}-${previousColumn}"]`)
           ?.focus();
 
+        clearWordStatusesForCell(row, column);
+
         setLetters((prev) => ({
           ...prev,
           [`${previousRow}-${previousColumn}`]: "",
         }));
         return;
       }
+
+      clearWordStatusesForCell(row, column);
 
       setLetters((prev) => ({
         ...prev,
@@ -280,6 +298,30 @@ const CrosswordGrid = ({
         row.map((isActive, columnIndex) => {
           const cellNumber = clueNumbers.get(`${rowIndex} - ${columnIndex}`);
 
+          const cellEntries = getEntriesForCell(entries, rowIndex, columnIndex);
+
+          const activeStatusEntry = cellEntries.find(
+            (entry) => entry.direction === activeDirection,
+          );
+
+          const otherStatusEntry = cellEntries.find(
+            (entry) => entry.direction !== activeDirection,
+          );
+
+          const activeStatus = activeStatusEntry
+            ? wordStatuses[
+                `${activeStatusEntry.direction}-${activeStatusEntry.row}-${activeStatusEntry.column}`
+              ]
+            : null;
+
+          const otherStatus = otherStatusEntry
+            ? wordStatuses[
+                `${otherStatusEntry.direction}-${otherStatusEntry.row}-${otherStatusEntry.column}`
+              ]
+            : null;
+
+          const cellStatus = activeStatus || otherStatus;
+
           const isHighlighted =
             activeEntry &&
             (activeEntry.direction === "ACROSS"
@@ -297,13 +339,17 @@ const CrosswordGrid = ({
               className={`relative aspect-square border ${
                 !isActive
                   ? "bg-gray-800 border-gray-700"
-                  : selectedCell?.row === rowIndex &&
-                      selectedCell?.column === columnIndex
-                    ? "bg-cyan-300 border-cyan-400"
-                    : isHighlighted
-                      ? "bg-cyan-100 border-cyan-300"
-                      : "bg-white border-gray-700"
-              }`}
+                  : cellStatus === "correct"
+                    ? "bg-green-300 border-green-500"
+                    : cellStatus === "incorrect"
+                      ? "bg-red-300 border-red-500"
+                      : selectedCell?.row === rowIndex &&
+                          selectedCell?.column === columnIndex
+                        ? "bg-cyan-300 border-cyan-400"
+                        : isHighlighted
+                          ? "bg-cyan-100 border-cyan-300"
+                          : "bg-white border-gray-700"
+              } ${isHighlighted ? "ring-1 ring-inset ring-cyan-400" : ""}`}
             >
               {cellNumber && (
                 <span

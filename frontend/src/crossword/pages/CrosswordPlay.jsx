@@ -75,6 +75,7 @@ const CrosswordPlay = () => {
           >
             Crossword
           </h1>
+          <h1>Puzzle: {puzzle.puzzleNumber}</h1>
           <h2 className="text-lg sm:text-xl font-semibold text-white mt-1">
             Topic: {puzzle.topic}
           </h2>
@@ -100,6 +101,7 @@ const CrosswordPlay = () => {
               setActiveDirection={setActiveDirection}
               onWordComplete={handleWordCheck}
               wordStatuses={wordStatuses}
+              setWordStatuses={setWordStatuses}
             />
 
             <div className="flex items-center justify-center gap-6 shrink-0">
