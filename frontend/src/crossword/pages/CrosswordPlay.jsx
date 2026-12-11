@@ -133,17 +133,14 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
     return wordStatuses[statusKey] === "correct";
   });
 
-  if (loading || puzzleLoading) {
+  if (puzzleLoading) {
     return <div className="text-white text-center">Loading Puzzles...</div>;
-  }
-
-  if (error) {
-    return <div className="text-red-400 text-center">{error}</div>;
   }
 
   if (puzzleError) {
     return <div className="text-red-400 text-center">{puzzleError}</div>;
   }
+
   return (
     <div
       className="h-[calc(100dvh-60px)] w-full overflow-hidden bg-gray-950 
