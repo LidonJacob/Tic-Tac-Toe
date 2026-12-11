@@ -11,7 +11,7 @@ const puzzles = JSON.parse(fs.readFileSync(inputPath, "utf-8"));
 
 const getEntryCells = (entry) => {
   return [...entry.answer].map((letter, index) => ({
-    row: entry.row + (entry.direction.toUppercase() === "DOWN" ? index : 0),
+    row: entry.row + (entry.direction.toUpperCase() === "DOWN" ? index : 0),
     letter,
   }));
 };
