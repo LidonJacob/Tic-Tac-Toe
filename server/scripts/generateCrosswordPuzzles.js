@@ -18,7 +18,14 @@ const getEntryCells = (entry) => {
   }));
 };
 
+let totalEntries = 0;
+let totalConflicts = 0;
+let totalPuzzles = 0;
+
 const validateCrossings = (entries, puzzleNumber) => {
+  totalPuzzles++;
+
+  totalEntries += entries.length;
   const occupiedCells = new Map();
 
   entries.forEach((entry) => {
@@ -27,10 +34,12 @@ const validateCrossings = (entries, puzzleNumber) => {
       const existing = occupiedCells.get(key);
 
       if (existing && existing.letter !== cell.letter) {
+        totalConflicts++;
         console.error("Crossing conflict", {
           puzzleNumber,
           cell: key,
           firstEntry: existing,
+
           secondEntry: {
             clue: entry.clue,
             answer: entry.answer,
@@ -46,6 +55,52 @@ const validateCrossings = (entries, puzzleNumber) => {
       }
     });
   });
+};
+
+const findDuplicateAnswers = (puzzles) => {
+  const answerMap = new Map();
+
+  puzzles.forEach((puzzle) => {
+    puzzle.entries.forEach((entry) => {
+      const answer = entry.answer.toUpperCase();
+
+      if (!answerMap.has(answer)) {
+        answerMap.set(answer, []);
+      }
+
+      answerMap.get(answer).push({
+        puzzleNumber: puzzle.puzzleNumber,
+        clue: entry.clue,
+      });
+    });
+  });
+
+  return [...answerMap.entries()].filter(
+    ([, occurences]) => occurences.length > 1,
+  );
+};
+
+const findDuplicateClues = (puzzles) => {
+  const clueMap = new Map();
+
+  puzzles.forEach((puzzle) => {
+    puzzle.entries.forEach((entry) => {
+      const clue = entry.clue.trim().toLowerCase();
+
+      if (!clueMap.has(clue)) {
+        clueMap.set(clue, []);
+      }
+
+      clueMap.get(clue).push({
+        puzzleNumber: puzzle.puzzleNumber,
+        answer: entry.answer,
+      });
+    });
+  });
+
+  return [...clueMap.entries()].filter(
+    ([, occurrences]) => occurrences.length > 1,
+  );
 };
 
 const getCrossingLetters = (entry, entries) => {
@@ -67,7 +122,55 @@ const getCrossingLetters = (entry, entries) => {
 const firstPuzzle = puzzles[0];
 
 puzzles.forEach((puzzle) => {
-  validateCrossings(puzzle.entries, puzzles.puzzleNumber);
+  validateCrossings(puzzle.entries, puzzle.puzzleNumber);
+});
+
+console.log("\nvalidation Summary:");
+console.log("puzzles Checked:", totalPuzzles);
+console.log("Entries checked:", totalEntries);
+console.log("crossing conflicts:", totalConflicts);
+
+const duplicateAnswers = findDuplicateAnswers(puzzles);
+console.log("\nDuplicate Answers:");
+
+duplicateAnswers.forEach(([answer, occurences]) => {
+  console.log({
+    answer,
+    occurences,
+  });
+});
+
+const duplicateClues = findDuplicateClues(puzzles);
+console.log("\nDuplicate clue groups:", duplicateClues.length);
+
+const repeatedClueEntries = duplicateClues.reduce(
+  (total, [, occurrences]) => total + occurrences.length,
+  0,
+);
+
+const affectedPuzzles = new Set(
+  duplicateClues.flatMap(([, occurrences]) =>
+    occurrences.map(({ puzzleNumber }) => puzzleNumber),
+  ),
+);
+
+console.log("Puzzles affected:", affectedPuzzles.size);
+
+const maxClueOccurrences = Math.max(
+  ...duplicateClues.map(([, occurrences]) => occurrences.length),
+);
+
+console.log("Maximum occurrences of one clue:", maxClueOccurrences);
+
+console.log("Entries in duplicate clue groups:", repeatedClueEntries);
+
+console.log("\nDuplicate Clues:");
+
+duplicateClues.forEach(([clue, occurrences]) => {
+  console.log({
+    clue,
+    occurrences,
+  });
 });
 
 firstPuzzle.entries.forEach((entry) => {
