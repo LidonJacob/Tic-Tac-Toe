@@ -1,6 +1,7 @@
 import CrosswordPuzzle from "../../models/crossword/CrosswordPuzzle.js";
 import CrosswordProgress from "../../models/crossword/CrosswordProgress.js";
 import CrosswordPurchase from "../../models/crossword/CrosswordPurchase.js";
+import CrosswordCompletedPuzzle from "../../models/crossword/crosswordCompletedPuzzle.js";
 import AppError from "../../error/AppError.js";
 
 export const getCrosswordJourney = async (req, res) => {
@@ -263,6 +264,21 @@ export const submitCrosswordPuzzle = async (req, res) => {
       message: "Some answers are incorrect. Please try again.",
     });
   }
+
+  await CrosswordCompletedPuzzle.findOneAndUpdate(
+    {
+      user: req.user._id,
+      puzzleNumber,
+    },
+    {
+      $setOnInsert: { answers },
+    },
+    {
+      upsert: true,
+      new: true,
+      setDefaultsOnInsert: true,
+    },
+  );
 
   if (!progress.completedPuzzles.includes(puzzleNumber)) {
     progress.completedPuzzles.push(puzzleNumber);
