@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import useCrosswordProgress from "../hooks/useCrosswordProgress";
@@ -18,6 +18,21 @@ const CrosswordPlay = () => {
   const [activeDirection, setActiveDirection] = useState("ACROSS");
   const [letters, setLetters] = useState({});
   const [wordStatuses, setWordStatuses] = useState({});
+  const [isSessionLoaded, setIsSessionLoaded] = useState(false);
+
+  useEffect(() => {
+    setIsSessionLoaded(false);
+
+    const savedSession = sessionStorage.getItem(sessionKey);
+    const session = savedSession ? JSON.parse(savedSession) : null;
+
+    setLetters(session?.letters || {});
+    setWordStatuses(session?.wordStatuses||{});
+    setSelectedCell(null);
+    setActiveDirection("ACROSS")
+
+    setIsSessionLoaded(true)
+  }, [sessionKey]);
 
   const {
     puzzles,
@@ -30,6 +45,8 @@ const CrosswordPlay = () => {
 
   const puzzleNumber =
     Number(searchParams.get("puzzleNumber")) || currentPuzzle;
+
+  const sessionKey = `crossword-puzzle-${puzzleNumber}`;
 
   const handleWordCheck = async (entry, answer) => {
     try {
