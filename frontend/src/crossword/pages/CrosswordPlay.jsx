@@ -181,8 +181,15 @@ const CrosswordPlay = () => {
               </button>
 
               <button
-                disabled
-                className="px-5 py-2 bg-gray-800 text-gray-500 rounded-lg cursor-not-allowed"
+                onClick={handleNext}
+                disabled={
+                  !isPuzzleSolved && !completedPuzzles.includes(puzzleNumber)
+                }
+                className={`px-5 py-2 rounded-lg font-semibold transition-colors ${
+                  isPuzzleSolved || completedPuzzles.includes(puzzleNumber)
+                    ? "bg-cyan-600 hover:bg-cyan-500 text-white"
+                    : "bg-gray-800 text-gray-500 cursor-not-allowed"
+                }`}
               >
                 Next
               </button>
