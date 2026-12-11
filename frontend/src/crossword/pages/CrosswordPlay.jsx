@@ -14,26 +14,6 @@ const CrosswordPlay = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const [selectedCell, setSelectedCell] = useState(null);
-  const [activeDirection, setActiveDirection] = useState("ACROSS");
-  const [letters, setLetters] = useState({});
-  const [wordStatuses, setWordStatuses] = useState({});
-  const [isSessionLoaded, setIsSessionLoaded] = useState(false);
-
-  useEffect(() => {
-    setIsSessionLoaded(false);
-
-    const savedSession = sessionStorage.getItem(sessionKey);
-    const session = savedSession ? JSON.parse(savedSession) : null;
-
-    setLetters(session?.letters || {});
-    setWordStatuses(session?.wordStatuses||{});
-    setSelectedCell(null);
-    setActiveDirection("ACROSS")
-
-    setIsSessionLoaded(true)
-  }, [sessionKey]);
-
   const {
     puzzles,
     completedPuzzles,
@@ -47,6 +27,26 @@ const CrosswordPlay = () => {
     Number(searchParams.get("puzzleNumber")) || currentPuzzle;
 
   const sessionKey = `crossword-puzzle-${puzzleNumber}`;
+
+  const [selectedCell, setSelectedCell] = useState(null);
+  const [activeDirection, setActiveDirection] = useState("ACROSS");
+  const [letters, setLetters] = useState({});
+  const [wordStatuses, setWordStatuses] = useState({});
+  
+
+  useEffect(() => {
+    setIsSessionLoaded(false);
+
+    const savedSession = sessionStorage.getItem(sessionKey);
+    const session = savedSession ? JSON.parse(savedSession) : null;
+
+    setLetters(session?.letters || {});
+    setWordStatuses(session?.wordStatuses || {});
+    setSelectedCell(null);
+    setActiveDirection("ACROSS");
+
+    setIsSessionLoaded(true);
+  }, [sessionKey]);
 
   const handleWordCheck = async (entry, answer) => {
     try {
