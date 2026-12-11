@@ -34,11 +34,22 @@ const CrosswordPlay = () => {
 const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
   const navigate = useNavigate();
 
+  const {
+    puzzle,
+    loading: puzzleLoading,
+    error: puzzleError,
+  } = useCrosswordPuzzle(puzzleNumber);
+
   const sessionKey = `crossword-puzzle-${puzzleNumber}`;
 
   const [savedSession] = useState(() => {
-    const saved = sessionStorage.getItem(sessionKey);
-    return saved ? JSON.parse(saved) : {};
+    try {
+      const saved = sessionStorage.getItem(sessionKey);
+      return saved ? JSON.parse(saved) : {};
+    } catch (error) {
+      console.error("Failed to restore crossword session:", error);
+      return {};
+    }
   });
 
   const [selectedCell, setSelectedCell] = useState(null);
@@ -49,11 +60,12 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
   );
 
   useEffect(() => {
+    if (!puzzle) return;
     sessionStorage.setItem(
       sessionKey,
       JSON.stringify({ letters, wordStatuses }),
     );
-  }, [sessionKey, letters, wordStatuses]);
+  }, [sessionKey, letters, wordStatuses, puzzle]);
 
   const handleWordCheck = async (entry, answer) => {
     try {
@@ -121,12 +133,6 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
       toast.error(error.response?.data?.message || "unable to submit puzzle");
     }
   };
-
-  const {
-    puzzle,
-    loading: puzzleLoading,
-    error: puzzleError,
-  } = useCrosswordPuzzle(puzzleNumber);
 
   const isPuzzleSolved = puzzle?.entries?.every((entry) => {
     const statusKey = `${entry.direction}-${entry.row}-${entry.column}`;
