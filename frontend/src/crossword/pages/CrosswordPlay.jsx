@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import useCrosswordProgress from "../hooks/useCrosswordProgress";
 import CrosswordGrid from "../components/CrosswordGrid";
 import useCrosswordPuzzle from "../hooks/useCrosswordPuzzle";
@@ -9,6 +11,9 @@ import {
 } from "../services/crosswordService";
 
 const CrosswordPlay = () => {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+
   const [selectedCell, setSelectedCell] = useState(null);
   const [activeDirection, setActiveDirection] = useState("ACROSS");
   const [letters, setLetters] = useState({});
@@ -23,10 +28,13 @@ const CrosswordPlay = () => {
     error,
   } = useCrosswordProgress();
 
+  const puzzleNumber =
+    Number(searchParams.get("puzzleNumber")) || currentPuzzle;
+
   const handleWordCheck = async (entry, answer) => {
     try {
       const result = await checkCrosswordWord({
-        puzzleNumber: 1,
+        puzzleNumber,
         direction: entry.direction,
         row: entry.row,
         column: entry.column,
@@ -44,15 +52,51 @@ const CrosswordPlay = () => {
     }
   };
 
- 
+  const handleNext = async () => {
+    if (completedPuzzles.includes(puzzleNumber)) {
+      navigate(`/crossword/play?puzzleNumber=${puzzleNumber + 1}`);
+      return;
+    }
+
+    const answers = puzzle.entries.map((entry) => ({
+      direction: entry.direction,
+      row: entry.row,
+      column: entry.column,
+      answer: Array.from({ length: entry.length }, (_, index) => {
+        const row = entry.direction === "DOWN" ? entry.row + index : entry.row;
+
+        const column =
+          entry.direction === "ACROSS" ? entry.column + index : entry.column;
+
+        return letters[`${row}-${column}`] || "";
+      }).join(""),
+    }));
+
+    try {
+      const result = await submitCrosswordPuzzle({
+        puzzleNumber,
+        answers,
+      });
+      if (result.completed) {
+        navigate(`/crossword/play?puzzleNumber=${puzzleNumber + 1}`);
+      } else {
+        toast.error(
+          result.message || "some answers are incorrect. please try again.",
+        );
+      }
+    } catch (error) {
+      console.error("Puzzle submission failed", error);
+      toast.error(error.response?.data?.message || "unable to submit puzzle");
+    }
+  };
 
   const {
     puzzle,
     loading: puzzleLoading,
     error: puzzleError,
-  } = useCrosswordPuzzle(1);
+  } = useCrosswordPuzzle(puzzleNumber);
 
-   const isPuzzleSolved = puzzle?.entries?.every((entry) => {
+  const isPuzzleSolved = puzzle?.entries?.every((entry) => {
     const statusKey = `${entry.direction}-${entry.row}-${entry.column}`;
     return wordStatuses[statusKey] === "correct";
   });
