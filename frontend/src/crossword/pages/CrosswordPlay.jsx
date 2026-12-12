@@ -146,7 +146,7 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
 
   useEffect(() => {
     if (
-      !puzzle?.entries.length ||
+      !puzzle?.entries?.length ||
       !isPuzzleSolved ||
       completedPuzzles.includes(puzzleNumber) ||
       syncAttemptedRef.current
@@ -171,8 +171,14 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
 
     const syncCompletedPuzzle = async () => {
       try {
-        await submitCrosswordPuzzle({ puzzleNumber, answers });
-        console.log(`puzzle ${puzzleNumber} recovered and saved`);
+        const result = await submitCrosswordPuzzle({ puzzleNumber, answers });
+
+        if (result.completed) {
+          console.log(`Puzzle ${puzzleNumber} recovered and saved.`);
+        } else {
+          syncAttemptedRef.current = false;
+          toast.error(result.message || "Puzzle recovery failed.");
+        }
       } catch (error) {
         syncAttemptedRef.current = false;
         console.error("failed to recover completed puzzle:", error);
