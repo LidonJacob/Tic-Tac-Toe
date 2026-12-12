@@ -127,6 +127,21 @@ const getFixedLetterPattern = (entry, entries) => {
   return pattern.join("");
 };
 
+const getDuplicateAnswerPatterns = (duplicateAnswers, puzzles) => {
+  return duplicateAnswers.flatMap(([answer]) =>
+    puzzles.flatMap((puzzle) =>
+      puzzle.entries
+        .filter((entry) => entry.answer.trim().toUpperCase() === answer)
+        .map((entry) => ({
+          answer,
+          puzzleNumber: puzzle.puzzleNumber,
+          clue: entry.clue,
+          pattern: getFixedLetterPattern(entry, puzzle.entries),
+        })),
+    ),
+  );
+};
+
 const firstPuzzle = puzzles[0];
 
 puzzles.forEach((puzzle) => {
