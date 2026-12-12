@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import useCrosswordProgress from "../hooks/useCrosswordProgress";
@@ -58,6 +58,7 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
   const [wordStatuses, setWordStatuses] = useState(
     savedSession.wordStatuses || {},
   );
+  const syncAttemptedRef = useRef(false);
 
   useEffect(() => {
     if (!puzzle) return;
@@ -142,6 +143,43 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
     const statusKey = `${entry.direction}-${entry.row}-${entry.column}`;
     return wordStatuses[statusKey] === "correct";
   });
+
+  useEffect(() => {
+    if (
+      !puzzle?.entries.length ||
+      !isPuzzleSolved ||
+      completedPuzzles.includes(puzzleNumber) ||
+      syncAttemptedRef.current
+    ) {
+      return;
+    }
+
+    const answers = puzzle.entries.map((entry) => ({
+      direction: entry.direction,
+      row: entry.row,
+      column: entry.column,
+      answer: Array.from({ length: entry.length }, (_, index) => {
+        const row = entry.direction === "DOWN" ? entry.row + index : entry.row;
+        const column =
+          entry.direction === "ACROSS" ? entry.column + index : entry.column;
+
+        return letters[`${row}-${column}`] || "";
+      }).join(""),
+    }));
+
+    syncAttemptedRef.current = true;
+
+    const syncCompletedPuzzle = async () => {
+      try {
+        await submitCrosswordPuzzle({ puzzleNumber, answers });
+        console.log(`puzzle ${puzzleNumber} recovered and saved`);
+      } catch (error) {
+        syncAttemptedRef.current = false;
+        console.error("failed to recover completed puzzle:", error);
+      }
+    };
+    syncCompletedPuzzle();
+  }, [puzzle, puzzleNumber, completedPuzzles, isPuzzleSolved, letters]);
 
   if (puzzleLoading) {
     return <div className="text-white text-center">Loading Puzzles...</div>;
