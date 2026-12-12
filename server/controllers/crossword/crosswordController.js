@@ -209,7 +209,7 @@ export const getCrosswordHint = async (req, res) => {
     throw new AppError("You have used all 4 hints for this puzzle", 400);
   }
 
-  const available = [];
+  const availableCells = [];
 
   puzzle.entries.forEach((entry) => {
     Array.from(entry.answer).forEach((letter, index) => {
@@ -256,7 +256,7 @@ export const getCrosswordHint = async (req, res) => {
     row: selectedCell.row,
     column: selectedCell.column,
     letter: selectedCell.letter,
-    hintUsed: usage ? usage.revealedCells.length : 1,
+    hintsUsed: usage ? usage.revealedCells.length : 1,
     hintsRemaining: 4 - (usage ? usage.revealedCells.length : 1),
   });
 };

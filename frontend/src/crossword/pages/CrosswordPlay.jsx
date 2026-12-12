@@ -59,7 +59,7 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
   const [wordStatuses, setWordStatuses] = useState(
     savedSession.wordStatuses || {},
   );
-  const [hintUsed, setHintUsed] = useState(0);
+  const [hintsUsed, setHintsUsed] = useState(0);
 
   useEffect(() => {
     if (!puzzle) return;
@@ -87,6 +87,26 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
       }));
     } catch (error) {
       console.error("Word Validation failed", error);
+    }
+  };
+
+  const handleHint = async () => {
+    try {
+      const result = await getCrosswordHint({
+        puzzleNumber,
+        letters,
+      });
+      const cellKey = `${result.row}-${result.column}`;
+
+      setLetters((prev) => ({
+        ...prev,
+        [cellKey]: result.letter,
+      }));
+
+      setHintsUsed(result.hintsUsed);
+      toast.success(`Hint revealed ${result.hintsRemaining} remaining`);
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Unable to get a hint");
     }
   };
 
@@ -205,7 +225,10 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
                 Previous
               </button>
 
-              <button className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold rounded-lg transition">
+              <button
+                onClick={handleHint}
+                className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold rounded-lg transition"
+              >
                 Hint
               </button>
 
