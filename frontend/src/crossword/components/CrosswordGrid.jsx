@@ -31,6 +31,25 @@ const CrosswordGrid = ({
     });
   };
 
+  const validateAffectedWords = (row, column, updatedLetters) => {
+    const affectedEntries = getEntriesForCell(entries, row, column);
+
+    affectedEntries.forEach((entry) => {
+      const answerLetters = Array.from({ length: entry.length }, (_, index) => {
+        const cellRow =
+          entry.direction === "DOWN" ? entry.row + index : entry.row;
+        const cellColumn =
+          entry.direction === "ACROSS" ? entry.column + index : entry.column;
+
+        return updatedLetters[`${cellRow}-${cellColumn}`] || "";
+      });
+
+      if (answerLetters.every(Boolean)) {
+        onWordComplete(entry, answerLetters.join(""));
+      }
+    });
+  };
+
   const handleLetterChange = (row, column, value) => {
     const letter = value
       .toUpperCase()
@@ -51,25 +70,12 @@ const CrosswordGrid = ({
 
     if (!activeEntry) return;
 
-    const affectedEntries = getEntriesForCell(entries, row, column);
+    const updatedLetters = {
+      ...letters,
+      [`${row}-${column}`]: letter,
+    };
 
-    affectedEntries.forEach((entry) => {
-      const answerLetters = Array.from({ length: entry.length }, (_, index) => {
-        const cellRow =
-          entry.direction === "DOWN" ? entry.row + index : entry.row;
-
-        const cellColumn =
-          entry.direction === "ACROSS" ? entry.column + index : entry.column;
-
-        return cellRow === row && cellColumn === column
-          ? letter
-          : letters[`${cellRow}-${cellColumn}`] || "";
-      });
-
-      if (answerLetters.every(Boolean)) {
-        onWordComplete(entry, answerLetters.join(""));
-      }
-    });
+    validateAffectedWords(row, column, updatedLetters);
 
     const moveToNextCell = () => {
       if (activeDirection === "ACROSS") {

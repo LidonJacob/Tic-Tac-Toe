@@ -5,6 +5,7 @@ import useCrosswordProgress from "../hooks/useCrosswordProgress";
 import CrosswordGrid from "../components/CrosswordGrid";
 import useCrosswordPuzzle from "../hooks/useCrosswordPuzzle";
 import CrosswordClues from "../components/CrosswordClues";
+import getEntriesForCell from "../utils/getEntriesForCell";
 import {
   checkCrosswordWord,
   getCrosswordHint,
@@ -105,10 +106,38 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
       });
       const cellKey = `${result.row}-${result.column}`;
 
-      setLetters((prev) => ({
-        ...prev,
+      const updatedLetters = {
+        ...letters,
         [cellKey]: result.letter,
-      }));
+      };
+
+      setLetters(updatedLetters);
+
+      const affectedEntries = getEntriesForCell(
+        puzzle.entries,
+        result.row,
+        result.column,
+      );
+
+      affectedEntries.forEach((entry) => {
+        const answerLetters = Array.from(
+          { length: entry.length },
+          (_, index) => {
+            const row =
+              entry.direction === "DOWN" ? entry.row + index : entry.row;
+
+            const column =
+              entry.direction === "ACROSS"
+                ? entry.column + index
+                : entry.column;
+
+            return updatedLetters[`${row}-${column}`] || "";
+          },
+        );
+        if (answerLetters.every(Boolean)) {
+          handleWordCheck(entry, answerLetters.join(""));
+        }
+      });
 
       setHintCounts((prev) => ({
         ...prev,
