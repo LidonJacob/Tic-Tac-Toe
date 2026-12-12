@@ -265,7 +265,7 @@ export const submitCrosswordPuzzle = async (req, res) => {
     });
   }
 
-  await CrosswordCompletedPuzzle.findOneAndUpdate(
+  await CrosswordCompletedPuzzle.updateOne(
     {
       user: req.user._id,
       puzzleNumber,
@@ -275,7 +275,6 @@ export const submitCrosswordPuzzle = async (req, res) => {
     },
     {
       upsert: true,
-      new: true,
       setDefaultsOnInsert: true,
     },
   );

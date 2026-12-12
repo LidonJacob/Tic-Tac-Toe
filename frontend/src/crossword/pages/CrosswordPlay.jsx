@@ -93,8 +93,6 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
   };
 
   const handleNext = async () => {
-    
-
     const answers = puzzle.entries.map((entry) => ({
       direction: entry.direction,
       row: entry.row,
