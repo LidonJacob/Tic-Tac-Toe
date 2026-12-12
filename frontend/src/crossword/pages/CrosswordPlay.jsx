@@ -37,6 +37,7 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
 
   const {
     puzzle,
+    progress,
     loading: puzzleLoading,
     error: puzzleError,
   } = useCrosswordPuzzle(puzzleNumber);
@@ -59,7 +60,13 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
   const [wordStatuses, setWordStatuses] = useState(
     savedSession.wordStatuses || {},
   );
-  const [hintsUsed, setHintsUsed] = useState(0);
+  const [hintCounts, setHintCounts] = useState({});
+
+  const savedHintsUsed =
+    progress?.hintUsage.find((item) => item.puzzleNumber === puzzleNumber)
+      ?.revealedCells.length || 0;
+
+  const hintsUsed = hintCounts[puzzleNumber] ?? savedHintsUsed;
 
   useEffect(() => {
     if (!puzzle) return;
@@ -103,7 +110,11 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
         [cellKey]: result.letter,
       }));
 
-      setHintsUsed(result.hintsUsed);
+      setHintCounts((prev) => ({
+        ...prev,
+        [puzzleNumber]: result.hintsUsed,
+      }));
+
       toast.success(`Hint revealed ${result.hintsRemaining} remaining`);
     } catch (error) {
       toast.error(error.response?.data?.message || "Unable to get a hint");
@@ -231,6 +242,9 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
               >
                 Hint
               </button>
+              <span className="text-gray-400 text-sm">
+                {4 - hintsUsed} hints remaining
+              </span>
 
               <button
                 onClick={handleNext}

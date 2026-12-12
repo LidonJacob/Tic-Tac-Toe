@@ -3,6 +3,7 @@ import { getCrosswordPuzzle } from "../services/crosswordService";
 
 const useCrosswordPuzzle = (puzzleNumber) => {
   const [puzzle, setPuzzle] = useState(null);
+  const [progress, setProgress] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -14,6 +15,7 @@ const useCrosswordPuzzle = (puzzleNumber) => {
 
         const data = await getCrosswordPuzzle(puzzleNumber);
         setPuzzle(data.puzzle);
+        setProgress(data.progress);
       } catch (err) {
         setError(
           err.response?.data?.message || "unable to load crossword puzzle",
@@ -28,6 +30,7 @@ const useCrosswordPuzzle = (puzzleNumber) => {
 
   return {
     puzzle,
+    progress,
     loading,
     error,
   };
