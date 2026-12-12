@@ -93,14 +93,7 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
   };
 
   const handleNext = async () => {
-    if (completedPuzzles.includes(puzzleNumber)) {
-      navigate(
-        puzzleNumber === 100
-          ? "/crossword/completed"
-          : `/crossword/play?puzzleNumber=${puzzleNumber + 1}`,
-      );
-      return;
-    }
+    
 
     const answers = puzzle.entries.map((entry) => ({
       direction: entry.direction,
