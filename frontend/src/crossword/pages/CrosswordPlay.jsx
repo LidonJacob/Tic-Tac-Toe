@@ -7,6 +7,7 @@ import useCrosswordPuzzle from "../hooks/useCrosswordPuzzle";
 import CrosswordClues from "../components/CrosswordClues";
 import {
   checkCrosswordWord,
+  getCrosswordHint,
   submitCrosswordPuzzle,
 } from "../services/crosswordService";
 
@@ -58,6 +59,7 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
   const [wordStatuses, setWordStatuses] = useState(
     savedSession.wordStatuses || {},
   );
+  const [hintUsed, setHintUsed] = useState(0);
 
   useEffect(() => {
     if (!puzzle) return;

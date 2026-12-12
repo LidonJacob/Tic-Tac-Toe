@@ -18,6 +18,18 @@ const crosswordProgressSchema = new mongoose.Schema(
       min: 1,
       max: 100,
     },
+    hintUsage: [
+      {
+        puzzleNumber: {
+          type: Number,
+          required: true,
+        },
+        revealedCells: {
+          type: [String],
+          default: [],
+        },
+      },
+    ],
   },
   {
     timestamps: true,

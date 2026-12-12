@@ -17,6 +17,11 @@ export const checkCrosswordWord = async (wordData) => {
   return response.data;
 };
 
+export const getCrosswordHint = async (hintData) => {
+  const response = await api.post("/crossword/hint", hintData);
+  return response.data;
+};
+
 export const submitCrosswordPuzzle = async (submissionData) => {
   const response = await api.post("/crossword/submit", submissionData);
   return response.data;

@@ -162,6 +162,105 @@ export const checkCrosswordWord = async (req, res) => {
   });
 };
 
+export const getCrosswordHint = async (req, res) => {
+  const { puzzleNumber, letters = {} } = req.body;
+
+  if (
+    !Number.isInteger(puzzleNumber) ||
+    puzzleNumber < 1 ||
+    puzzleNumber > 100 ||
+    !letters ||
+    typeof letters !== "object" ||
+    Array.isArray(letters)
+  ) {
+    throw new AppError("Invalid hint request", 400);
+  }
+
+  const progress = await CrosswordProgress.findOne({
+    user: req.user._id,
+  });
+
+  if (!progress || puzzleNumber > progress.currentPuzzle) {
+    throw new AppError("Complete previous puzzles first", 403);
+  }
+
+  if (puzzleNumber > 20) {
+    const purchase = await CrosswordPurchase.findOne({
+      user: req.user._id,
+      status: "success",
+    });
+
+    if (!purchase) {
+      throw new AppError("Crossword premium is required", 403);
+    }
+  }
+
+  const puzzle = await CrosswordPuzzle.findOne({ puzzleNumber });
+
+  if (!puzzle) {
+    throw new AppError("Crossword puzzle not found", 404);
+  }
+
+  let usage = progress.hintUsage.find(
+    (item) => item.puzzleNumber === puzzleNumber,
+  );
+
+  if (usage?.revealedCells.length >= 4) {
+    throw new AppError("You have used all 4 hints for this puzzle", 400);
+  }
+
+  const available = [];
+
+  puzzle.entries.forEach((entry) => {
+    Array.from(entry.answer).forEach((letter, index) => {
+      const row = entry.direction === "DOWN" ? entry.row + index : entry.row;
+      const column =
+        entry.direction === "ACROSS" ? entry.column + index : entry.column;
+
+      const cellKey = `${row}-${column}`;
+
+      if (
+        usage?.revealedCells.includes(cellKey) ||
+        Boolean(letters[cellKey])
+      ) {
+        return;
+      }
+
+      availableCells.push({ row, column, letter, cellKey });
+    });
+  });
+
+  const uniqueCells = [
+    ...new Map(availableCells.map((cell) => [cell.cellKey, cell])).values(),
+  ];
+
+  if (uniqueCells.length === 0) {
+    throw new AppError("No more letters available for hints", 400);
+  }
+
+  const selectedCell =
+    uniqueCells[Math.floor(Math.random() * uniqueCells.length)];
+
+  if (!usage) {
+    progress.hintUsage.push({
+      puzzleNumber,
+      revealedCells: [selectedCell.cellKey],
+    });
+  } else {
+    usage.revealedCells.push(selectedCell.cellKey);
+  }
+
+  await progress.save();
+
+  return res.status(200).json({
+    row: selectedCell.row,
+    column: selectedCell.column,
+    letter: selectedCell.letter,
+    hintUsed: usage ? usage.revealedCells.length : 1,
+    hintsRemaining: 4 - (usage ? usage.revealedCells.length : 1),
+  });
+};
+
 export const submitCrosswordPuzzle = async (req, res) => {
   const { puzzleNumber, answers } = req.body;
   if (
