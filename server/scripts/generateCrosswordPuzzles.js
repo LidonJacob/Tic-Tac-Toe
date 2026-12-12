@@ -163,6 +163,17 @@ duplicateAnswers.forEach(([answer, occurences]) => {
   });
 });
 
+const duplicateAnswerPatterns = getDuplicateAnswerPatterns(
+  duplicateAnswers,
+  puzzles,
+);
+
+console.log("\nDuplicate answer patterns:");
+
+duplicateAnswerPatterns.forEach((item) => {
+  console.log(item);
+});
+
 const duplicateClues = findDuplicateClues(puzzles);
 console.log("\nDuplicate clue groups:", duplicateClues.length);
 
