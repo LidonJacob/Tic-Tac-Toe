@@ -63,7 +63,7 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
   const [hintCounts, setHintCounts] = useState({});
 
   const savedHintsUsed =
-    progress?.hintUsage.find((item) => item.puzzleNumber === puzzleNumber)
+    progress?.hintUsage?.find((item) => item.puzzleNumber === puzzleNumber)
       ?.revealedCells.length || 0;
 
   const hintsUsed = hintCounts[puzzleNumber] ?? savedHintsUsed;
@@ -238,11 +238,16 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
 
               <button
                 onClick={handleHint}
-                className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold rounded-lg transition"
+                disabled={hintsUsed >= 4}
+                className={`px-4 py-2 text-sm font-semibold rounded-lg transition ${
+                  hintsUsed >= 4
+                    ? "bg-gray-700 text-gray-500 cursor-not-allowed"
+                    : "bg-cyan-600 hover:bg-cyan-500 text-white"
+                }`}
               >
                 Hint
               </button>
-              <span className="text-gray-400 text-sm">
+              <span className="text-yellow-400 text-sm">
                 {4 - hintsUsed} hints remaining
               </span>
 
