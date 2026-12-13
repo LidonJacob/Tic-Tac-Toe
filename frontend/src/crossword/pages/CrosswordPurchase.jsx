@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import LoadingScreen from "../../components/LoadingScreen";
 
 import {
   initializeCrosswordPayment,
@@ -67,6 +68,10 @@ const CrosswordPurchase = () => {
     setIsVerifying(true);
     handleVerifyPayment();
   };
+
+  if (isVerifying) {
+    return <LoadingScreen message="Verifying Your payment" />;
+  }
 
   return (
     <div className="min-h-[calc(100dvh-60px)] w-full bg-gray-950 text-white flex flex-col items-center justify-center px-4 py-6">

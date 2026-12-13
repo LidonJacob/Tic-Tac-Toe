@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import LoadingScreen from "../../components/LoadingScreen";
 import useCrosswordProgress from "../hooks/useCrosswordProgress";
 import { BookOpen, Crown, Brain } from "lucide-react";
 
@@ -7,6 +8,10 @@ const CrosswordHome = () => {
 
   const { completedPuzzles, hasPremiumAccess, loading, error } =
     useCrosswordProgress();
+
+  if (loading) {
+    return <LoadingScreen message="Loading Your crossword Progress..." />;
+  }
 
   return (
     <main className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white px-4 py-4 sm:py-6">
