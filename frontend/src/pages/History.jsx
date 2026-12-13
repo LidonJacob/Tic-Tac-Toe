@@ -44,6 +44,7 @@ const isUserWinner = (game, user) => {
 const History = () => {
   const { user, loading: authLoading } = useAuth();
   const [history, setHistory] = useState([]);
+  const [activeFilter, setActiveFilter] = useState("all");
   const {
     crosswordHistory,
     loading: crosswordLoading,
@@ -66,6 +67,23 @@ const History = () => {
     (a, b) =>
       new Date(b.activityDate).getTime() - new Date(a.activityDate).getTime(),
   );
+
+  const filteredActivities = activities.filter((activity) => {
+    if (activeFilter === "all") return true;
+
+    if (activeFilter === "crossword") {
+      return activity.activityType === "crossword";
+    }
+
+    const isUltimate =
+      activity.activityType === "game" &&
+      activity.board?.length === 9 &&
+      activity.board[0].length === 9;
+
+    if (activeFilter === "ultimate") return isUltimate;
+
+    return activity.activityType === "game" && !isUltimate;
+  });
 
   const totalGames = history.length;
   const totalWins = user
@@ -190,13 +208,57 @@ const History = () => {
   return (
     <div className="min-h-screen bg-gray-950 text-white px-4 py-8">
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold mb-2 text-center">Game History</h1>
-        <p className="text-gray-400 text-sm mb-6 text-center">
-          Total games:
-          <span className="text-[#00d4ff] font-semibold">
-            {history.length}{" "}
-          </span>
-        </p>
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold mb-2">Game Activity</h1>
+          <p className="text-gray-400 text-sm">
+            Your gaming journey, all in one place.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <div className="bg-[#1a1a1a] border border-gray-800 rounded-xl p-5">
+            <p className="text-gray-400 text-sm">Total Games</p>
+            <p className="text-3xl font-bold text-[#00d4ff] mt-2">
+              {totalGames}
+            </p>
+          </div>
+
+          <div className="bg-[#1a1a1a] border border-gray-800 rounded-xl p-5">
+            <p className="text-gray-400 text-sm">Total Wins</p>
+            <p className="text-3xl font-bold text-green-400 mt-2">
+              {totalWins}
+            </p>
+          </div>
+
+          <div className="bg-[#1a1a1a] border border-gray-800 rounded-xl p-5">
+            <p className="text-gray-400 text-sm">Completed Puzzles</p>
+            <p className="text-3xl font-bold text-yellow-400 mt-2">
+              {totalPuzzles}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-3 mb-6">
+          {[
+            { label: "All Activity", value: "all" },
+            { label: "Tic-Tac-Toe", value: "tic-tac-toe" },
+            { label: "Ultimate", value: "ultimate" },
+            { label: "Crossword", value: "crossword" },
+          ].map((tab) => (
+            <button
+              key={tab.value}
+              onClick={() => setActiveFilter(tab.value)}
+              className={`px-5 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                activeFilter === tab.value
+                  ? "bg-[#00d4ff] text-gray-950"
+                  : "bg-[#1a1a1a] text-gray-300 border border-gray-700 hover:border-[#00d4ff]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
         <div className="flex justify-center mb-6">
           <input
             type="text"
