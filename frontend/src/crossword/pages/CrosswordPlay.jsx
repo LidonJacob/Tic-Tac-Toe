@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import LoadingScreen from "../../components/LoadingScreen";
 import useCrosswordProgress from "../hooks/useCrosswordProgress";
 import CrosswordGrid from "../components/CrosswordGrid";
 import useCrosswordPuzzle from "../hooks/useCrosswordPuzzle";
@@ -24,7 +25,9 @@ const CrosswordPlay = () => {
     requestedPuzzle ||
     (!hasPremiumAccess && currentPuzzle > 20 ? 20 : currentPuzzle);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) {
+    return <LoadingScreen message="Loading Your crossword Journey..." />;
+  }
   if (error) return <p>{error}</p>;
 
   return (
@@ -230,7 +233,7 @@ const CrosswordPlaySession = ({
   });
 
   if (puzzleLoading) {
-    return <div className="text-white text-center">Loading Puzzles...</div>;
+    return <LoadingScreen message="Preparing Your puzzle..." />;
   }
 
   if (puzzleError) {

@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
+import LoadingScreen from "./components/LoadingScreen";
 const Home = lazy(() => import("./pages/Home"));
 const Game = lazy(() => import("./pages/Game"));
 const History = lazy(() => import("./pages/History"));
@@ -48,7 +49,7 @@ function App() {
     <div>
       <Navbar />
       <ToastContainer position="top-right" autoClose={2000} theme="dark" />
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<LoadingScreen message="Loading HavenPlay" />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/game" element={<Game />} />
