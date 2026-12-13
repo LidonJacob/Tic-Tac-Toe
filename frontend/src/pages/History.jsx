@@ -29,6 +29,18 @@ const features = tableFeatures({
     includesString: filterFn_includesString,
   },
 });
+
+const isUserWinner = (game, user) => {
+  if (!game.winner || !user) return false;
+
+  const player = game.players?.find(
+    (player) => String(player.user?._id || player.user) === String(user._id),
+  );
+
+  const userSymbol = player?.symbol || game.playerSymbol;
+
+  return userSymbol === game.winner;
+};
 const History = () => {
   const { user, loading: authLoading } = useAuth();
   const [history, setHistory] = useState([]);
