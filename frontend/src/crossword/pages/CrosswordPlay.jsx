@@ -43,6 +43,12 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
     error: puzzleError,
   } = useCrosswordPuzzle(puzzleNumber);
 
+  useEffect(()=> {
+    if (puzzleError?.includes("Crossword Premium is required")){
+      navigate("/crossword-purchase", {replace:true})
+    }
+  }, [puzzleError, navigate])
+
   const sessionKey = `crossword-puzzle-${puzzleNumber}`;
 
   const [savedSession] = useState(() => {
@@ -200,9 +206,13 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
     return <div className="text-white text-center">Loading Puzzles...</div>;
   }
 
-  if (puzzleError) {
-    return <div className="text-red-400 text-center">{puzzleError}</div>;
+ if (puzzleError) {
+  if (puzzleError.includes("Crossword Premium is required")) {
+    return null;
   }
+
+  return <div className="text-red-400 text-center">{puzzleError}</div>
+ }
 
   return (
     <div
@@ -221,7 +231,7 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
           >
             Crossword
           </h1>
-          <h1>Puzzle: {puzzle.puzzleNumber}</h1>
+          <h1>Puzzle: {puzzle.puzzleNumber} : {puzzle.difficulty}</h1>
           <h2 className="text-lg sm:text-xl font-semibold text-white mt-1">
             {isPuzzleSolved
               ? "Congratulations! You can Move to the next stage."
