@@ -1,4 +1,5 @@
 import { getGameHistory } from "../utils/gameHistory";
+
 import {
   tableFeatures,
   useTable,
@@ -13,6 +14,7 @@ import {
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/useAuth";
 import api from "../services/api";
+import useCrosswordHistory from "../crossword/hooks/useCrosswordHistory";
 
 const features = tableFeatures({
   rowSortingFeature,
@@ -28,12 +30,16 @@ const features = tableFeatures({
   },
 });
 const History = () => {
-  const { user, loading } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [history, setHistory] = useState([]);
-  const [crosswordHistory, setCrosswordHistory] = useState([]);
+  const {
+    useCrosswordHistory,
+    loading: crosswordLoading,
+    error: crosswordError,
+  } = useCrosswordHistory(Boolean(user && !authLoading));
 
   useEffect(() => {
-    if (loading) return;
+    if (authLoading) return;
 
     const fetchHistory = async () => {
       try {
@@ -65,7 +71,7 @@ const History = () => {
       }
     };
     fetchHistory();
-  }, [user, loading]);
+  }, [user, authLoading]);
 
   const columns = [
     {
