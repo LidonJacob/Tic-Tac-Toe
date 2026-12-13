@@ -15,7 +15,7 @@ import {
 const CrosswordPlay = () => {
   const [searchParams] = useSearchParams();
 
-  const { completedPuzzles, currentPuzzle, loading, error } =
+  const { completedPuzzles, currentPuzzle, hasPremiumAccess, loading, error } =
     useCrosswordProgress();
 
   const puzzleNumber =
@@ -28,12 +28,17 @@ const CrosswordPlay = () => {
     <CrosswordPlaySession
       key={puzzleNumber}
       puzzleNumber={puzzleNumber}
+      hasPremiumAccess={hasPremiumAccess}
       completedPuzzles={completedPuzzles}
     />
   );
 };
 
-const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
+const CrosswordPlaySession = ({
+  puzzleNumber,
+  completedPuzzles,
+  hasPremiumAccess,
+}) => {
   const navigate = useNavigate();
 
   const {
@@ -43,11 +48,11 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
     error: puzzleError,
   } = useCrosswordPuzzle(puzzleNumber);
 
-  useEffect(()=> {
-    if (puzzleError?.includes("Crossword Premium is required")){
-      navigate("/crossword-purchase", {replace:true})
+  useEffect(() => {
+    if (puzzleError?.includes("Crossword Premium is required")) {
+      navigate("/crossword-purchase", { replace: true });
     }
-  }, [puzzleError, navigate])
+  }, [puzzleError, navigate]);
 
   const sessionKey = `crossword-puzzle-${puzzleNumber}`;
 
@@ -181,6 +186,11 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
         answers,
       });
       if (result.completed) {
+        if (puzzleNumber === 20 && !hasPremiumAccess) {
+          navigate("/crossword-purchase", { replace: true });
+          return;
+        }
+
         navigate(
           puzzleNumber === 100
             ? "/crossword/completed"
@@ -206,13 +216,13 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
     return <div className="text-white text-center">Loading Puzzles...</div>;
   }
 
- if (puzzleError) {
-  if (puzzleError.includes("Crossword Premium is required")) {
-    return null;
-  }
+  if (puzzleError) {
+    if (puzzleError.includes("Crossword Premium is required")) {
+      return null;
+    }
 
-  return <div className="text-red-400 text-center">{puzzleError}</div>
- }
+    return <div className="text-red-400 text-center">{puzzleError}</div>;
+  }
 
   return (
     <div
@@ -231,7 +241,9 @@ const CrosswordPlaySession = ({ puzzleNumber, completedPuzzles }) => {
           >
             Crossword
           </h1>
-          <h1>Puzzle: {puzzle.puzzleNumber} : {puzzle.difficulty}</h1>
+          <h1>
+            Puzzle: {puzzle.puzzleNumber} : {puzzle.difficulty}
+          </h1>
           <h2 className="text-lg sm:text-xl font-semibold text-white mt-1">
             {isPuzzleSolved
               ? "Congratulations! You can Move to the next stage."
