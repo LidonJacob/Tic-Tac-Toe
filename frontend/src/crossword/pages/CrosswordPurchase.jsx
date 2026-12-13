@@ -16,7 +16,7 @@ const CrosswordPurchase = () => {
 
   const [isLoading, setIsLoading] = useState(false);
   const [isVerifying, setIsVerifying] = useState(Boolean(reference));
-  const [isPurchaseSuccessfull, setIsPurchaseSuccessfull] = useState(false);
+  const [isPurchaseSuccessful, setisPuchaseSuccessful] = useState(false);
 
   const handlePurchase = async () => {
     setIsLoading(true);
@@ -25,7 +25,7 @@ const CrosswordPurchase = () => {
       const response = await initializeCrosswordPayment();
 
       if (response.hasCrosswordAccess) {
-        setIsPurchaseSuccessfull(true);
+        setisPuchaseSuccessful(true);
         return;
       }
 
@@ -44,7 +44,7 @@ const CrosswordPurchase = () => {
       const response = await verifyCrosswordPayment(reference);
 
       toast.success(response.message);
-      setIsPurchaseSuccessfull(true);
+      setisPuchaseSuccessful(true);
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
