@@ -169,6 +169,20 @@ const CrosswordPlaySession = ({
   };
 
   const handleNext = async () => {
+    if (completedPuzzles.includes(puzzleNumber)) {
+      if (puzzleNumber === 20 && !hasPremiumAccess) {
+        navigate("/crossword-purchase", { replace: true });
+        return;
+      }
+
+      navigate(
+        puzzleNumber === 100
+          ? "/crossword/completed"
+          : `/crossword/play?puzzleNumber=${puzzleNumber + 1}`,
+      );
+      return;
+    }
+
     const answers = puzzle.entries.map((entry) => ({
       direction: entry.direction,
       row: entry.row,
