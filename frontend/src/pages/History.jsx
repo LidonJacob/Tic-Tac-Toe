@@ -67,6 +67,12 @@ const History = () => {
       new Date(b.activityDate).getTime() - new Date(a.activityDate).getTime(),
   );
 
+  const totalGames = history.length;
+  const totalWins = user
+    ? history.filter((game) => isUserWinner(game, user)).length
+    : 0;
+  const totalPuzzles = crosswordHistory.length;
+
   useEffect(() => {
     if (authLoading) return;
 
