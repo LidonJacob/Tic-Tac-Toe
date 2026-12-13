@@ -6,6 +6,7 @@ import {
   submitCrosswordPuzzle,
   getCrosswordHint,
   getCrosswordJourney,
+  getCompletedCrosswordHistory,
 } from "../../controllers/crossword/crosswordController.js";
 
 const router = Router();
@@ -15,5 +16,6 @@ router.get("/", protect, getCrosswordPuzzle);
 router.post("/check-word", protect, checkCrosswordWord);
 router.post("/hint", protect, getCrosswordHint);
 router.post("/submit", protect, submitCrosswordPuzzle);
+router.get("/history", protect, getCompletedCrosswordHistory);
 
 export default router;

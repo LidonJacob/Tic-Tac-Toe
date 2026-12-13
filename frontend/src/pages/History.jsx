@@ -30,6 +30,7 @@ const features = tableFeatures({
 const History = () => {
   const { user, loading } = useAuth();
   const [history, setHistory] = useState([]);
+  const [crosswordHistory, setCrosswordHistory] = useState([]);
 
   useEffect(() => {
     if (loading) return;

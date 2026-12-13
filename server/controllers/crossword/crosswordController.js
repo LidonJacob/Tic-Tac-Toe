@@ -219,10 +219,7 @@ export const getCrosswordHint = async (req, res) => {
 
       const cellKey = `${row}-${column}`;
 
-      if (
-        usage?.revealedCells.includes(cellKey) ||
-        Boolean(letters[cellKey])
-      ) {
+      if (usage?.revealedCells.includes(cellKey) || Boolean(letters[cellKey])) {
         return;
       }
 
@@ -392,5 +389,17 @@ export const submitCrosswordPuzzle = async (req, res) => {
     completed: true,
     message: "puzzle completed successfully!",
     progress,
+  });
+};
+
+export const getCompletedCrosswordHistory = async (req, res) => {
+  const history = await CrosswordCompletedPuzzle.find({
+    user: req.user._id,
+  })
+    .select("puzzleNumber createdAt")
+    .sort({ createdAt: -1 });
+
+  res.status(200).json({
+    history,
   });
 };
