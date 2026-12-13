@@ -143,9 +143,14 @@ const CrosswordPurchase = () => {
               disabled={isLoading}
               className="w-full rounded-xl bg-cyan-500 py-3 font-bold text-gray-950 hover:bg-cyan-400 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {isLoading
-                ? "Redirecting to Paystack..."
-                : "Unlock Premium - KES 75"}
+              {isLoading ? (
+                <span className="flex items-center justify-center gap-2">
+                  <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  Redirecting to Paystack...
+                </span>
+              ) : (
+                "Unlock Premium - KES 75"
+              )}
             </button>
           )}
         </div>
