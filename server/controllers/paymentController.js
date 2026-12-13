@@ -117,7 +117,7 @@ export const initializeCrosswordPayment = async (req, res) => {
         amount: CROSSWORD_PREMIUM_AMOUNT,
         currency: "KES",
         reference,
-        callback_url:`{process.env.CLIENT_URL}/crossword-purchase`,
+        callback_url:`${process.env.CLIENT_URL}/crossword-purchase`,
         metadata: {
           product: "crossword-premium",
           userId: req.user._id.toString(),
