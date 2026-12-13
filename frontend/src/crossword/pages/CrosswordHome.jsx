@@ -1,8 +1,12 @@
 import { useNavigate } from "react-router-dom";
+import useCrosswordProgress from "../hooks/useCrosswordProgress";
 import { BookOpen, Crown, Brain } from "lucide-react";
 
 const CrosswordHome = () => {
   const navigate = useNavigate();
+
+  const { completedPuzzles, loading, error } = useCrosswordProgress();
+
   return (
     <main className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white px-4 py-4 sm:py-6">
       <section className="max-w-6xl mx-auto">
@@ -16,11 +20,22 @@ const CrosswordHome = () => {
         <div className="mt-6 bg-gray-900 border border-gray-800 rounded-2xl p-4 sm:p-5">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-lg font-semibold text-white">Your Progress</h2>
-            <span className="text-sm text-cyan-400">0/100 Completed</span>
+            <span className="text-sm text-cyan-400">
+              {loading
+                ? "loading progress..."
+                : error
+                  ? "progress unavailable"
+                  : `${completedPuzzles.length}/100 completed`}
+            </span>
           </div>
 
           <div className="w-full bg-gray-800 rounded-full h-2">
-            <div className="bg-cyan-400 h-2 rounded-full w-0" />
+            <div
+              className="bg-cyan-400 h-2 rounded-full transition-all duration-500"
+              style={{
+                width: `${(completedPuzzles.length / 100) * 100}%`,
+              }}
+            />
           </div>
         </div>
 
