@@ -18,8 +18,11 @@ const CrosswordPlay = () => {
   const { completedPuzzles, currentPuzzle, hasPremiumAccess, loading, error } =
     useCrosswordProgress();
 
+  const requestedPuzzle = Number(searchParams.get("puzzleNumber"));
+
   const puzzleNumber =
-    Number(searchParams.get("puzzleNumber")) || currentPuzzle;
+    requestedPuzzle ||
+    (!hasPremiumAccess && currentPuzzle > 20 ? 20 : currentPuzzle);
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
