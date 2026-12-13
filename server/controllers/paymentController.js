@@ -30,7 +30,7 @@ const completeCrosswordPurchase = async (purchase, transaction, userId) => {
           paystackTransactionId: transaction.id,
           verifiedAt: new Date(),
         },
-        { new: true, session },
+        { returnDocument: "after", session },
       );
       if (!updatedPurchase) {
         return false;
@@ -117,7 +117,7 @@ export const initializeCrosswordPayment = async (req, res) => {
         amount: CROSSWORD_PREMIUM_AMOUNT,
         currency: "KES",
         reference,
-        callback_url:`${process.env.CLIENT_URL}/crossword-purchase`,
+        callback_url: `${process.env.CLIENT_URL}/crossword-purchase`,
         metadata: {
           product: "crossword-premium",
           userId: req.user._id.toString(),
@@ -243,7 +243,7 @@ const completeUltimatePurchase = async (purchase, transaction, userId) => {
           paystackTransactionId: transaction.id,
           verifiedAt: new Date(),
         },
-        { new: true, session },
+        { returnDocument: "after", session },
       );
 
       if (!updatedPurchase) {
