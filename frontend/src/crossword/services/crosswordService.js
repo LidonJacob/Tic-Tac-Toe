@@ -26,3 +26,15 @@ export const submitCrosswordPuzzle = async (submissionData) => {
   const response = await api.post("/crossword/submit", submissionData);
   return response.data;
 };
+
+export const initializeCrosswordPayment = async () => {
+  const response = await api.post("/payments/crossword/initialize");
+  return response.data;
+};
+
+export const verifyCrosswordPayment = async (reference) => {
+  const response = await api.post("/payments/crossword/verify", {
+    reference,
+  });
+  return response.data;
+};
