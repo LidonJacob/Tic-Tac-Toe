@@ -33,7 +33,7 @@ const History = () => {
   const { user, loading: authLoading } = useAuth();
   const [history, setHistory] = useState([]);
   const {
-    useCrosswordHistory,
+    crosswordHistory,
     loading: crosswordLoading,
     error: crosswordError,
   } = useCrosswordHistory(Boolean(user && !authLoading));
@@ -149,7 +149,7 @@ const History = () => {
   };
   const rows = table.getRowModel().rows;
 
-  if (loading) {
+  if (authLoading || crosswordLoading) {
     return <p className="text-white text-center mt-10"> Loading history...</p>;
   }
   return (
