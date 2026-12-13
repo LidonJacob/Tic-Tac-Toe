@@ -38,7 +38,7 @@ const CrosswordPlay = lazy(() => import("./crossword/pages/CrosswordPlay"));
 const CrosswordCompletion = lazy(
   () => import("./crossword/pages/CrosswordCompletion"),
 );
-const CrossowordPurchase = lazy(
+const CrosswordPurchase = lazy(
   () => import("./crossword/pages/CrosswordPurchase"),
 );
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -136,6 +136,14 @@ function App() {
               <ProtectedRoute>
                 {" "}
                 <CrosswordCompletion />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/crossword-purchase"
+            element={
+              <ProtectedRoute>
+                <CrosswordPurchase />
               </ProtectedRoute>
             }
           />

@@ -5,7 +5,8 @@ import { BookOpen, Crown, Brain } from "lucide-react";
 const CrosswordHome = () => {
   const navigate = useNavigate();
 
-  const { completedPuzzles, loading, error } = useCrosswordProgress();
+  const { completedPuzzles, hasPremiumAccess, loading, error } =
+    useCrosswordProgress();
 
   return (
     <main className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white px-4 py-4 sm:py-6">
@@ -39,13 +40,23 @@ const CrosswordHome = () => {
           </div>
         </div>
 
-        <div className="mt-6 flex justify-center">
+        <div className="mt-6 flex flex-wrap justify-center gap-4">
           <button
             onClick={() => navigate("/crossword/play")}
             className="bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-semibold
           px-8 py-3 rounded-xl transition-colors duration-200"
           >
             Start Playing
+          </button>
+
+          <button
+            onClick={() => navigate("/crossword-purchase")}
+            disabled={hasPremiumAccess || loading}
+            className="bg-yellow-500 hover:bg-yellow-400 text-gray-950
+  font-semibold px-8 py-3 rounded-xl transition-colors duration-200
+  disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {hasPremiumAccess ? "Premium Unlocked" : "Unlock Premium - KES 75"}
           </button>
         </div>
 
@@ -84,6 +95,15 @@ const CrosswordHome = () => {
             <p className="text-gray-400 text-sm">
               Unlock the remaining 80 puzzles with a one-time KES 75 purchase.
             </p>
+            <button
+              onClick={() => navigate("/crossword-purchase")}
+              disabled={hasPremiumAccess || loading}
+              className="mt-4 rounded-lg bg-yellow-500 px-5 py-2 text-sm
+  font-semibold text-gray-950 hover:bg-yellow-400
+  disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {hasPremiumAccess ? "Premium Unlocked" : "Unlock Premium"}
+            </button>
           </div>
           <div
             className="bg-gray-900 border border-gray-800 rounded-2xl p-6
