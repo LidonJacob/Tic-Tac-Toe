@@ -38,3 +38,8 @@ export const verifyCrosswordPayment = async (reference) => {
   });
   return response.data;
 };
+
+export const getCrosswordHistory = async () => {
+  const response = await api.get("/crossword/history");
+  return response.data;
+};
