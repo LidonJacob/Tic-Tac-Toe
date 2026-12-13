@@ -1,5 +1,5 @@
 import { getGameHistory } from "../utils/gameHistory";
-
+import LoadingScreen from "../components/LoadingScreen";
 import {
   tableFeatures,
   useTable,
@@ -37,6 +37,23 @@ const History = () => {
     loading: crosswordLoading,
     error: crosswordError,
   } = useCrosswordHistory(Boolean(user && !authLoading));
+
+  const activities = [
+    ...history.map((game) => ({
+      ...game,
+      activityType: "game",
+      activityDate: game.date || game.createdAt,
+    })),
+
+    ...crosswordHistory.map((puzzle) => ({
+      ...puzzle,
+      activityType: "crossword",
+      activityDate: puzzle.createdAt,
+    })),
+  ].sort(
+    (a, b) =>
+      new Date(b.activityDate).getTime() - new Date(a.activityDate).getTime(),
+  );
 
   useEffect(() => {
     if (authLoading) return;
@@ -150,7 +167,7 @@ const History = () => {
   const rows = table.getRowModel().rows;
 
   if (authLoading || crosswordLoading) {
-    return <p className="text-white text-center mt-10"> Loading history...</p>;
+    return <LoadingScreen message="Loading your gaming activity..." />;
   }
   return (
     <div className="min-h-screen bg-gray-950 text-white px-4 py-8">
