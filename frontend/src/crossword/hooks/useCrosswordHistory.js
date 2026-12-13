@@ -7,9 +7,7 @@ const useCrosswordHistory = (enabled = true) => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!enabled) {
-      setLoading(false);
-    }
+    if (!enabled) return;
 
     const fetchHistory = async () => {
       try {
@@ -25,7 +23,7 @@ const useCrosswordHistory = (enabled = true) => {
     fetchHistory();
   }, [enabled]);
 
-  return { crosswordHistory, loading, error };
+  return { crosswordHistory, loading: enabled && loading, error };
 };
 
 export default useCrosswordHistory;
