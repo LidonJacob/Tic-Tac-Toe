@@ -45,6 +45,7 @@ const History = () => {
   const { user, loading: authLoading } = useAuth();
   const [history, setHistory] = useState([]);
   const [activeFilter, setActiveFilter] = useState("all");
+  const [searchTerm, setSearchTerm] = useState("");
   const {
     crosswordHistory,
     loading: crosswordLoading,
@@ -83,6 +84,30 @@ const History = () => {
     if (activeFilter === "ultimate") return isUltimate;
 
     return activity.activityType === "game" && !isUltimate;
+  });
+
+  const searchedActivities = filteredActivities.filter((activity) => {
+    const searchValue = searchTerm.toLowerCase();
+
+    const activityName =
+      activity.activityType === "crossword"
+        ? `Crossword Puzzle ${activity.puzzleNumber}`
+        : activity.board?.length === 9 && activity.board[0]?.length === 9
+          ? "Ultimate Tic Tac Toe"
+          : "Tic Tac Toe";
+
+    const searchableText = [
+      activityName,
+      activity.gameMode,
+      activity.winner,
+      activity.aiDifficulty,
+      activity.puzzleNumber,
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+
+    return searchableText.includes(searchValue);
   });
 
   const totalGames = history.length;
@@ -125,82 +150,6 @@ const History = () => {
     };
     fetchHistory();
   }, [user, authLoading]);
-
-  const columns = [
-    {
-      header: "Game",
-      accessorFn: (row) =>
-        row.board && row.board.length === 9 && row.board[0]?.length === 9
-          ? "Ultimate Tic Tac Toe"
-          : "Tic-Tac-Toe",
-    },
-    {
-      header: "Date",
-      id: "date",
-      accessorFn: (row) => row.date || row.createdAt,
-      cell: (info) => new Date(info.getValue()).toLocaleString(),
-    },
-    {
-      header: "Game Mode",
-      accessorKey: "gameMode",
-      cell: (info) => {
-        const mode = info.getValue();
-
-        if (mode === "online") return "Online Multiplayer";
-        if (mode === "player") return "Player vs Player";
-        if (mode === "local") return "Player vs Player";
-
-        return "Player vs AI";
-      },
-    },
-    {
-      header: "Winner",
-      accessorFn: (row) =>
-        row.winner ||
-        (row.isDraw || row.status === "draw" ? "Draw" : "Unknown"),
-      cell: (info) => {
-        const game = info.row.original;
-
-        if (!game.winner) {
-          return game.isDraw || game.status === "draw" ? "Draw" : "Unknown";
-        }
-
-        if (game.gameMode !== "online") {
-          return `Player ${game.winner}`;
-        }
-
-        const winner = game.players?.find(
-          (player) => player.symbol === game.winner,
-        )?.user;
-
-        if (!winner || typeof winner === "string") {
-          return `Player ${game.winner}`;
-        }
-
-        return String(winner._id) === String(user._id)
-          ? `You (${winner.username})`
-          : `Opponent (${winner.username})`;
-      },
-    },
-
-    {
-      header: "AI Difficulty",
-      accessorKey: "aiDifficulty",
-      cell: (info) => info.getValue() || "_",
-    },
-  ];
-  const table = useTable({
-    features,
-    columns,
-    data: history,
-    initialState: {
-      sorting: [{ id: "date", desc: true }],
-    },
-  });
-  const handleSearch = (event) => {
-    table.setGlobalFilter(event.target.value);
-  };
-  const rows = table.getRowModel().rows;
 
   if (authLoading || crosswordLoading) {
     return <LoadingScreen message="Loading your gaming activity..." />;
@@ -262,62 +211,100 @@ const History = () => {
         <div className="flex justify-center mb-6">
           <input
             type="text"
-            value={table.state.globalFilter ?? ""}
-            placeholder="Search games"
-            onChange={handleSearch}
+            value={searchTerm}
+            placeholder="Search activties"
+            onChange={(event) => setSearchTerm(event.target.value)}
             className="w-full max-w-md px-4 py-3 bg-[#1a1a1a] border border-gray-700 rounded-lg text-white
          placeholder-gray-400 focus:outline-none focus:border-[#00d4ff] transition-colors text-center"
           />
         </div>
-        {history.length === 0 ? (
-          <p>No games Played yet</p>
+        {searchedActivities.length === 0 ? (
+          <div className="text-center py-16 bg-[#1a1a1a] border border-gray-800 rounded-xl">
+            <p className="text-gray-300 font-semibold">
+              {activities.length === 0
+                ? "No gaming activity yet."
+                : "No activities match your search or selected category."}
+            </p>
+            <p className="text-gray-500 text-sm mt-2">
+              Your completed games and puzzles will appear here.
+            </p>
+          </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse overflow-hidden rounded-xl">
-              <thead className="bg-[#1a1a1a] text-gray-300">
-                {table.getHeaderGroups().map((headerGroup) => (
-                  <tr key={headerGroup.id}>
-                    {headerGroup.headers.map((header) => (
-                      <th
-                        key={header.id}
-                        className="px-6 py-4 text-left text-sm font-semibold
-                  uppercase tracking-wider"
-                      >
-                        {header.isPlaceholder ? null : (
-                          <div
-                            onClick={header.column.getToggleSortingHandler()}
-                            className="cursor-pointer"
-                          >
-                            <table.FlexRender header={header} />
-                            {{
-                              asc: <span>&#9650;</span>,
-                              desc: <span>&#9660;</span>,
-                            }[header.column.getIsSorted()] ?? null}
-                          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {searchedActivities.map((activity) => {
+              const isCrossword = activity.activityType === "crossword";
+              const isUltimate =
+                !isCrossword &&
+                activity.board?.length === 9 &&
+                activity.board[0]?.length === 9;
+
+              const activityName = isCrossword
+                ? `Crossword Puzzle #${activity.puzzleNumber}`
+                : isUltimate
+                  ? "Ultimate Tic-Tac-Toe"
+                  : "Tic-Tac-Toe";
+
+              const activityDate = new Date(
+                activity.activityDate,
+              ).toLocaleString();
+
+              const winnerLabel =
+                activity.isDraw || activity.status === "draw"
+                  ? "Draw"
+                  : activity.winner
+                    ? `Player ${activity.winner}`
+                    : "Unknown";
+
+              return (
+                <div
+                  key={
+                    isCrossword
+                      ? `crossword-${activity.puzzleNumber}-${activity._id}`
+                      : `game-${activity._id}`
+                  }
+                  className="bg-[#1a1a1a] border border-gray-800 rounded-xl p-5 hover:border-[#00d4ff] transition-colors"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="font-semibold text-white">
+                        {activityName}
+                      </h3>
+                      <p className="text-gray-400 text-sm mt-1">
+                        {activityDate}
+                      </p>
+                    </div>
+
+                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-green-500/10 text-green-400">
+                      {isCrossword ? "Completed" : winnerLabel}
+                    </span>
+                  </div>
+
+                  <div className="border-t border-gray-800 mt-4 pt-4">
+                    {isCrossword ? (
+                      <p className="text-gray-400 text-sm">
+                        Crossword puzzle successfully completed.
+                      </p>
+                    ) : (
+                      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-400">
+                        <span>
+                          Mode:{" "}
+                          {activity.gameMode === "online"
+                            ? "Online Multiplayer"
+                            : activity.gameMode === "player" ||
+                                activity.gameMode === "local"
+                              ? "Player vs Player"
+                              : "Player vs AI"}
+                        </span>
+
+                        {activity.aiDifficulty && (
+                          <span>AI: {activity.aiDifficulty}</span>
                         )}
-                      </th>
-                    ))}
-                  </tr>
-                ))}
-              </thead>
-              <tbody className="divide-y divide-gray-800">
-                {rows.map((row) => (
-                  <tr
-                    key={row.id}
-                    className="hover:bg-[#1a1a1a] transition-colors"
-                  >
-                    {row.getAllCells().map((cell) => (
-                      <td
-                        key={cell.id}
-                        className="px-6 py-4 whitespace-nowrap text-sm text-gray-300"
-                      >
-                        <table.FlexRender cell={cell} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
