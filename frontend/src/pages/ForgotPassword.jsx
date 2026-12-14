@@ -99,7 +99,7 @@ const ForgotPassword = () => {
       <div className="w-full max-w-lg bg-gray-900 border border-gray-800 rounded-2xl p-5 sm:p-6 shadow-xl">
         <button
           type="button"
-          onClick={() => navigate("/")}
+          onClick={() => navigate("/account")}
           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-gray-300 bg-gray-800/70 border border-gray-700 hover:text-cyan-400 
           hover:border-cyan-500/50 transition-colors mb-3"
         >

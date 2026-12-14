@@ -189,6 +189,11 @@ export const requestPasswordReset = async (req, res) => {
     }
 
     const normalizedEmail = email.toLowerCase().trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normalizedEmail)) {
+      return res.status(400).json({
+        message: "Please enter a valid email address",
+      });
+    }
     const user = await User.findOne({ email: normalizedEmail });
 
     const responseMessage =
