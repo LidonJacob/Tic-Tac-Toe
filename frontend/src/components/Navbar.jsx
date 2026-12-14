@@ -1,11 +1,21 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { House, Gamepad2, History, UserRound, Settings, LogOut } from "lucide-react";
+import {
+  House,
+  Gamepad2,
+  History,
+  UserRound,
+  Settings,
+  LogOut,
+} from "lucide-react";
 import { useAuth } from "../context/useAuth";
 import { toast } from "react-toastify";
 
 const Navbar = () => {
   const { user, loading, logout } = useAuth();
   const navigate = useNavigate();
+
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
   const handleLogout = async () => {
     try {
@@ -81,7 +91,7 @@ const Navbar = () => {
         {!loading &&
           (user ? (
             <button
-              onClick={handleLogout}
+              onClick={() => setShowLogoutConfirm(true)}
               className="flex items-center gap-2 text-gray-300 hover:text-red-400 transition-colors duration-200 font-medium"
             >
               <LogOut size={18} />
@@ -97,6 +107,33 @@ const Navbar = () => {
             </Link>
           ))}
       </div>
+      {showLogoutConfirm && (
+        <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/70 px-4">
+          <div className="w-full max-w-sm rounded-xl border border-gray-800 bg-gray-900 p-6 shadow-xl">
+            <h2 className="text-lg font-bold text-white">Confirm Logout</h2>
+
+            <p className="mt-3 text-sm text-gray-400">
+              Are you sure you want to log out of HavenPlay?
+            </p>
+
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                onClick={() => setShowLogoutConfirm(false)}
+                className="rounded-lg border border-gray-700 px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 transition-colors"
+              >
+                Cancel
+              </button>
+
+              <button
+                onClick={handleLogout}
+                className="rounded-lg bg-red-500 px-4 py-2 text-sm font-semibold text-white hover:bg-red-600 transition-colors"
+              >
+                Yes, Log out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </nav>
   );
 };
