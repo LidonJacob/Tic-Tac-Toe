@@ -177,7 +177,78 @@ export const loginUser = async (req, res) => {
   }
 };
 
+export const requestPasswordReset = async (req, res) => {
+  try {
+    const { email } = req.body;
 
+    if (typeof email !== "string" || !email.trim()) {
+      return res.status(400).json({
+        message: "Please provide your email address",
+      });
+    }
+
+    const normalizedEmail = email.toLowerCase().trim();
+    const user = await User.findOne({ email: normalizedEmail });
+
+    const responseMessage =
+      "If an account exists with this email, a password reset code has been sent.";
+
+    if (!user || !user.password) {
+      return res.status(200).json({ message: responseMessage });
+    }
+
+    if (user.passwordResetLastSentAt) {
+      const elapsedTime = Date.now() - user.passwordResetLastSentAt.getTime();
+
+      const remainingTime = 60 - Math.floor(elapsedTime / 1000);
+
+      if (remainingTime > 0) {
+        return res.status(429).json({
+          message: `Please wait ${remainingTime} seconds before requesting another code`,
+          retryAfter: remainingTime,
+        });
+      }
+    }
+
+    const { verificationCode, codeHash } = generateVerificationCode();
+
+    user.passwordResetCodeHash = codeHash;
+    user.passwordResetCodeExpires = new Date(Date.now() + 10 * 60 * 1000);
+    user.passwordResetAttempts = 0;
+    user.passwordResetLastSentAt = new Date();
+
+    await user.save();
+
+    try {
+      await sendEmail(
+        normalizedEmail,
+        "HavenPlay Password Reset",
+        `<h2>Password Reset Request</h2>
+        <p>Your HavenPlay password reset code is:</p>
+        <h1>${verificationCode}</h1>
+        <p>This code expires in 10 minutes.</p>
+        <p>If you did not request this, you can safely ignore this email.</p>`,
+      );
+    } catch (error) {
+      user.passwordResetCodeHash = null;
+      user.passwordResetCodeExpires = null;
+      user.passwordResetAttempts = 0;
+      user.passwordResetLastSentAt = null;
+
+      await user.save();
+
+      throw error;
+    }
+
+    return res.status(200).json({ message: responseMessage });
+  } catch (error) {
+    console.error("Request password reset error:", error.message);
+
+    return res.status(500).json({
+      message: "Something went wrong while requesting a password reset",
+    });
+  }
+};
 
 export const googleAuth = async (req, res) => {
   try {
@@ -462,4 +533,3 @@ export const resendVerificationCode = async (req, res) => {
       .json({ message: "server error while resending verification code" });
   }
 };
-

@@ -71,11 +71,19 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: false,
     },
-    passwordResetTokenHash: {
+    passwordResetCodeHash: {
       type: String,
       default: null,
     },
-    passwordResetTokenExpires: {
+    passwordResetCodeExpires: {
+      type: Date,
+      default: null,
+    },
+    passwordResetAttempts: {
+      type: Number,
+      defautlt: 0,
+    },
+    passwrordResetLastSentAt: {
       type: Date,
       default: null,
     },
