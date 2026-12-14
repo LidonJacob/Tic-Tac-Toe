@@ -270,6 +270,16 @@ const Account = () => {
     rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500
     transition-colors"
             />
+            {activeTab === "login" && (
+              <div className="text-right">
+                <button
+                  type="button"
+                  className="text-sm text-cyan-400 hover:text-cyan-300"
+                >
+                  Forgot Password?
+                </button>
+              </div>
+            )}
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}

@@ -343,7 +343,7 @@ export const resetPassword = async (req, res) => {
 
   return res.status(200).json({
     message:
-      "password reset successfull. You can now login with your new password",
+      "password reset successful. You can now login with your new password",
   });
 };
 
