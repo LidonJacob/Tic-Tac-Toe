@@ -173,48 +173,54 @@ const Account = () => {
           </button>
         </div>
         <form onSubmit={handleSubmit} className="space-y-3">
-          <div className="flex items-center gap-4">
-            <input
-              type="file"
-              id="avatar"
-              name="avatar"
-              accept="image/*"
-              className="hidden"
-              onChange={handleAvatarChange}
-            />
+          {activeTab === "register" && (
+            <div className="flex items-center gap-4">
+              <input
+                type="file"
+                id="avatar"
+                name="avatar"
+                accept="image/*"
+                className="hidden"
+                onChange={handleAvatarChange}
+              />
 
-            <label htmlFor="avatar" className="cursor-pointer shrink-0">
-              {avatarPreview ? (
-                <img
-                  src={avatarPreview}
-                  alt="Profile preview"
-                  className="w-20 h-20 rounded-full object-cover border-2 border-cyan-500"
-                />
-              ) : (
-                <div className="w-20 h-20 rounded-full bg-linear-to-br from-gray-800 to-gray-950 border-2 border-dashed border-cyan-500/60 flex items-center justify-center hover:border-cyan-400 hover:scale-105 transition-all">
-                  <span className="">
-                  <UserRound size={32}/>
-                  </span>
-                </div>
-              )}
-            </label>
-
-            <div className="flex flex-col items-start gap-1">
-              <p className="text-sm font-medium text-gray-300">
-                Profile Picture
-              </p>
-              <p className="text-xs text-gray-500">
-                JPG, PNG or WEBP (max 5MB)
-              </p>
-              <label
-                htmlFor="avatar"
-                className="px-4 py-2 bg-cyan-500 text-gray-950 text-sm font-bold rounded-lg 
-                cursor-pointer hover:bg-cyan-400 transition-colors shadow-md"
-              >
-                Choose Photo
+              <label htmlFor="avatar" className="cursor-pointer shrink-0">
+                {avatarPreview ? (
+                  <img
+                    src={avatarPreview}
+                    alt="Profile preview"
+                    className="w-20 h-20 rounded-full object-cover border-2 border-cyan-500 
+                    hover:scale-105 transition-transform"
+                  />
+                ) : (
+                  <div className="w-20 h-20 rounded-full bg-linear-to-br from-gray-800 to-gray-950 border-2 border-dashed border-cyan-500/60 flex items-center justify-center hover:border-cyan-400 hover:scale-105 transition-all">
+                    <UserRound
+                      size={32}
+                      className="text-white"
+                      strokeWidth={2.5}
+                    />
+                  </div>
+                )}
               </label>
+
+              <div className="flex flex-col items-start gap-1">
+                <p className="text-sm font-medium text-gray-300">
+                  Profile Picture
+                </p>
+                <p className="text-xs text-gray-500">
+                  JPG, PNG or WEBP (max 5MB)
+                </p>
+                <label
+                  htmlFor="avatar"
+                  className="px-4 py-2 bg-cyan-500 text-gray-950 text-sm font-bold rounded-lg 
+                cursor-pointer hover:bg-cyan-400 transition-colors shadow-md"
+                >
+                  Choose Photo
+                </label>
+              </div>
             </div>
-          </div>
+          )}
+
           <div>
             <label
               htmlFor="login-email"
@@ -230,9 +236,9 @@ const Account = () => {
               placeholder="me@gmail.com"
               autoComplete="email"
               required
-              className="w-full px-4 py-2.5 bg-gray-900 border border-gray-700
-    rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500
-    transition-colors"
+              className="w-full px-4 py-2.5 bg-gray-950 border border-gray-700 rounded-lg text-white placeholder-gray-500 
+              focus:outline-none focus:border-cyan-500 focus:ring-1 
+              focus:ring-cyan-500 transition-colors"
             />
           </div>
           {activeTab === "register" && (
