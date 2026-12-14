@@ -302,9 +302,16 @@ const History = () => {
 
                   <div className="border-t border-gray-800 mt-4 pt-4">
                     {isCrossword ? (
-                      <p className="text-gray-400 text-sm">
-                        Crossword puzzle successfully completed.
-                      </p>
+                      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-400">
+                        <span>Topic: {activity.topic || "—"}</span>
+                        <span>
+                          Difficulty:{" "}
+                          {activity.difficulty
+                            ? activity.difficulty.charAt(0) +
+                              activity.difficulty.slice(1).toLowerCase()
+                            : "—"}
+                        </span>
+                      </div>
                     ) : (
                       <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-400">
                         <span>
