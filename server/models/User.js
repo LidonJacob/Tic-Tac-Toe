@@ -71,6 +71,14 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: false,
     },
+    passwordResetTokenHash: {
+      type: String,
+      default: null,
+    },
+    passwordResetTokenExpires: {
+      type: Date,
+      default: null,
+    },
   },
   { timestamps: true },
 );
