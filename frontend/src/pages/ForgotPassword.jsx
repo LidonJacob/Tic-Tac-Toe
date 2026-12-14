@@ -35,7 +35,7 @@ const ForgotPassword = () => {
     e.preventDefault();
 
     if (newPassword !== confirmPassword) {
-      return toast.error("passwords do not match");
+      return toast.error("Passwords do not match");
     }
 
     if (newPassword.length < 8) {
@@ -124,6 +124,47 @@ const ForgotPassword = () => {
                 className="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-3 text-white tracking-widest outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
               />
             </div>
+
+            <div>
+              <label
+                htmlFor="newPassword"
+                className="block text-sm font-medium text-gray-300 mb-2"
+              >
+                New Password
+              </label>
+
+              <input
+                id="newPassword"
+                type="password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Enter your new password"
+                minLength={8}
+                required
+                className="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-3 text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="confirmPassword"
+                className="block text-sm font-medium text-gray-300 mb-2"
+              >
+                Confirm Password
+              </label>
+
+              <input
+                id="confirmPassword"
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Confirm your new password"
+                minLength={8}
+                required
+                className="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-3 text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+              />
+            </div>
+            
           </form>
         )}
       </div>
