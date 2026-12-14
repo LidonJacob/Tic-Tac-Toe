@@ -81,9 +81,9 @@ const userSchema = new mongoose.Schema(
     },
     passwordResetAttempts: {
       type: Number,
-      defautlt: 0,
+      default: 0,
     },
-    passwrordResetLastSentAt: {
+    passwordResetLastSentAt: {
       type: Date,
       default: null,
     },

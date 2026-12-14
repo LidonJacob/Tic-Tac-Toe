@@ -311,7 +311,7 @@ export const resetPassword = async (req, res) => {
     user.passwordResetAttempts += 1;
 
     if (user.passwordResetAttempts >= 5) {
-      user.resetPasswordCodeHash = null;
+      user.PasswordResetCodeHash = null;
       user.passwordResetCodeExpires = null;
     }
 
@@ -337,7 +337,7 @@ export const resetPassword = async (req, res) => {
   user.passwordResetCodeHash = null;
   user.passwordResetCodeExpires = null;
   user.passwordResetAttempts = 0;
-  user.passwrordResetLastSentAt = null;
+  user.passwordResetLastSentAt = null;
 
   await user.save();
 
