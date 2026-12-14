@@ -5,7 +5,7 @@ import jwt from "jsonwebtoken";
 import { OAuth2Client } from "google-auth-library";
 import { sendEmail } from "../utils/sendEmail.js";
 import { generateVerificationCode } from "../utils/tokenUtils.js";
-import { createHmac, timingSafeEqual } from "crypto";
+import { createHmac, timingSafeEqual, randomBytes, createHash } from "crypto";
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
@@ -176,6 +176,8 @@ export const loginUser = async (req, res) => {
     return res.status(500).json({ message: "server error during login" });
   }
 };
+
+
 
 export const googleAuth = async (req, res) => {
   try {

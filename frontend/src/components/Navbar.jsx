@@ -20,6 +20,7 @@ const Navbar = () => {
   const handleLogout = async () => {
     try {
       await logout();
+      setShowLogoutConfirm(false);
       toast.success("Logged out successfully");
       navigate("/");
     } catch (error) {
