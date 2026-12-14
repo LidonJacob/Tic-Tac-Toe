@@ -397,11 +397,27 @@ export const getCompletedCrosswordHistory = async (req, res) => {
     user: req.user._id,
   })
     .select("puzzleNumber createdAt")
-    .sort({ createdAt: -1 });
+    .sort({ createdAt: -1 })
+    .lean();
+
+  const puzzles = await CrosswordPuzzle.find({
+    puzzleNumber: {
+      $in: history.map((item) => item.puzzleNumber),
+    },
+  })
+    .select("puzzleNumber topic difficulty -_id")
+    .lean();
+
+  const puzzleMetadata = new Map(
+    puzzles.map((puzzle) => [puzzle.puzzleNumber, puzzle]),
+  );
+
+  const enrichedHistory = history.map((item) => ({
+    ...item,
+    ...(puzzleMetadata.get(item.puzzleNumber) || {}),
+  }));
 
   res.status(200).json({
-    history,
-    title: puzzle.topic,
-    difficulty: puzzle.difficulty,
+    history: enrichedHistory,
   });
 };
