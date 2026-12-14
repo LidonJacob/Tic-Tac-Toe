@@ -95,9 +95,18 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="min-h-[calc(100dvh-60px)] bg-gray-950 flex items-center justify-center px-4 py-8">
-      <div className="w-full max-w-lg bg-gray-900 border border-gray-800 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <div className="text-center mb-6">
+    <div className="min-h-[calc(100dvh-60px)] bg-gray-950 flex items-center justify-center px-4 py-4">
+      <div className="w-full max-w-lg bg-gray-900 border border-gray-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+        <button
+          type="button"
+          onClick={() => navigate("/")}
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-gray-300 bg-gray-800/70 border border-gray-700 hover:text-cyan-400 
+          hover:border-cyan-500/50 transition-colors mb-3"
+        >
+          <span className="text-lg leading-none">←</span>
+          Back to Home
+        </button>
+        <div className="text-center mb-4">
           <h1 className="text-3xl font-bold text-white mb-2">
             {stage === "request" ? "Forgot Password?" : "Reset Your Password"}
           </h1>
@@ -110,7 +119,7 @@ const ForgotPassword = () => {
         </div>
 
         {stage === "request" ? (
-          <form onSubmit={handleRequestCode} className="space-y-4">
+          <form onSubmit={handleRequestCode} className="space-y-2.5">
             <div>
               <label
                 htmlFor="email"
@@ -123,23 +132,31 @@ const ForgotPassword = () => {
                 id="email"
                 type="email"
                 value={email}
+                pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
                 required
-                className="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-3 text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                className="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
               />
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-semibold rounded-xl py-3 transition disabled:opacity-50"
+              className="w-full bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-semibold rounded-xl py-2.5 transition disabled:opacity-50"
             >
-              {isSubmitting ? "Sending Code..." : "Send Reset Code"}
+              {isSubmitting ? (
+                <span className="flex items-center justify-center gap-2">
+                  <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  Sending Code...
+                </span>
+              ) : (
+                "Send Reset Code"
+              )}
             </button>
           </form>
         ) : (
-          <form onSubmit={handleResetPassword} className="space-y-4">
+          <form onSubmit={handleResetPassword} className="space-y-2.5">
             <div>
               <label
                 htmlFor="code"
@@ -158,7 +175,7 @@ const ForgotPassword = () => {
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                 placeholder="Enter your 6-digit code"
                 required
-                className="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-3 text-white tracking-widest outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                className="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-white tracking-widest outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
               />
             </div>
 
@@ -178,7 +195,7 @@ const ForgotPassword = () => {
                 placeholder="Enter your new password"
                 minLength={8}
                 required
-                className="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-3 text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                className="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
               />
             </div>
 
@@ -198,14 +215,14 @@ const ForgotPassword = () => {
                 placeholder="Confirm your new password"
                 minLength={8}
                 required
-                className="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-3 text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                className="w-full bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-white outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
               />
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-semibold rounded-xl py-3 transition disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-semibold rounded-xl py-2.5 transition disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <span className="flex items-center justify-center gap-2">
@@ -216,18 +233,21 @@ const ForgotPassword = () => {
                 "Reset Password"
               )}
             </button>
+
+            <button
+              type="button"
+              onClick={handleResendCode}
+              disabled={resendCooldown > 0 || isResending}
+              className="w-full py-2.5 rounded-xl border border-cyan-500 text-cyan-400 font-semibold hover:bg-cyan-500 hover:text-gray-950 transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-cyan-400"
+            >
+              {isResending
+                ? "Sending Code..."
+                : resendCooldown > 0
+                  ? `Resend Code in ${resendCooldown}s`
+                  : "Resend Reset Code"}
+            </button>
           </form>
         )}
-
-        <div className="text-center mt-5">
-          <button
-            type="button"
-            onClick={() => navigate("/account")}
-            className="w-full mt-2 py-3 rounded-xl border border-gray-700 bg-gray-800 text-gray-300 font-semibold hover:bg-gray-700 hover:text-white hover:border-gray-600 transition-colors"
-          >
-            Back to Login
-          </button>
-        </div>
       </div>
     </div>
   );
