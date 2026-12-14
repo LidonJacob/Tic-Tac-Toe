@@ -141,11 +141,15 @@ const Account = () => {
       >
         <div className="text-center mb-4">
           <h1 className="text-3xl font-bold text-white mb-2">
-            Welcome to Tic-Tac-Toe
+            {activeTab === "login" ? "Welcome back" : "Create Your account"}
           </h1>
-          <p className="text-gray-400"> Login or create an account with us </p>
+          <p className="text-gray-400">
+            {activeTab === "login"
+              ? "sign in to continue your experience."
+              : "Join HavenPlay and start Playing"}
+          </p>
         </div>
-        <div className="grid grid-cols-2 bg-gray-900 p-1 rounded-xl mb-4">
+        <div className="grid grid-cols-2 bg-gray-950 p-1 rounded-xl mb-4">
           <button
             onClick={() => setActiveTab("login")}
             className={`py-3 rounded-lg font-semibold ${
