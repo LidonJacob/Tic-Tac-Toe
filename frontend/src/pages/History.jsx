@@ -116,6 +116,12 @@ const History = () => {
     : 0;
   const totalPuzzles = crosswordHistory.length;
 
+  const totalRegularGames = history.filter(
+    (game) => !(game.board?.length === 9 && game.board[0]?.length === 9),
+  ).length;
+
+  const totalUltimateGames = history.length - totalRegularGames;
+
   useEffect(() => {
     if (authLoading) return;
 
@@ -208,17 +214,58 @@ const History = () => {
           ))}
         </div>
 
-        <div className="flex justify-center mb-6">
-          <input
-            type="text"
-            value={searchTerm}
-            placeholder="Search activties"
-            onChange={(event) => setSearchTerm(event.target.value)}
-            className="w-full max-w-md px-4 py-3 bg-[#1a1a1a] border border-gray-700 rounded-lg text-white
+        {activeFilter !== "all" && (
+          <div className="flex justify-center mb-6">
+            <input
+              type="text"
+              value={searchTerm}
+              placeholder="Search activties"
+              onChange={(event) => setSearchTerm(event.target.value)}
+              className="w-full max-w-md px-4 py-3 bg-[#1a1a1a] border border-gray-700 rounded-lg text-white
          placeholder-gray-400 focus:outline-none focus:border-[#00d4ff] transition-colors text-center"
-          />
-        </div>
-        {searchedActivities.length === 0 ? (
+            />
+          </div>
+        )}
+
+        {activeFilter === "all" ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <button
+              onClick={() => setActiveFilter("tic-tac-toe")}
+              className="text-left bg-[#1a1a1a] border border-gray-800 rounded-xl p-5 hover:border-[#00d4ff] transition-colors"
+            >
+              <h3 className="font-semibold text-white">Tic-Tac-Toe</h3>
+              <p className="text-3xl font-bold text-[#00d4ff] mt-3">
+                {totalRegularGames}
+              </p>
+              <p className="text-gray-400 text-sm mt-1">Completed matches</p>
+              <p className="text-[#00d4ff] text-sm mt-4">View history →</p>
+            </button>
+
+            <button
+              onClick={() => setActiveFilter("ultimate")}
+              className="text-left bg-[#1a1a1a] border border-gray-800 rounded-xl p-5 hover:border-[#00d4ff] transition-colors"
+            >
+              <h3 className="font-semibold text-white">Ultimate Tic-Tac-Toe</h3>
+              <p className="text-3xl font-bold text-[#00d4ff] mt-3">
+                {totalUltimateGames}
+              </p>
+              <p className="text-gray-400 text-sm mt-1">Completed matches</p>
+              <p className="text-[#00d4ff] text-sm mt-4">View history →</p>
+            </button>
+
+            <button
+              onClick={() => setActiveFilter("crossword")}
+              className="text-left bg-[#1a1a1a] border border-gray-800 rounded-xl p-5 hover:border-[#00d4ff] transition-colors"
+            >
+              <h3 className="font-semibold text-white">Crossword</h3>
+              <p className="text-3xl font-bold text-[#00d4ff] mt-3">
+                {totalPuzzles}
+              </p>
+              <p className="text-gray-400 text-sm mt-1">Completed puzzles</p>
+              <p className="text-[#00d4ff] text-sm mt-4">View history →</p>
+            </button>
+          </div>
+        ) : searchedActivities.length === 0 ? (
           <div className="text-center py-16 bg-[#1a1a1a] border border-gray-800 rounded-xl">
             <p className="text-gray-300 font-semibold">
               {activities.length === 0
