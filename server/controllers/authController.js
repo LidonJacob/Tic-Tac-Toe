@@ -250,6 +250,23 @@ export const requestPasswordReset = async (req, res) => {
   }
 };
 
+export const resetPassword = async (req, res) => {
+  const { email, code, newPassword } = req.body;
+
+  if (
+    typeof email !== "String" ||
+    typeof code !== "String" ||
+    typeof newPassword !== "string" ||
+    !email.trim() ||
+    !code ||
+    !newPassword
+  ) {
+    return res.status(400).json({
+      message: "Email, verification code and new password are required",
+    });
+  }
+};
+
 export const googleAuth = async (req, res) => {
   try {
     const { credential, mode } = req.body;
