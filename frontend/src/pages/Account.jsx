@@ -286,6 +286,7 @@ const Account = () => {
               <div className="text-right">
                 <button
                   type="button"
+                  onClick={() => navigate("/forgot-password")}
                   className="text-sm text-cyan-400 hover:text-cyan-300"
                 >
                   Forgot Password?
