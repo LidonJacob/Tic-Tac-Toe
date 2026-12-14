@@ -6,6 +6,7 @@ import { uploadAvatar } from "../services/cloudinary";
 import compressImage from "../utils/compressImage";
 import { Eye, EyeOff } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import LoadingScreen from "../components/LoadingScreen";
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -254,7 +255,7 @@ const Profile = () => {
   };
 
   if (loading) {
-    return <p>Loading profile...</p>;
+    return <LoadingScreen message="Loading your profile..." />;
   }
   if (!user) {
     return <p>Please Log in to view your profile</p>;
