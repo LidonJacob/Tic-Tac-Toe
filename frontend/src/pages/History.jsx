@@ -1,34 +1,10 @@
 import { getGameHistory } from "../utils/gameHistory";
 import LoadingScreen from "../components/LoadingScreen";
-import {
-  tableFeatures,
-  useTable,
-  rowSortingFeature,
-  createSortedRowModel,
-  sortFn_alphanumeric,
-  columnFilteringFeature,
-  globalFilteringFeature,
-  createFilteredRowModel,
-  filterFn_includesString,
-} from "@tanstack/react-table";
+
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/useAuth";
 import api from "../services/api";
 import useCrosswordHistory from "../crossword/hooks/useCrosswordHistory";
-
-const features = tableFeatures({
-  rowSortingFeature,
-  sortedRowModel: createSortedRowModel(),
-  sortFns: {
-    alphanumeric: sortFn_alphanumeric,
-  },
-  columnFilteringFeature,
-  globalFilteringFeature,
-  filteredRowModel: createFilteredRowModel(),
-  filterFns: {
-    includesString: filterFn_includesString,
-  },
-});
 
 const isUserWinner = (game, user) => {
   if (!game.winner || !user) return false;
@@ -46,11 +22,9 @@ const History = () => {
   const [history, setHistory] = useState([]);
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
-  const {
-    crosswordHistory,
-    loading: crosswordLoading,
-    error: crosswordError,
-  } = useCrosswordHistory(Boolean(user && !authLoading));
+  const { crosswordHistory, loading: crosswordLoading } = useCrosswordHistory(
+    Boolean(user && !authLoading),
+  );
 
   const activities = [
     ...history.map((game) => ({
@@ -170,6 +144,19 @@ const History = () => {
           </p>
         </div>
 
+        {activeFilter !== "all" && (
+          <div className="flex justify-center mb-6">
+            <input
+              type="text"
+              value={searchTerm}
+              placeholder="Search activities"
+              onChange={(event) => setSearchTerm(event.target.value)}
+              className="w-full max-w-md px-4 py-3 bg-[#1a1a1a] border border-gray-700 rounded-lg text-white
+         placeholder-gray-400 focus:outline-none focus:border-[#00d4ff] transition-colors text-center"
+            />
+          </div>
+        )}
+
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           <div className="bg-[#1a1a1a] border border-gray-800 rounded-xl p-5">
             <p className="text-gray-400 text-sm">Total Games</p>
@@ -213,19 +200,6 @@ const History = () => {
             </button>
           ))}
         </div>
-
-        {activeFilter !== "all" && (
-          <div className="flex justify-center mb-6">
-            <input
-              type="text"
-              value={searchTerm}
-              placeholder="Search activties"
-              onChange={(event) => setSearchTerm(event.target.value)}
-              className="w-full max-w-md px-4 py-3 bg-[#1a1a1a] border border-gray-700 rounded-lg text-white
-         placeholder-gray-400 focus:outline-none focus:border-[#00d4ff] transition-colors text-center"
-            />
-          </div>
-        )}
 
         {activeFilter === "all" ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
