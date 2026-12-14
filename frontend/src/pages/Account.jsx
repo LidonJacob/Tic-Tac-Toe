@@ -142,12 +142,12 @@ const Account = () => {
       >
         <div className="text-center mb-4">
           <h1 className="text-3xl font-bold text-white mb-2">
-            {activeTab === "login" ? "Welcome back" : "Create Your account"}
+            {activeTab === "login" ? "Welcome back" : "Create your account"}
           </h1>
           <p className="text-gray-400">
             {activeTab === "login"
-              ? "sign in to continue your experience."
-              : "Join HavenPlay and start Playing"}
+              ? "Sign in to continue your experience."
+              : "Join HavenPlay and start playing"}
           </p>
         </div>
         <div className="grid grid-cols-2 bg-gray-950 p-1 rounded-xl mb-4">
@@ -254,9 +254,9 @@ const Account = () => {
                 type="text"
                 id="username"
                 name="username"
-                className="w-full px-4 py-2.5 bg-gray-900 border border-gray-700
-    rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500
-    transition-colors"
+                className="w-full px-4 py-2.5 bg-gray-950 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none 
+                focus:border-cyan-500 focus:ring-1 
+                focus:ring-cyan-500 transition-colors"
                 required
               />
             </div>
@@ -279,9 +279,8 @@ const Account = () => {
                 activeTab === "login" ? "current-password" : "new-password"
               }
               required
-              className="w-full pl-4 pr-16 py-2.5 bg-gray-900 border border-gray-700
-    rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500
-    transition-colors"
+              className="w-full px-4 py-2.5 bg-gray-950 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 
+          focus:ring-cyan-500 transition-colors"
             />
             {activeTab === "login" && (
               <div className="text-right">
@@ -318,7 +317,8 @@ const Account = () => {
                 name="confirmPassword"
                 autoComplete="new-password"
                 required
-                className="w-full px-4 py-2.5 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 transition-colors"
+                className="w-full px-4 py-2.5 bg-gray-950 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 
+            focus:ring-1 focus:ring-cyan-500 transition-colors"
               />
               <button
                 type="button"
