@@ -134,11 +134,11 @@ const Account = () => {
     };
   }, [avatarPreview]);
   return (
-    <div
-      className="min-h-[calc(100dvh-60px)] bg-gray-950 flex flex-col 
-    items-center justify-center px-4 py-3"
-    >
-      <div className="w-full max-w-md ">
+    <div className="min-h-[calc(100dvh-60px)] bg-gray-950 flex items-center justify-center px-4 py-8">
+      <div
+        className="w-full max-w-lg bg-gray-900 border border-gray-800 rounded-2xl
+        p-6 sm:p-8 shadow-xl"
+      >
         <div className="text-center mb-4">
           <h1 className="text-3xl font-bold text-white mb-2">
             Welcome to Tic-Tac-Toe
