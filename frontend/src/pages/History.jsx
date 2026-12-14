@@ -53,7 +53,7 @@ const History = () => {
     const isUltimate =
       activity.activityType === "game" &&
       activity.board?.length === 9 &&
-      activity.board[0].length === 9;
+      activity.board[0]?.length === 9;
 
     if (activeFilter === "ultimate") return isUltimate;
 
@@ -242,9 +242,9 @@ const History = () => {
         ) : searchedActivities.length === 0 ? (
           <div className="text-center py-16 bg-[#1a1a1a] border border-gray-800 rounded-xl">
             <p className="text-gray-300 font-semibold">
-              {activities.length === 0
-                ? "No gaming activity yet."
-                : "No activities match your search or selected category."}
+              {filteredActivities.length === 0
+                ? "No completed activities in this category yet"
+                : "No activities match your search."}
             </p>
             <p className="text-gray-500 text-sm mt-2">
               Your completed games and puzzles will appear here.

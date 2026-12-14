@@ -401,5 +401,7 @@ export const getCompletedCrosswordHistory = async (req, res) => {
 
   res.status(200).json({
     history,
+    title: puzzle.topic,
+    difficulty: puzzle.difficulty,
   });
 };
