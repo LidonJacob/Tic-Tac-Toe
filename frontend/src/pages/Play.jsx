@@ -117,19 +117,6 @@ const Play = () => {
                     : "Play Now →"}
             </div>
           </div>
-          <div
-            className="bg-gray-900 border border-gray-800 rounded-2xl p-6 
-          hover:border-cyan-500/50 transition-all duration-300 hover:translate-y-1 hover:shadow-lg cursor-pointer text-center h-full flex flex-col justify-between"
-          >
-            <CircleDot size={32} className="text-cyan-400 mb-4 mx-auto" />
-            <h2 className="text-xl font-bold mb-2 text-white">Checkers</h2>
-            <p className="text-gray-300 text-sm">
-              Challenge friends in this classic strategy game.
-            </p>
-            <div className="mt-6 text-yellow-400 text-sm font-semibold">
-              Coming Soon
-            </div>
-          </div>
 
           <div
             onClick={handleCrosswordClick}
@@ -153,7 +140,20 @@ const Play = () => {
               {loading ? "Checking..." : !user ? "Log In →" : "Play Now →"}
             </div>
           </div>
-          
+
+          <div
+            className="bg-gray-900 border border-gray-800 rounded-2xl p-6 
+          hover:border-cyan-500/50 transition-all duration-300 hover:translate-y-1 hover:shadow-lg cursor-pointer text-center h-full flex flex-col justify-between"
+          >
+            <CircleDot size={32} className="text-cyan-400 mb-4 mx-auto" />
+            <h2 className="text-xl font-bold mb-2 text-white">Checkers</h2>
+            <p className="text-gray-300 text-sm">
+              Challenge friends in this classic strategy game.
+            </p>
+            <div className="mt-6 text-yellow-400 text-sm font-semibold">
+              Coming Soon
+            </div>
+          </div>
         </div>
       </section>
     </main>
