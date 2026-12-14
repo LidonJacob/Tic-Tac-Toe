@@ -1,11 +1,12 @@
 import User from "../models/User.js";
 import PendingRegistration from "../models/pendingRegistration.js";
+import AppError from "../error/AppError.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { OAuth2Client } from "google-auth-library";
 import { sendEmail } from "../utils/sendEmail.js";
 import { generateVerificationCode } from "../utils/tokenUtils.js";
-import { createHmac, timingSafeEqual, randomBytes, createHash } from "crypto";
+import { createHmac, timingSafeEqual } from "crypto";
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
@@ -254,8 +255,8 @@ export const resetPassword = async (req, res) => {
   const { email, code, newPassword } = req.body;
 
   if (
-    typeof email !== "String" ||
-    typeof code !== "String" ||
+    typeof email !== "string" ||
+    typeof code !== "string" ||
     typeof newPassword !== "string" ||
     !email.trim() ||
     !code ||
@@ -265,6 +266,85 @@ export const resetPassword = async (req, res) => {
       message: "Email, verification code and new password are required",
     });
   }
+
+  if (!/^\d{6}$/.test(code)) {
+    throw new AppError("Verification code must be 6 digits", 400);
+  }
+
+  const normalizedEmail = email.toLowerCase().trim();
+
+  const user = await User.findOne({
+    email: normalizedEmail,
+  });
+
+  if (
+    !user ||
+    !user.passwordResetCodeHash ||
+    !user.passwordResetCodeExpires ||
+    user.passwordResetCodeExpires < new Date()
+  ) {
+    throw new AppError("invalid or expired verification code", 400);
+  }
+
+  if (user.passwordResetAttempts >= 5) {
+    throw new AppError(
+      "Too many incorrect attempts. Please request a new code.",
+      429,
+    );
+  }
+
+  const submittedCodeHash = createHmac(
+    "sha256",
+    process.env.EMAIL_VERIFICATION_SECRET,
+  )
+    .update(code)
+    .digest("hex");
+
+  const storedHashBuffer = Buffer.from(user.passwordResetCodeHash, "hex");
+  const submittedHashBuffer = Buffer.from(submittedCodeHash, "hex");
+
+  const isCodeValid =
+    storedHashBuffer.length === submittedHashBuffer.length &&
+    timingSafeEqual(storedHashBuffer, submittedHashBuffer);
+
+  if (!isCodeValid) {
+    user.passwordResetAttempts += 1;
+
+    if (user.passwordResetAttempts >= 5) {
+      user.resetPasswordCodeHash = null;
+      user.passwordResetCodeExpires = null;
+    }
+
+    await user.save();
+
+    if (user.passwordResetAttempts >= 5) {
+      throw new AppError(
+        "Too many incorrect attempts. Please request a new code.",
+        429,
+      );
+    }
+
+    throw new AppError("Invalid or expired verification code", 400);
+  }
+
+  if (newPassword.length < 8) {
+    throw new AppError("Password must be at least 8 characters long", 400);
+  }
+
+  const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+  user.password = hashedPassword;
+  user.passwordResetCodeHash = null;
+  user.passwordResetCodeExpires = null;
+  user.passwordResetAttempts = 0;
+  user.passwrordResetLastSentAt = null;
+
+  await user.save();
+
+  return res.status(200).json({
+    message:
+      "password reset successfull. You can now login with your new password",
+  });
 };
 
 export const googleAuth = async (req, res) => {

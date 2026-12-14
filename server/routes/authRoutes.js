@@ -4,6 +4,7 @@ import {
   loginUser,
   logoutUser,
   requestPasswordReset,
+  resetPassword,
   googleAuth,
   verifyEmail,
   resendVerificationCode,
@@ -17,7 +18,8 @@ const router = Router();
 
 router.post("/register", authLimiter, registerUser);
 router.post("/login", authLimiter, loginUser);
-router.post("/forgot-password", verificationLimiter, requestPasswordReset)
+router.post("/forgot-password", verificationLimiter, requestPasswordReset);
+router.post("/reset-password", verificationLimiter, resetPassword);
 router.post("/google", authLimiter, googleAuth);
 router.post("/logout", logoutUser);
 router.post("/verify-email/", verificationLimiter, verifyEmail);
