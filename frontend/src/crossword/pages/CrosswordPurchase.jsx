@@ -84,7 +84,16 @@ const CrosswordPurchase = () => {
   }
 
   return (
-    <div className="min-h-[calc(100dvh-60px)] w-full bg-gray-950 text-white flex flex-col items-center justify-center px-4 py-6">
+    <div className="relative min-h-[calc(100dvh-60px)] w-full bg-gray-950 text-white flex flex-col items-center justify-center px-4 py-6">
+      <button
+        onClick={() => navigate("/crossword/play?puzzleNumber=20")}
+        className="absolute left-4 top-4 px-4 py-2 rounded-lg
+  bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold
+  shadow-md shadow-cyan-500/20 border border-cyan-400/40
+  transition-all duration-200 hover:shadow-cyan-500/40"
+      >
+        ← Back
+      </button>
       <div className="w-full max-w-md rounded-2xl border border-cyan-500/30 bg-gray-900 p-5 shadow-xl">
         <div className="text-center space-y-4">
           <h1 className="text-2xl sm:text-3xl font-bold text-cyan-400">

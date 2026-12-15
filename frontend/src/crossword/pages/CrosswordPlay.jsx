@@ -254,7 +254,17 @@ const CrosswordPlaySession = ({
         className="w-full max-w-6xl flex flex-col items-center gap-3
       flex-1 min-h-0"
       >
-        <div className="w-full text-center shrink-0">
+        <div className="relative w-full text-center shrink-0">
+          <button
+            onClick={() => navigate("/crossword")}
+            className="absolute left-0 top-1/2 -translate-y-1/2
+px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500
+text-white text-sm font-bold shadow-md shadow-cyan-500/20
+border border-cyan-400/40 transition-all duration-200
+hover:shadow-cyan-500/40"
+          >
+            ← Home
+          </button>
           <h1
             className="text-2xl sm:text-3xl font-bold
           text-cyan-400"
@@ -273,7 +283,7 @@ const CrosswordPlaySession = ({
         <div
           className="flex-1 min-h-0 w-full grid grid-cols-1 md:grid-cols-[18rem_minmax(0,560px)]
           md:justify-center grid-rows-[auto_auto] md:grid-rows-[auto_auto] 
-          md:content-center gap-4 md:gap-x-8 md:gap-y-3"
+          md:content-center gap-4 md:gap-x-0.5 md:gap-y-3"
         >
           <div
             className="flex flex-row md:flex-col items-center justify-center
@@ -313,7 +323,8 @@ const CrosswordPlaySession = ({
 
             <div
               className="w-28 shrink-0 self-center flex flex-col items-center
-              justify-center gap-3 md:w-auto md:self-auto md:flex-row md:gap-6"
+              justify-center gap-3 md:w-auto md:self-auto md:flex-row md:gap-6
+              md:col-start-2 md:row-start-2 md:justify-self-center"
             >
               <button
                 onClick={handlePrevious}
