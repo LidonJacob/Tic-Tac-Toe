@@ -1,5 +1,6 @@
-user-agent:*
+User-agent:*
 Allow:/
 
-sitemap:
-https://tic-tac-toe-fawn-xi-42.vercel.app/sitemap.xml
+Sitemap:
+https://tic-tac-toe-fawn-xi-42.vercel.app/sitemap
+.xml
