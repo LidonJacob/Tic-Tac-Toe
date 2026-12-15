@@ -9,8 +9,19 @@ import { generateVerificationCode } from "../utils/tokenUtils.js";
 import { sendEmail } from "../utils/sendEmail.js";
 import { createHmac, timingSafeEqual } from "crypto";
 import bcrypt from "bcrypt";
-export const getUserProfile = (req, res) => {
-  res.status(200).json({ user: req.user });
+
+export const getUserProfile = async (req, res) => {
+  const purchase = await UltimatePurchase.findOne({
+    user: req.user._id,
+    status: "success",
+  });
+
+  return res.status(200).json({
+    user: {
+      ...req.user.toObject(),
+      hasUltimateAccess: Boolean(purchase),
+    },
+  });
 };
 
 export const getEmailChangeStatus = async (req, res) => {

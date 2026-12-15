@@ -1,5 +1,6 @@
 import User from "../models/User.js";
 import PendingRegistration from "../models/pendingRegistration.js";
+import UltimatePurchase from "../models/ultimateTicTacToe/UltimatePurchase.js";
 import AppError from "../error/AppError.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
@@ -161,6 +162,11 @@ export const loginUser = async (req, res) => {
       rememberMe === true ? cookieOptions : sessionCookieOptions,
     );
 
+    const purchase = await UltimatePurchase.findOne({
+      user: user._id,
+      status: "success",
+    });
+
     res.status(200).json({
       message: "login successful",
       user: {
@@ -168,7 +174,7 @@ export const loginUser = async (req, res) => {
         username: user.username,
         email: user.email,
         avatar: user.avatar,
-        hasUltimateAccess: user.hasUltimateAccess,
+        hasUltimateAccess: Boolean(purchase),
       },
     });
   } catch (error) {
@@ -427,6 +433,11 @@ export const googleAuth = async (req, res) => {
     });
     res.cookie("token", token, cookieOptions);
 
+    const purchase = await UltimatePurchase.findOne({
+      user: user._id,
+      status: "success",
+    });
+
     return res.status(200).json({
       message: "Google Login successful",
       user: {
@@ -434,7 +445,7 @@ export const googleAuth = async (req, res) => {
         username: user.username,
         email: user.email,
         avatar: user.avatar,
-        hasUltimateAccess: user.hasUltimateAccess,
+        hasUltimateAccess: Boolean(purchase),
       },
     });
   } catch (error) {
@@ -562,6 +573,11 @@ export const verifyEmail = async (req, res) => {
       _id: pendingRegistration._id,
     });
 
+    const purchase = await UltimatePurchase.findOne({
+      user: user._id,
+      status: "success",
+    });
+
     return res.status(200).json({
       message: "Email verified successfully",
       user: {
@@ -569,7 +585,7 @@ export const verifyEmail = async (req, res) => {
         username: user.username,
         email: user.email,
         avatar: user.avatar,
-        hasUltimateAccess: user.hasUltimateAccess,
+        hasUltimateAccess: Boolean(purchase),
       },
     });
   } catch (error) {

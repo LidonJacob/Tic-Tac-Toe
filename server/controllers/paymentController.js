@@ -268,7 +268,12 @@ const completeUltimatePurchase = async (purchase, transaction, userId) => {
 export const initializeUltimatePayment = async (req, res) => {
   let purchase;
   try {
-    if (req.user.hasUltimateAccess) {
+    const existingPurchase = await UltimatePurchase.findOne({
+      user: req.user._id,
+      status: "success",
+    });
+
+    if (existingPurchase) {
       return res.status(409).json({
         message: "Ultimate Tic-Tac-Toe is already unlocked",
       });
