@@ -291,8 +291,9 @@ const CrosswordGrid = ({
 
   return (
     <div
-      className="grid grid-cols-15 gap-0.5 w-[min(65vw,calc(100dvh-300px),560px)]
-      shrink-0 aspect-square"
+      className="grid grid-cols-15 gap-0.5 w-[min(90vw,560px)]
+      md:w-[min(65vw,calc(100dvh-300px),560px)] max-w-full shrink-0
+      aspect-square"
     >
       {grid.map((row, rowIndex) =>
         row.map((isActive, columnIndex) => {

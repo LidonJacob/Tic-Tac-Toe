@@ -271,13 +271,14 @@ const CrosswordPlaySession = ({
           </h2>
         </div>
         <div
-          className="flex-1 min-h-0 w-full grid grid-cols-1 md:grid-cols-[18rem_minmax(0,1fr)]
-          grid-rows-[auto_auto] md:grid-rows-[1fr_auto] gap-4 md:gap-x-8 md:gap-y-3"
+          className="flex-1 min-h-0 w-full grid grid-cols-1 md:grid-cols-[18rem_minmax(0,560px)]
+          md:justify-center grid-rows-[auto_auto] md:grid-rows-[auto_auto] 
+          md:content-center gap-4 md:gap-x-8 md:gap-y-3"
         >
           <div
             className="flex flex-row md:flex-col items-center justify-center
           gap-3 md:gap-6 min-h-0 shrink-0 col-start-1
-          row-start-1 md:col-start-2 md:row-start-1"
+          row-start-1 md:col-start-2 md:row-start-1 md:justify-self-center"
           >
             <CrosswordGrid
               grid={puzzle.grid}
