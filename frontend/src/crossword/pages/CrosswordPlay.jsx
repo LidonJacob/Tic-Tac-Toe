@@ -246,9 +246,9 @@ const CrosswordPlaySession = ({
 
   return (
     <div
-      className="h-[calc(100dvh-60px)] w-full overflow-hidden bg-gray-950 
-    text-white flex flex-col items-center justify-center gap-3
-    px-4 py-3"
+      className="min-h-[calc(100dvh-60px)] w-full bg-gray-950 text-white
+      flex flex-col items-center justify-start gap-3 px-3 py-3
+      md:h-[calc(100dvh-60px)] md:overflow-hidden md:justify-center md:px-4"
     >
       <div
         className="w-full max-w-6xl flex flex-col items-center gap-3
@@ -270,7 +270,11 @@ const CrosswordPlaySession = ({
               : `Topic: ${puzzle.topic}`}
           </h2>
         </div>
-        <div className="flex-1 min-h-0 w-full flex items-start justify-center gap-8">
+        <div
+          className="flex-1 min-h-0 w-full flex flex-col md:flex-row
+        items-center md:items-start justify-start md:justify-center gap-4
+        md:gap-8"
+        >
           <div>
             <CrosswordClues
               entries={puzzle.entries}
@@ -279,7 +283,10 @@ const CrosswordPlaySession = ({
             />
           </div>
 
-          <div className="flex flex-col items-center justify-center gap-6 min-h-0 shrink-0">
+          <div
+            className="flex flex-row md:flex-col items-center justify-center
+          gap-3 md:gap-6 min-h-0 shrink-0"
+          >
             <CrosswordGrid
               grid={puzzle.grid}
               entries={puzzle.entries}
@@ -294,7 +301,10 @@ const CrosswordPlaySession = ({
               setWordStatuses={setWordStatuses}
             />
 
-            <div className="flex items-center justify-center gap-6 shrink-0">
+            <div
+              className="flex flex-col md:flex-row items-center justify-center
+            gap-3 md:gap-6 shrink-0"
+            >
               <button
                 onClick={handlePrevious}
                 disabled={puzzleNumber === 1}
