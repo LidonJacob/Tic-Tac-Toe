@@ -7,7 +7,7 @@ const CrosswordClues = ({ entries, setSelectedCell, setActiveDirection }) => {
   const downClues = entries.filter((entry) => entry.direction === "DOWN");
   return (
     <div
-      className="w-72 max-h-full overflow-y-auto
+      className="w-full min-w-0 md:w-72 max-h-full overflow-y-auto
     bg-gray-900 border border-gray-800 rounded-xl p-4
     "
     >

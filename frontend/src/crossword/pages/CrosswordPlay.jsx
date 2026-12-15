@@ -271,13 +271,13 @@ const CrosswordPlaySession = ({
           </h2>
         </div>
         <div
-          className="flex-1 min-h-0 w-full flex flex-col
-          md:flex-row items-center md:items-start justify-start
-          md:justify-center gap-4 md:gap-8"
+          className="flex-1 min-h-0 w-full grid grid-cols-1 md:grid-cols-[18rem_minmax(0,1fr)]
+          grid-rows-[auto_auto] md:grid-rows-[1fr_auto] gap-4 md:gap-x-8 md:gap-y-3"
         >
           <div
             className="flex flex-row md:flex-col items-center justify-center
-          gap-3 md:gap-6 min-h-0 shrink-0"
+          gap-3 md:gap-6 min-h-0 shrink-0 col-start-1
+          row-start-1 md:col-start-2 md:row-start-1"
           >
             <CrosswordGrid
               grid={puzzle.grid}
@@ -294,58 +294,67 @@ const CrosswordPlaySession = ({
             />
           </div>
 
-          <div>
-            <CrosswordClues
-              entries={puzzle.entries}
-              setSelectedCell={setSelectedCell}
-              setActiveDirection={setActiveDirection}
-            />
-          </div>
-
           <div
-            className="flex flex-col items-center justify-center
-            gap-3 shrink-0 md:flex-row md:gap-6"
+            className="col-start-1 row-start-2 flex flex-row items-start
+            gap-3 w-full min-w-0 md:col-start-1 md:row-start-1 md:row-span-2
+            md:contents"
           >
-            <button
-              onClick={handlePrevious}
-              disabled={puzzleNumber === 1}
-              className={`px-5 py-2 rounded-lg transition ${
-                puzzleNumber === 1
-                  ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                  : "bg-cyan-600 hover:bg-cyan-500 text-white"
-              }`}
+            <div
+              className="flex-1 min-w-0 md:col-start-1 md:row-start-1
+            md:row-span-2"
             >
-              Previous
-            </button>
+              <CrosswordClues
+                entries={puzzle.entries}
+                setSelectedCell={setSelectedCell}
+                setActiveDirection={setActiveDirection}
+              />
+            </div>
 
-            <button
-              onClick={handleHint}
-              disabled={hintsUsed >= 4}
-              className={`px-4 py-2 text-sm font-semibold rounded-lg transition ${
-                hintsUsed >= 4
-                  ? "bg-gray-700 text-gray-500 cursor-not-allowed"
-                  : "bg-cyan-600 hover:bg-cyan-500 text-white"
-              }`}
+            <div
+              className="w-28 shrink-0 self-center flex flex-col items-center
+              justify-center gap-3 md:w-auto md:self-auto md:flex-row md:gap-6"
             >
-              Hint
-            </button>
-            <span className="text-yellow-400 text-sm">
-              {4 - hintsUsed} hints remaining
-            </span>
+              <button
+                onClick={handlePrevious}
+                disabled={puzzleNumber === 1}
+                className={`px-5 py-2 rounded-lg transition ${
+                  puzzleNumber === 1
+                    ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                    : "bg-cyan-600 hover:bg-cyan-500 text-white"
+                }`}
+              >
+                Previous
+              </button>
 
-            <button
-              onClick={handleNext}
-              disabled={
-                !isPuzzleSolved && !completedPuzzles.includes(puzzleNumber)
-              }
-              className={`px-5 py-2 rounded-lg font-semibold transition-colors ${
-                isPuzzleSolved || completedPuzzles.includes(puzzleNumber)
-                  ? "bg-cyan-600 hover:bg-cyan-500 text-white"
-                  : "bg-gray-800 text-gray-500 cursor-not-allowed"
-              }`}
-            >
-              Next
-            </button>
+              <button
+                onClick={handleHint}
+                disabled={hintsUsed >= 4}
+                className={`px-4 py-2 text-sm font-semibold rounded-lg transition ${
+                  hintsUsed >= 4
+                    ? "bg-gray-700 text-gray-500 cursor-not-allowed"
+                    : "bg-cyan-600 hover:bg-cyan-500 text-white"
+                }`}
+              >
+                Hint
+              </button>
+              <span className="text-yellow-400 text-sm">
+                {4 - hintsUsed} hints remaining
+              </span>
+
+              <button
+                onClick={handleNext}
+                disabled={
+                  !isPuzzleSolved && !completedPuzzles.includes(puzzleNumber)
+                }
+                className={`px-5 py-2 rounded-lg font-semibold transition-colors ${
+                  isPuzzleSolved || completedPuzzles.includes(puzzleNumber)
+                    ? "bg-cyan-600 hover:bg-cyan-500 text-white"
+                    : "bg-gray-800 text-gray-500 cursor-not-allowed"
+                }`}
+              >
+                Next
+              </button>
+            </div>
           </div>
         </div>
       </div>
