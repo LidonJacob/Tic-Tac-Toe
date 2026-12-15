@@ -31,7 +31,7 @@ const Home = () => {
             HavenPlay
           </h1>
           <p className="text-gray-400 text-lg md:text-xl max-w-xl mx-auto mb-10 leading-relaxed">
-            Your world. Your games. Play, connect and challenge yourself
+            Your world. Your games.Relax, connect and challenge yourself
           </p>
 
           <button
@@ -47,7 +47,7 @@ const Home = () => {
 
       <section className="max-w-6xl mx-auto mt-10 w-full">
         <h2 className="text-3xl font-bold text-white text-center mb-6">
-          Play Tic-Tac-Toe Online
+          Explore what HavenPlay has to offer
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div
@@ -63,7 +63,8 @@ const Home = () => {
             </h3>
             <p className="text-gray-400 leading-relaxed">
               {" "}
-              Play Against a friend or challenge our AI opponent
+              Enjoy classic Tic-Tac-Toe, Ultimate Tic-Tac-Toe, Crossword Puzzles
+              and many more
             </p>
           </div>
           {/* 2nd card */}
@@ -80,8 +81,8 @@ const Home = () => {
             </h3>
             <p className="text-gray-400 leading-relaxed">
               {" "}
-              Choose between Easy, Medium, and Hard difficulty levels to test
-              your skills
+              Play against AI opponents with different difficulty levels or
+              challenge other players online
             </p>
           </div>
           <div
@@ -91,13 +92,10 @@ const Home = () => {
             <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-5 mx-auto">
               <History size={24} className="text-cyan-400" />
             </div>
-            <h3 className="text-xl font-bold text-white mb-3">
-              {" "}
-              Game History
-            </h3>
+            <h3 className="text-xl font-bold text-white mb-3"> Game History</h3>
             <p className="text-gray-400 leading-relaxed">
               {" "}
-              Keep track of your games, review past results and see your progress over time
+              Access Your game history and keep track of your completed games
             </p>
           </div>
         </div>

@@ -101,15 +101,6 @@ const UltimatePurchase = () => {
       className="relative h-[calc(100dvh-60px)] w-full bg-gray-950
 text-white flex flex-col items-center justify-start px-4 py-3 overflow-hidden"
     >
-      <button
-        onClick={() => navigate("/play")}
-        className="absolute left-4 top-4 px-4 py-2 rounded-lg
-  bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold
-  shadow-md shadow-cyan-500/20 border border-cyan-400/40
-  transition-all duration-200 hover:shadow-cyan-500/40"
-      >
-        ← Back
-      </button>
       {!isPurchaseSuccessfull && (
         <div className="max-w-2xl text-center space-y-2 mb-3">
           <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
@@ -125,6 +116,15 @@ text-white flex flex-col items-center justify-start px-4 py-3 overflow-hidden"
         className="w-full max-w-md rounded-2xl border border-cyan-500/30
 bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
       >
+        <button
+          onClick={() => navigate("/play")}
+          className="px-4 py-2 rounded-lg
+  bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold
+  shadow-md shadow-cyan-500/20 border border-cyan-400/40
+  transition-all duration-200 hover:shadow-cyan-500/40"
+        >
+          ← Back
+        </button>
         <div className="text-center space-y-2">
           <h2 className="text-xl font-semibold text-white">
             Ultimate Tic-Tac-Toe Premium
