@@ -3,6 +3,7 @@ import api from "../../services/api";
 import { toast } from "react-toastify";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/useAuth";
+import LoadingScreen from "../../components/LoadingScreen";
 
 const UltimatePurchase = () => {
   const navigate = useNavigate();
@@ -80,6 +81,10 @@ const UltimatePurchase = () => {
     verificationStarted.current = true;
     handleVerifyPayment();
   }, [handleVerifyPayment, reference]);
+
+  if (isVerifying) {
+    return <LoadingScreen message="Verifying Your payment..." />;
+  }
 
   return (
     <div
@@ -170,11 +175,7 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
               </button>
             )}
           </div>
-          {isVerifying && (
-            <p className="mt-3 text-sm text-cyan-400">
-              Verifying Your Payment. Please Wait...
-            </p>
-          )}
+
           {reference && !isVerifying && !isPurchaseSuccessfull && (
             <button
               onClick={handleRetryVerification}
