@@ -7,6 +7,7 @@ import { useAuth } from "../context/useAuth";
 import compressImage from "../utils/compressImage";
 import { GoogleLogin } from "@react-oauth/google";
 import { UserRound } from "lucide-react";
+import SEO from "../components/SEO";
 
 const Account = () => {
   const navigate = useNavigate();
@@ -136,6 +137,12 @@ const Account = () => {
   }, [avatarPreview]);
   return (
     <div className="min-h-[calc(100dvh-60px)] bg-gray-950 flex items-center justify-center px-4 py-8">
+      <SEO
+        title="Account | HavenPlay"
+        description="Log in or create your HavenPlay account to access games,
+      puzzles, and multiplayer experiences."
+        noindex={true}
+      />
       <div
         className="w-full max-w-lg bg-gray-900 border border-gray-800 rounded-2xl
         p-6 sm:p-8 shadow-xl"

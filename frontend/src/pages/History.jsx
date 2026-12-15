@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../context/useAuth";
 import api from "../services/api";
 import useCrosswordHistory from "../crossword/hooks/useCrosswordHistory";
+import SEO from "../components/SEO";
 
 const isUserWinner = (game, user) => {
   if (!game.winner || !user) return false;
@@ -132,10 +133,24 @@ const History = () => {
   }, [user, authLoading]);
 
   if (authLoading || crosswordLoading) {
-    return <LoadingScreen message="Loading your gaming activity..." />;
+    return (
+      <>
+        <SEO
+          title="Game History | HavenPlay"
+          description="View your completed games, matches, and crossword puzzles on HavenPlay"
+          noindex={true}
+        />
+        <LoadingScreen message="Loading your gaming activity..." />;
+      </>
+    );
   }
   return (
     <div className="min-h-screen bg-gray-950 text-white px-4 py-8">
+      <SEO
+        title="Game History | HavenPlay"
+        description="View your completed games, matches, and crossword puzzles on HavenPlay"
+        noindex={true}
+      />
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold mb-2">Game Activity</h1>

@@ -5,6 +5,7 @@ import GameBoard from "../components/GameBoard";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 import LoadingScreen from "../components/LoadingScreen";
+import SEO from "../components/SEO";
 
 const OnlineMultiplayer = () => {
   const { user, loading } = useAuth();
@@ -188,11 +189,25 @@ const OnlineMultiplayer = () => {
   }, [user, loading]);
 
   if (loading) {
-    return <LoadingScreen message="Connecting to your account..." />;
+    return (
+      <>
+        <SEO
+          title="Online Multiplayer | HavenPlay"
+          description="Challenge players online in real-time
+    Tic-Tac-Toe multiplayer matches on HavenPlay."
+        />
+        <LoadingScreen message="Connecting to your account..." />;
+      </>
+    );
   }
 
   return (
     <div className="min-h-[calc(100dvh-60px)] bg-gray-950 flex flex-col items-center justify-center gap-6 px-4 py-8 text-white">
+      <SEO
+        title="Online Multiplayer | HavenPlay"
+        description="Challenge players online in real-time
+    Tic-Tac-Toe multiplayer matches on HavenPlay."
+      />
       <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
         Online Multiplayer
       </h1>

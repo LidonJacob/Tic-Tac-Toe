@@ -3,6 +3,7 @@ import api from "../services/api";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
+import SEO from "../components/SEO";
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
@@ -100,6 +101,11 @@ const ForgotPassword = () => {
 
   return (
     <div className="min-h-[calc(100dvh-60px)] bg-gray-950 flex items-center justify-center px-4 py-4">
+      <SEO
+        title="Reset Password | HavenPlay"
+        description="Securely reset your HavenPlay account password."
+        noindex={true}
+      />
       <div className="w-full max-w-lg bg-gray-900 border border-gray-800 rounded-2xl p-5 sm:p-6 shadow-xl">
         <button
           type="button"

@@ -7,6 +7,7 @@ import compressImage from "../utils/compressImage";
 import { Eye, EyeOff } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import LoadingScreen from "../components/LoadingScreen";
+import SEO from "../components/SEO";
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -255,10 +256,28 @@ const Profile = () => {
   };
 
   if (loading) {
-    return <LoadingScreen message="Loading your profile..." />;
+    return (
+      <>
+        <SEO
+          title="Profile Settings | HavenPlay"
+          description="Manage Your HavenPlay profile and account settings."
+          noindex={true}
+        />
+        <LoadingScreen message="Loading your profile..." />;
+      </>
+    );
   }
   if (!user) {
-    return <p>Please Log in to view your profile</p>;
+    return (
+      <>
+        <SEO
+          title="Profile Settings | HavenPlay"
+          description="Manage Your HavenPlay profile and account settings."
+          noindex={true}
+        />
+        <p>Please Log in to view your profile</p>;
+      </>
+    );
   }
 
   const handleCancel = () => {
@@ -271,6 +290,11 @@ const Profile = () => {
   };
   return (
     <div className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white flex justify-center items-center p-4 sm:p-6">
+      <SEO
+        title="Profile Settings | HavenPlay"
+        description="Manage Your HavenPlay profile and account settings."
+        noindex={true}
+      />
       <div
         className="w-full max-w-2xl bg-gray-900 border
         border-gray-800 rounded-2xl p-5 sm:p-8 space-y-6 shadow-xl"
