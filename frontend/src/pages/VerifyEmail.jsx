@@ -142,9 +142,16 @@ const VerifyEmail = () => {
           hover:text-gray-950 font-semibold py-2.5 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed 
           disabled:hover:bg-gray-800 disabled:hover:text-cyan-400"
         >
-          {resendCooldown > 0
-            ? `Resend code in ${resendCooldown}s`
-            : "Resend verification code"}
+          {isResending ? (
+            <span className="flex items-center justify-center gap-2">
+              <span className="w-5 h-5 border-2 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin" />
+              Sending Code...
+            </span>
+          ) : resendCooldown > 0 ? (
+            `Resend code in ${resendCooldown}s`
+          ) : (
+            "Resend verification code"
+          )}
         </button>
       </form>
     </div>
