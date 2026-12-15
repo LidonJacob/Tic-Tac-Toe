@@ -4,6 +4,7 @@ import { Server } from "socket.io";
 import app from "./app.js";
 import connectDB from "./config/db.js";
 import { socketAuth } from "./socket/socketAuth.js";
+import UltimatePurchase from "./models/ultimateTicTacToe/UltimatePurchase.js";
 import {
   handleMatchMaking,
   removeWaitingPlayer,
@@ -43,14 +44,20 @@ const io = new Server(httpServer, {
 io.use(socketAuth);
 
 io.on("connection", (socket) => {
-  const requireUltimateAccess = () => {
-    if (socket.user?.hasUltimateAccess) return true;
+  const requireUltimateAccess = async () => {
+    const purchase = await UltimatePurchase.findOne({
+      user: socket.user?._id,
+      status: "success",
+    });
+
+    if (purchase) return true;
 
     socket.emit("ultimate-access-required", {
       message: "Ultimate Tic-Tac-Toe requires premium access",
     });
     return false;
   };
+
   handlePlayerReconnect(io, socket);
 
   socket.on("cancel-ultimate-match", () => {
@@ -61,8 +68,8 @@ io.on("connection", (socket) => {
     handleMatchMaking(io, socket);
   });
 
-  socket.on("find-ultimate-match", () => {
-    if (!requireUltimateAccess()) return;
+  socket.on("find-ultimate-match", async () => {
+    if (!(await requireUltimateAccess())) return;
     handleUltimateMatchMaking(io, socket);
   });
 
@@ -70,13 +77,13 @@ io.on("connection", (socket) => {
     handleUltimatePlayerLeave(io, socket);
   });
 
-  socket.on("rejoin-ultimate-game", () => {
-    if (!requireUltimateAccess()) return;
+  socket.on("rejoin-ultimate-game", async () => {
+    if (!(await requireUltimateAccess())) return;
     handleUltimateGameRejoin(io, socket);
   });
 
-  socket.on("make-ultimate-move", (moveData) => {
-    if (!requireUltimateAccess()) return;
+  socket.on("make-ultimate-move", async (moveData) => {
+    if (!(await requireUltimateAccess())) return;
     handleUltimateMove(io, socket, moveData);
   });
 
@@ -97,15 +104,15 @@ io.on("connection", (socket) => {
     handleRematchRequest(io, socket, data.roomId);
   });
 
-  socket.on("request-ultimate-rematch", (data) => {
-    if (!requireUltimateAccess()) return;
+  socket.on("request-ultimate-rematch", async (data) => {
+    if (!(await requireUltimateAccess())) return;
     if (!data || typeof data !== "object" || Array.isArray(data)) return;
 
     handleUltimateRematchRequest(io, socket, data.roomId);
   });
 
-  socket.on("respond-ultimate-rematch", (data) => {
-    if (!requireUltimateAccess()) return;
+  socket.on("respond-ultimate-rematch", async (data) => {
+    if (!(await requireUltimateAccess())) return;
     if (!data || typeof data !== "object" || Array.isArray(data)) return;
 
     handleUltimateRematchResponse(io, socket, data);
