@@ -8,6 +8,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { useAuth } from "../context/useAuth";
+import SEO from "../components/SEO";
 
 const Play = () => {
   const navigate = useNavigate();
@@ -42,6 +43,11 @@ const Play = () => {
 
   return (
     <main className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white px-4 py-12 sm:px-6">
+      <SEO
+        title="Explore Games | HavenPlay"
+        description="Discover classic Tic-Tac-Toe, Ultimate Tic-Tac-Toe, crossword puzzles,
+      and more exciting games on HavenPlay."
+      />
       <section className="max-w-6xl mx-auto">
         <button
           onClick={() => navigate("/")}

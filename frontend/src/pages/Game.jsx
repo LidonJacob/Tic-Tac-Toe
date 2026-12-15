@@ -9,6 +9,7 @@ import DifficultySelector from "../components/DifficultySelector";
 import useGameLogic from "../hooks/useGameLogic";
 import { useAuth } from "../context/useAuth";
 import api from "../services/api";
+import SEO from "../components/SEO";
 
 const Game = () => {
   const navigate = useNavigate();
@@ -165,107 +166,130 @@ const Game = () => {
 
   if (gameMode === null) {
     return (
-      <GameModeSelector
-        onSelectOnline={() => navigate("/online")}
-        onSelectMode={async (mode) => {
-          const success = await restartGame();
-          if (!success) return;
-          navigate("/game", {
-            state: {
-              screen: mode === "ai" ? "difficulty" : "board",
-              gameMode: mode,
-            },
-          });
-        }}
-      />
-    );
-  }
-  if (gameMode === "ai" && aiDifficulty === null) {
-    return (
-      <DifficultySelector
-        onSelectDifficulty={async (difficulty) => {
-          const success = await restartGame();
-          if (!success) return;
-          navigate("/game", {
-            state: {
-              screen: "board",
-              gameMode: "ai",
-              aiDifficulty: difficulty,
-            },
-          });
-        }}
-      />
-    );
-  }
-
-  return (
-    <div className="min-h-[calc(100dvh-60px)] bg-gray-950 flex flex-col items-center justify-center gap-6 px-4 py-4">
-      <p className="text-lg text-gray-300">
-        {gameMode === "player" ? "Player vs Player" : "Player vs AI"}
-      </p>
-
-      <GameStatus
-        currentPlayer={currentPlayer}
-        winner={winner}
-        isDraw={isDraw}
-        gameMode={gameMode}
-      />
-
-      <div className="w-full flex justify-center">
-        <GameBoard
-          board={board}
-          onSquareClick={handleClick}
-          winningCombination={winningCombination}
+      <>
+        <SEO
+          title="Play Tic-Tac-Toe Online | HavenPlay"
+          description="Play Tic-Tac-Toe online on HavenPlay. Challenge the AI or enjoy
+  a classic game with friends."
         />
-      </div>
-
-      <div className="flex gap-5">
-        <GameControls
-          onRestart={restartGame}
-          onChangeMode={() => {
-            restartGame().then((success) => {
-              if (success) {
-                navigate(gameMode === "ai" ? -2 : -1);
-              }
-            });
-          }}
-          gameMode={gameMode}
-          onChangeDifficulty={async () => {
+        <GameModeSelector
+          onSelectOnline={() => navigate("/online")}
+          onSelectMode={async (mode) => {
             const success = await restartGame();
             if (!success) return;
             navigate("/game", {
               state: {
-                screen: "difficulty",
-                gameMode: "ai",
+                screen: mode === "ai" ? "difficulty" : "board",
+                gameMode: mode,
               },
             });
           }}
         />
-      </div>
-      {createError && user &&  (
-        <button
-          onClick={() => {
-            setCreateError(false);
-            setCreateAttempt((prev) => prev + 1);
+      </>
+    );
+  }
+  if (gameMode === "ai" && aiDifficulty === null) {
+    return (
+      <>
+        <SEO
+          title="Play Tic-Tac-Toe Online | HavenPlay"
+          description="Play Tic-Tac-Toe online on HavenPlay. Challenge the AI or enjoy
+  a classic game with friends."
+        />
+        ;
+        <DifficultySelector
+          onSelectDifficulty={async (difficulty) => {
+            const success = await restartGame();
+            if (!success) return;
+            navigate("/game", {
+              state: {
+                screen: "board",
+                gameMode: "ai",
+                aiDifficulty: difficulty,
+              },
+            });
           }}
-          className="px-5 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-lg"
-        >
-          Retry Creating Game
-        </button>
-      )}
+        />
+      </>
+    );
+  }
 
-      {saveError && user && (
-        <button
-          onClick={() => {
-            setSaveError(false);
-            setSaveAttempt((prev) => prev + 1);
-          }}
-          className="px-5 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-lg"
-        >
-          Retry Saving Game
-        </button>
-      )}
-    </div>
+  return (
+    <>
+      <SEO
+        title="Play Tic-Tac-Toe Online | HavenPlay"
+        description="Play Tic-Tac-Toe online on HavenPlay. Challenge the AI or enjoy
+  a classic game with friends."
+      />
+      ;
+      <div className="min-h-[calc(100dvh-60px)] bg-gray-950 flex flex-col items-center justify-center gap-6 px-4 py-4">
+        <p className="text-lg text-gray-300">
+          {gameMode === "player" ? "Player vs Player" : "Player vs AI"}
+        </p>
+
+        <GameStatus
+          currentPlayer={currentPlayer}
+          winner={winner}
+          isDraw={isDraw}
+          gameMode={gameMode}
+        />
+
+        <div className="w-full flex justify-center">
+          <GameBoard
+            board={board}
+            onSquareClick={handleClick}
+            winningCombination={winningCombination}
+          />
+        </div>
+
+        <div className="flex gap-5">
+          <GameControls
+            onRestart={restartGame}
+            onChangeMode={() => {
+              restartGame().then((success) => {
+                if (success) {
+                  navigate(gameMode === "ai" ? -2 : -1);
+                }
+              });
+            }}
+            gameMode={gameMode}
+            onChangeDifficulty={async () => {
+              const success = await restartGame();
+              if (!success) return;
+              navigate("/game", {
+                state: {
+                  screen: "difficulty",
+                  gameMode: "ai",
+                },
+              });
+            }}
+          />
+        </div>
+        {createError && user && (
+          <button
+            onClick={() => {
+              setCreateError(false);
+              setCreateAttempt((prev) => prev + 1);
+            }}
+            className="px-5 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-lg"
+          >
+            Retry Creating Game
+          </button>
+        )}
+
+        {saveError && user && (
+          <button
+            onClick={() => {
+              setSaveError(false);
+              setSaveAttempt((prev) => prev + 1);
+            }}
+            className="px-5 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-lg"
+          >
+            Retry Saving Game
+          </button>
+        )}
+      </div>
+    </>
   );
 };
 
