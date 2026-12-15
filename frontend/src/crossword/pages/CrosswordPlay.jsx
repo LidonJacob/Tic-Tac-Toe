@@ -271,18 +271,10 @@ const CrosswordPlaySession = ({
           </h2>
         </div>
         <div
-          className="flex-1 min-h-0 w-full flex flex-col md:flex-row
-        items-center md:items-start justify-start md:justify-center gap-4
-        md:gap-8"
+          className="flex-1 min-h-0 w-full flex flex-col
+          md:flex-row items-center md:items-start justify-start
+          md:justify-center gap-4 md:gap-8"
         >
-          <div>
-            <CrosswordClues
-              entries={puzzle.entries}
-              setSelectedCell={setSelectedCell}
-              setActiveDirection={setActiveDirection}
-            />
-          </div>
-
           <div
             className="flex flex-row md:flex-col items-center justify-center
           gap-3 md:gap-6 min-h-0 shrink-0"
@@ -300,52 +292,60 @@ const CrosswordPlaySession = ({
               wordStatuses={wordStatuses}
               setWordStatuses={setWordStatuses}
             />
+          </div>
 
-            <div
-              className="flex flex-col md:flex-row items-center justify-center
-            gap-3 md:gap-6 shrink-0"
+          <div>
+            <CrosswordClues
+              entries={puzzle.entries}
+              setSelectedCell={setSelectedCell}
+              setActiveDirection={setActiveDirection}
+            />
+          </div>
+
+          <div
+            className="flex flex-col items-center justify-center
+            gap-3 shrink-0 md:flex-row md:gap-6"
+          >
+            <button
+              onClick={handlePrevious}
+              disabled={puzzleNumber === 1}
+              className={`px-5 py-2 rounded-lg transition ${
+                puzzleNumber === 1
+                  ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                  : "bg-cyan-600 hover:bg-cyan-500 text-white"
+              }`}
             >
-              <button
-                onClick={handlePrevious}
-                disabled={puzzleNumber === 1}
-                className={`px-5 py-2 rounded-lg transition ${
-                  puzzleNumber === 1
-                    ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                    : "bg-cyan-600 hover:bg-cyan-500 text-white"
-                }`}
-              >
-                Previous
-              </button>
+              Previous
+            </button>
 
-              <button
-                onClick={handleHint}
-                disabled={hintsUsed >= 4}
-                className={`px-4 py-2 text-sm font-semibold rounded-lg transition ${
-                  hintsUsed >= 4
-                    ? "bg-gray-700 text-gray-500 cursor-not-allowed"
-                    : "bg-cyan-600 hover:bg-cyan-500 text-white"
-                }`}
-              >
-                Hint
-              </button>
-              <span className="text-yellow-400 text-sm">
-                {4 - hintsUsed} hints remaining
-              </span>
+            <button
+              onClick={handleHint}
+              disabled={hintsUsed >= 4}
+              className={`px-4 py-2 text-sm font-semibold rounded-lg transition ${
+                hintsUsed >= 4
+                  ? "bg-gray-700 text-gray-500 cursor-not-allowed"
+                  : "bg-cyan-600 hover:bg-cyan-500 text-white"
+              }`}
+            >
+              Hint
+            </button>
+            <span className="text-yellow-400 text-sm">
+              {4 - hintsUsed} hints remaining
+            </span>
 
-              <button
-                onClick={handleNext}
-                disabled={
-                  !isPuzzleSolved && !completedPuzzles.includes(puzzleNumber)
-                }
-                className={`px-5 py-2 rounded-lg font-semibold transition-colors ${
-                  isPuzzleSolved || completedPuzzles.includes(puzzleNumber)
-                    ? "bg-cyan-600 hover:bg-cyan-500 text-white"
-                    : "bg-gray-800 text-gray-500 cursor-not-allowed"
-                }`}
-              >
-                Next
-              </button>
-            </div>
+            <button
+              onClick={handleNext}
+              disabled={
+                !isPuzzleSolved && !completedPuzzles.includes(puzzleNumber)
+              }
+              className={`px-5 py-2 rounded-lg font-semibold transition-colors ${
+                isPuzzleSolved || completedPuzzles.includes(puzzleNumber)
+                  ? "bg-cyan-600 hover:bg-cyan-500 text-white"
+                  : "bg-gray-800 text-gray-500 cursor-not-allowed"
+              }`}
+            >
+              Next
+            </button>
           </div>
         </div>
       </div>
