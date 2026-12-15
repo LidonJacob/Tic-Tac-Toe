@@ -63,8 +63,9 @@ const Home = () => {
             </h3>
             <p className="text-gray-400 leading-relaxed">
               {" "}
-              Enjoy classic Tic-Tac-Toe, Ultimate Tic-Tac-Toe, Crossword Puzzles
-              and many more
+              Enjoy classic Tic-Tac-Toe, Ultimate Tic-Tac-Toe, and a 100-puzzle
+              crossword journey,and many more games There is always something
+              new to play
             </p>
           </div>
           {/* 2nd card */}
@@ -95,7 +96,8 @@ const Home = () => {
             <h3 className="text-xl font-bold text-white mb-3"> Game History</h3>
             <p className="text-gray-400 leading-relaxed">
               {" "}
-              Access Your game history and keep track of your completed games
+              View your completed games, revisit past results, and keep track of
+              your gaming journey.
             </p>
           </div>
         </div>
