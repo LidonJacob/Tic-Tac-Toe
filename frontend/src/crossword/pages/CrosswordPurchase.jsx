@@ -63,6 +63,16 @@ const CrosswordPurchase = () => {
     handleVerifyPayment();
   }, [handleVerifyPayment, reference]);
 
+  useEffect(() => {
+    const resetLoading = () => setIsLoading(false);
+
+    window.addEventListener("pageshow", resetLoading);
+
+    return () => {
+      window.removeEventListener("pageshow", resetLoading);
+    };
+  }, []);
+
   const handleRetryVerification = () => {
     verificationStarted.current = true;
     setIsVerifying(true);

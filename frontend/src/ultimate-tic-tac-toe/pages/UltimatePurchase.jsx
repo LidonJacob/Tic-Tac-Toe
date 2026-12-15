@@ -82,6 +82,16 @@ const UltimatePurchase = () => {
     handleVerifyPayment();
   }, [handleVerifyPayment, reference]);
 
+  useEffect(() => {
+    const resetLoading = () => setIsLoading(false);
+
+    window.addEventListener("pageshow", resetLoading);
+
+    return () => {
+      window.removeEventListener("pageshow", resetLoading);
+    };
+  }, []);
+
   if (isVerifying) {
     return <LoadingScreen message="Verifying Your payment..." />;
   }
@@ -194,9 +204,14 @@ bg-gray-900 p-4 sm:p-5 shadow-xl shadow-cyan-500/5"
   hover:shadow-lg hover:shadow-cyan-500/20
   transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {isLoading
-                ? "Redirecting to Paystack..."
-                : "Unlock Premium - KES 100"}
+              {isLoading ? (
+                <span className="flex items-center justify-center gap-2">
+                  <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  Redirecting to Paystack...
+                </span>
+              ) : (
+                "Unlock Premium - KES 100"
+              )}
             </button>
           )}
         </div>
