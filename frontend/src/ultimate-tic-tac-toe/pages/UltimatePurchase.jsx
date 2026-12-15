@@ -4,6 +4,7 @@ import { toast } from "react-toastify";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/useAuth";
 import LoadingScreen from "../../components/LoadingScreen";
+import SEO from "../../components/SEO";
 
 const UltimatePurchase = () => {
   const navigate = useNavigate();
@@ -93,7 +94,17 @@ const UltimatePurchase = () => {
   }, []);
 
   if (isVerifying) {
-    return <LoadingScreen message="Verifying Your payment..." />;
+    return (
+      <>
+        <SEO
+          title="Ultimate Tic-Tac-Toe Purchase | HavenPlay"
+          description="Unlock permanent premium access to Ultimate Tic-Tac-Toe
+          on HavenPlay"
+          noindex={true}
+        />
+        <LoadingScreen message="Verifying Your payment..." />;
+      </>
+    );
   }
 
   return (
@@ -101,6 +112,12 @@ const UltimatePurchase = () => {
       className="relative h-[calc(100dvh-60px)] w-full bg-gray-950
 text-white flex flex-col items-center justify-start px-4 py-3 overflow-hidden"
     >
+      <SEO
+        title="Ultimate Tic-Tac-Toe Purchase | HavenPlay"
+        description="Unlock permanent premium access to Ultimate Tic-Tac-Toe
+          on HavenPlay"
+        noindex={true}
+      />
       {!isPurchaseSuccessfull && (
         <div className="max-w-2xl text-center space-y-2 mb-3">
           <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">

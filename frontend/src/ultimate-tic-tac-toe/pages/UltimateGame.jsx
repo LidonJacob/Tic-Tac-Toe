@@ -2,6 +2,7 @@ import useUltimateGameLogic from "../hooks/useUltimateGameLogic";
 import UltimateGameBoard from "../components/UltimateGameBoard";
 import UltimateGameStatus from "../components/UltimateGameStatus";
 import UltimateGameControls from "../components/UltimateGameControls";
+import SEO from "../../components/SEO";
 
 const UltimateGame = () => {
   const {
@@ -20,6 +21,12 @@ const UltimateGame = () => {
       className="min-h-[calc(100dvh-60px)] w-full bg-gray-950 text-white flex flex-col
   items-center justify-center gap-3 px-4 py-3"
     >
+      <SEO
+        title="Play Ultimate Tic-Tac-Toe | HavenPlay"
+        description="Play Ultimate Tic-Tac-Toe on HavenPlay.
+          Challenge yourself with nine interconnected mini boards and master the strategy."
+        noindex={true}
+      />
       <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400 text-center">
         Ultimate Tic-Tac-Toe
       </h1>

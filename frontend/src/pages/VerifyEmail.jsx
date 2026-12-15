@@ -3,6 +3,7 @@ import api from "../services/api";
 import { toast } from "react-toastify";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/authContext";
+import SEO from "../components/SEO";
 
 const VerifyEmail = () => {
   const { setUser } = useContext(AuthContext);
@@ -76,6 +77,11 @@ const VerifyEmail = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-950 px-4">
+      <SEO
+        title="Verify Email | HavenPlay"
+        description="Verify your email address to activate your HavenPlay account"
+        noindex={true}
+      />
       <form
         onSubmit={handleVerifyEmail}
         className="w-full max-w-md bg-gray-900 p-8 rounded-xl shadow-lg border border-gray-800"

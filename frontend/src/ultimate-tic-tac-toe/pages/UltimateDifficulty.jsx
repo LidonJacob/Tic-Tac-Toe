@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Sprout, Brain, Trophy, ArrowRight } from "lucide-react";
+import SEO from "../../components/SEO";
 
 const UltimateDifficulty = () => {
   const navigate = useNavigate();
@@ -27,6 +28,12 @@ const UltimateDifficulty = () => {
 
   return (
     <div className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white flex flex-col items-center px-4 py-12">
+      <SEO
+        title="Ultimate Tic-Tac-Toe Difficulty | HavenPlay"
+        description="Choose your challenge in ultimate Tic-Tac-Toe. Test your skills
+          against easy, medium, or hard AI opponents"
+        noindex={true}
+      />
       <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
         Choose Difficulty
       </h1>

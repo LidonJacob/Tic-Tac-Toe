@@ -5,6 +5,7 @@ import UltimateGameBoard from "../components/UltimateGameBoard";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 import LoadingScreen from "../../components/LoadingScreen";
+import SEO from "../../components/SEO";
 
 const UltimateOnlineMultiPlayer = () => {
   const { user, loading } = useAuth();
@@ -286,13 +287,29 @@ const UltimateOnlineMultiPlayer = () => {
   };
 
   if (loading) {
-    return <LoadingScreen message="Connecting to your account..." />;
+    return (
+      <>
+        <SEO
+          title="Ultimate Online Multiplayer | HavenPlay"
+          description="Challenge players online in real-time
+          Ultimate Tic-Tac-Toe multiplayer matches on HavenPlay."
+          noindex={true}
+        />
+        <LoadingScreen message="Connecting to your account..." />;
+      </>
+    );
   }
   return (
     <div
       className="min-h-[calc(100dvh-60px)] bg-gray-950 flex flex-col items-center
     justify-center gap-5 px-4 py-6 text-white"
     >
+      <SEO
+        title="Ultimate Online Multiplayer | HavenPlay"
+        description="Challenge players online in real-time
+          Ultimate Tic-Tac-Toe multiplayer matches on HavenPlay."
+        noindex={true}
+      />
       {!isSearching && !match && (
         <div className="text-center space-y-2">
           <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">

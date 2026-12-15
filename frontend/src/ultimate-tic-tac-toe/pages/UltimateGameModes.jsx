@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Users, Bot, Globe, ArrowRight, ArrowLeft } from "lucide-react";
+import SEO from "../../components/SEO";
 
 const UltimateGameModes = () => {
   const navigate = useNavigate();
@@ -8,6 +9,12 @@ const UltimateGameModes = () => {
       className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white flex flex-col
     items-center px-4 py-12"
     >
+      <SEO
+        title="Ultimate Tic-Tac-Toe Game Modes | HavenPlay"
+        description="Choose how to play Ultimate Tic-Tac-Toe on HavenPlay: local multiplayer, AI challenges,
+          or online multiplayer"
+        noindex={true}
+      />
       <button
         onClick={() => navigate("/ultimate-game-home")}
         className="self-start sm:hidden flex items-center gap-2 rounded-lg border

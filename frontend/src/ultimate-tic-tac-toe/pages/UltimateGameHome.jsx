@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
+import SEO from "../../components/SEO";
 
 const UltimateGameHome = () => {
   const navigate = useNavigate();
@@ -35,6 +36,12 @@ const UltimateGameHome = () => {
       className="min-h-[calc(100dvh-60px)] w-full bg-gray-950 text-white flex flex-col 
     items-center justify-center px-4 py-10"
     >
+      <SEO
+        title="Ultimate Tic-Tac-Toe | HavenPlay"
+        description="Explore Ultimate Tic-Tac-Toe on HavenPlay. Master
+          nine mini boards, challenge opponents, and test your strategy."
+        noindex={true}
+      />
       <button
         onClick={() => navigate("/play")}
         className="self-start sm:hidden flex items-center gap-2 rounded-lg border
