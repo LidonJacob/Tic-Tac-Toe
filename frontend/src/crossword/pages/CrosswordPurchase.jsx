@@ -113,12 +113,6 @@ const CrosswordPurchase = () => {
             </div>
           )}
 
-          {isVerifying && (
-            <p className="text-sm text-cyan-400">
-              Verifying your payment. Please wait...
-            </p>
-          )}
-
           {isPurchaseSuccessful && (
             <button
               onClick={() => navigate("/crossword")}

@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
+import { useContext, useState, useEffect } from "react";
 import api from "../services/api";
 import { toast } from "react-toastify";
 import { useLocation, useNavigate } from "react-router-dom";
+import { AuthContext } from "../context/authContext";
 
 const VerifyEmail = () => {
+  const { setUser } = useContext(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
   const registeredEmail = location.state?.email || "";
@@ -35,7 +37,8 @@ const VerifyEmail = () => {
         code,
       });
       toast.success(response.data.message);
-      navigate("/account");
+      setUser(response.data.user);
+      navigate("/play");
     } catch (error) {
       if (error.response?.status === 400) {
         setAttempts((prev) => prev + 1);

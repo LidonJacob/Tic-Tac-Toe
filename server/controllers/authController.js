@@ -543,7 +543,7 @@ export const verifyEmail = async (req, res) => {
       });
     }
 
-    await User.create({
+    const user = await User.create({
       username: pendingRegistration.username,
       email: pendingRegistration.email,
       password: pendingRegistration.password,
@@ -551,13 +551,27 @@ export const verifyEmail = async (req, res) => {
       emailVerified: true,
     });
 
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
+      expiresIn: "1d",
+    });
+
+    const { maxAge, ...sessionCookieOptions } = cookieOptions;
+    res.cookie("token", token, sessionCookieOptions);
+
     await PendingRegistration.deleteOne({
       _id: pendingRegistration._id,
     });
 
-    return res
-      .status(200)
-      .json({ message: "Email verified successfully you can now login" });
+    return res.status(200).json({
+      message: "Email verified successfully",
+      user: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+        avatar: user.avatar,
+        hasUltimateAccess: user.hasUltimateAccess,
+      },
+    });
   } catch (error) {
     console.error("Error verifying email:", error.message);
     return res
