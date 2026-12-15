@@ -14,7 +14,16 @@ const CrosswordHome = () => {
   }
 
   return (
-    <main className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white px-4 py-4 sm:py-6">
+    <main className="relative min-h-[calc(100dvh-60px)] bg-gray-950 text-white px-4 py-4 sm:py-6">
+      <button
+        onClick={() => navigate("/play")}
+        className="absolute left-4 top-4 px-4 py-2 rounded-lg
+  bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold
+  shadow-md shadow-cyan-500/20 border border-cyan-400/40
+  transition-all duration-200 hover:shadow-cyan-500/40"
+      >
+        ← Back
+      </button>
       <section className="max-w-6xl mx-auto">
         <h1 className="text-2xl sm:text-3xl font-bold text-cyan-400 text-center">
           Crossword

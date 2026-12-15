@@ -98,9 +98,18 @@ const UltimatePurchase = () => {
 
   return (
     <div
-      className="h-[calc(100dvh-60px)] w-full bg-gray-950
+      className="relative h-[calc(100dvh-60px)] w-full bg-gray-950
 text-white flex flex-col items-center justify-start px-4 py-3 overflow-hidden"
     >
+      <button
+        onClick={() => navigate("/play")}
+        className="absolute left-4 top-4 px-4 py-2 rounded-lg
+  bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold
+  shadow-md shadow-cyan-500/20 border border-cyan-400/40
+  transition-all duration-200 hover:shadow-cyan-500/40"
+      >
+        ← Back
+      </button>
       {!isPurchaseSuccessfull && (
         <div className="max-w-2xl text-center space-y-2 mb-3">
           <h1 className="text-3xl sm:text-4xl font-bold text-cyan-400">
