@@ -12,6 +12,7 @@ const VerifyEmail = () => {
   const [attempts, setAttempts] = useState(0);
   const [resendCooldown, setResendCooldown] = useState(60);
   const [isResending, setIsResending] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(false);
 
   useEffect(() => {
     if (resendCooldown <= 0) return;
@@ -25,6 +26,8 @@ const VerifyEmail = () => {
 
   const handleVerifyEmail = async (e) => {
     e.preventDefault();
+
+    setIsVerifying(true);
 
     try {
       const response = await api.post("/auth/verify-email", {
@@ -40,6 +43,8 @@ const VerifyEmail = () => {
         setAttempts(5);
       }
       toast.error(error.response?.data?.message || "Failed to verify email");
+    } finally {
+      setIsVerifying(false);
     }
   };
 
@@ -112,12 +117,22 @@ const VerifyEmail = () => {
           )}
         </div>
         <button
-          disabled={code.length !== 6 || attempts >= 5}
+          disabled={code.length !== 6 || attempts >= 5 || isVerifying}
           type="submit"
           className="w-full bg-cyan-500 hover:bg-cyan-600 text-gray-950 font-semibold py-2.5 rounded-lg transition-colors
           disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          Verify Email
+          {isVerifying ? (
+            <span className="flex items-center justify-center gap-2">
+              <span
+                className="w-5 h-5 border-2 border-gray-950/30
+              border-t-gray-950 rounded-full animate-spin"
+              />{" "}
+              Verifying...
+            </span>
+          ) : (
+            "Verify Email"
+          )}
         </button>
         <button
           type="button"
