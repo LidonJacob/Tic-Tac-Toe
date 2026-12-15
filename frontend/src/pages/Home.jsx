@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Gamepad2, Brain, History } from "lucide-react";
+import SEO from "../components/SEO";
 const Home = () => {
   const navigate = useNavigate();
   return (
@@ -7,6 +8,11 @@ const Home = () => {
       className="min-h-[calc(100vh-65px)] bg-gray-950 flex flex-col items-center justify-center
     px-6 py-8 text-center"
     >
+      <SEO
+        title="HavenPlay | Online Games &  Puzzles"
+        description="Explore HavenPlay, a growing online gaming platform featuring fun games, challenging puzzles,
+      AI opponents, and multiplayer experiences."
+      />
       <section className="max-w-6xl w-full mx-auto relative">
         <div
           className="absolute z-0 top-[95%] left-1/2 -translate-x-1/2 -translate-y-1/2 grid 
