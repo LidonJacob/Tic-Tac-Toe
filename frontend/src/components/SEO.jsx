@@ -6,13 +6,13 @@ const SEO = ({ title, description, noindex = false, canonical }) => {
 
     let canonicalTag = document.querySelector(`link[rel="canonical"]`);
 
-    if (!canonicalTag) {
-      canonicalTag = document.createElement("link");
-      canonicalTag.setAttribute("rel", "canonical");
-      document.head.appendChild(canonicalTag);
-    }
-
     if (canonical) {
+      if (!canonicalTag) {
+        canonicalTag = document.createElement("link");
+        canonicalTag.setAttribute("rel", "canonical");
+        document.head.appendChild(canonicalTag);
+      }
+
       canonicalTag.setAttribute("href", canonical);
     } else if (canonicalTag) {
       canonicalTag.remove();
