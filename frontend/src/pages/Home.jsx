@@ -10,6 +10,7 @@ const Home = () => {
     >
       <SEO
         title="HavenPlay | Online Games &  Puzzles"
+        canonical="https://tic-tac-toe-fawn-xi-42.vercel.app/"
         description="Explore HavenPlay, a growing online gaming platform featuring fun games, challenging puzzles,
       AI opponents, and multiplayer experiences."
       />

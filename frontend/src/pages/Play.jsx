@@ -45,6 +45,7 @@ const Play = () => {
     <main className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white px-4 py-12 sm:px-6">
       <SEO
         title="Explore Games | HavenPlay"
+        canonical="https://tic-tac-toe-fawn-xi-42.vercel.app/play"
         description="Discover classic Tic-Tac-Toe, Ultimate Tic-Tac-Toe, crossword puzzles,
       and more exciting games on HavenPlay."
       />

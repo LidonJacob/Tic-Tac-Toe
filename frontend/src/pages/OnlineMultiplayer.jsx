@@ -205,6 +205,7 @@ const OnlineMultiplayer = () => {
     <div className="min-h-[calc(100dvh-60px)] bg-gray-950 flex flex-col items-center justify-center gap-6 px-4 py-8 text-white">
       <SEO
         title="Online Multiplayer | HavenPlay"
+        canonical="https://tic-tac-toe-fawn-xi-42.vercel.app/online"
         description="Challenge players online in real-time
     Tic-Tac-Toe multiplayer matches on HavenPlay."
       />

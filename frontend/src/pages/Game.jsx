@@ -169,6 +169,7 @@ const Game = () => {
       <>
         <SEO
           title="Play Tic-Tac-Toe Online | HavenPlay"
+          canonical="https://tic-tac-toe-fawn-xi-42.vercel.app/game"
           description="Play Tic-Tac-Toe online on HavenPlay. Challenge the AI or enjoy
   a classic game with friends."
         />

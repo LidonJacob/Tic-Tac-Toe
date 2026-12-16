@@ -1,8 +1,23 @@
 import { useEffect } from "react";
 
-const SEO = ({ title, description, noindex = false }) => {
+const SEO = ({ title, description, noindex = false, canonical }) => {
   useEffect(() => {
     document.title = title;
+
+    let canonicalTag = document.querySelector(`link[rel="canonical"]`);
+
+    if (!canonicalTag) {
+      canonicalTag = document.createElement("link");
+      canonicalTag.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalTag);
+    }
+
+    if (canonical) {
+      canonicalTag.setAttribute("href", canonical);
+    } else if (canonicalTag) {
+      canonicalTag.remove();
+    }
+
     const descriptionTag = document.querySelector(`meta[name="description"]`);
 
     if (descriptionTag) {
@@ -21,7 +36,7 @@ const SEO = ({ title, description, noindex = false }) => {
       "content",
       noindex ? "noindex, nofollow" : "index, follow",
     );
-  }, [title, description, noindex]);
+  }, [title, description, noindex, canonical]);
 
   return null;
 };
