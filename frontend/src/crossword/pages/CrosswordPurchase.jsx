@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import LoadingScreen from "../../components/LoadingScreen";
+import SEO from "../../components/SEO";
 
 import {
   initializeCrosswordPayment,
@@ -80,11 +81,27 @@ const CrosswordPurchase = () => {
   };
 
   if (isVerifying) {
-    return <LoadingScreen message="Verifying Your payment" />;
+    return (
+      <>
+        <SEO
+          title="Crossword Premium Purchase | HavenPlay"
+          description="Unlock all 100 crossword puzzles on HavenPlay with one-time
+          premium purchase"
+          noindex={true}
+        />
+        <LoadingScreen message="Verifying Your payment" />;
+      </>
+    );
   }
 
   return (
     <div className="relative min-h-[calc(100dvh-60px)] w-full bg-gray-950 text-white flex flex-col items-center justify-center px-4 py-6">
+      <SEO
+        title="Crossword Premium Purchase | HavenPlay"
+        description="Unlock all 100 crossword puzzles on HavenPlay with one-time
+          premium purchase"
+        noindex={true}
+      />
       <button
         onClick={() => navigate("/crossword/play?puzzleNumber=20")}
         className="absolute left-4 top-4 px-4 py-2 rounded-lg

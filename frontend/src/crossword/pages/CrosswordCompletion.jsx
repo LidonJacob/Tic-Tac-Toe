@@ -1,10 +1,17 @@
 import { useNavigate } from "react-router-dom";
 import { Trophy, ArrowLeft } from "lucide-react";
+import SEO from "../../components/SEO";
 
 const CrosswordCompletion = () => {
   const navigate = useNavigate();
   return (
     <main className="min-h-[calc(100dvh-60px)] bg-gray-950 text-white px-4 py-6 flex items-center justify-center">
+      <SEO
+        title="Crossword Completed | HavenPlay"
+        description="Congratulations on completing all 100 crossword puzzles on
+          HavenPlay!"
+        noindex={true}
+      />
       <section className="w-full max-w-xl mx-auto bg-gray-900 border border-gray-800 rounded-2xl p-6 sm:p-8 text-center">
         <h1
           className="text-2xl sm:text-3xl font-bold text-cyan-400

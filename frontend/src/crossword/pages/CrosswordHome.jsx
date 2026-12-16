@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import LoadingScreen from "../../components/LoadingScreen";
 import useCrosswordProgress from "../hooks/useCrosswordProgress";
 import { BookOpen, Crown, Brain } from "lucide-react";
+import SEO from "../../components/SEO";
 
 const CrosswordHome = () => {
   const navigate = useNavigate();
@@ -10,11 +11,27 @@ const CrosswordHome = () => {
     useCrosswordProgress();
 
   if (loading) {
-    return <LoadingScreen message="Loading Your crossword Progress..." />;
+    return (
+      <>
+        <SEO
+          title="Crossword Puzzles | HavenPlay"
+          description="Challenge your mind with 100 crossword puzzles across different topics and difficulty
+      levels on HavenPlay."
+          noindex={true}
+        />
+        <LoadingScreen message="Loading Your crossword Progress..." />;
+      </>
+    );
   }
 
   return (
     <main className="relative min-h-[calc(100dvh-60px)] bg-gray-950 text-white px-4 py-4 sm:py-6">
+      <SEO
+        title="Crossword Puzzles | HavenPlay"
+        description="Challenge your mind with 100 crossword puzzles across different topics and difficulty
+      levels on HavenPlay."
+        noindex={true}
+      />
       <button
         onClick={() => navigate("/play")}
         className="absolute left-4 top-4 px-4 py-2 rounded-lg

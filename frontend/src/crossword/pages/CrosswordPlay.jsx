@@ -12,6 +12,7 @@ import {
   getCrosswordHint,
   submitCrosswordPuzzle,
 } from "../services/crosswordService";
+import SEO from "../../components/SEO";
 
 const CrosswordPlay = () => {
   const [searchParams] = useSearchParams();
@@ -26,9 +27,31 @@ const CrosswordPlay = () => {
     (!hasPremiumAccess && currentPuzzle > 20 ? 20 : currentPuzzle);
 
   if (loading) {
-    return <LoadingScreen message="Loading Your crossword Journey..." />;
+    return (
+      <>
+        <SEO
+          title="Play Crossword Puzzles | HavenPlay"
+          description="Play engaging crossword puzzles on HavenPlay.Test your vocabulary, solve clues, and
+          progress through 100 challenges"
+          noindex={true}
+        />
+        <LoadingScreen message="Loading Your crossword Journey..." />;
+      </>
+    );
   }
-  if (error) return <p>{error}</p>;
+  if (error) {
+    return (
+      <>
+        <SEO
+          title="Play Crossword Puzzles | HavenPlay"
+          description="Play engaging crossword puzzles on HavenPlay.Test your vocabulary, solve clues, and
+          progress through 100 challenges"
+          noindex={true}
+        />
+        <p>{error}</p>;
+      </>
+    );
+  }
 
   return (
     <CrosswordPlaySession
@@ -233,7 +256,17 @@ const CrosswordPlaySession = ({
   });
 
   if (puzzleLoading) {
-    return <LoadingScreen message="Preparing Your puzzle..." />;
+    return (
+      <>
+        <SEO
+          title="Play Crossword Puzzles | HavenPlay"
+          description="Play engaging crossword puzzles on HavenPlay.Test your vocabulary, solve clues, and
+          progress through 100 challenges"
+          noindex={true}
+        />
+        <LoadingScreen message="Preparing Your puzzle..." />;
+      </>
+    );
   }
 
   if (puzzleError) {
@@ -241,7 +274,17 @@ const CrosswordPlaySession = ({
       return null;
     }
 
-    return <div className="text-red-400 text-center">{puzzleError}</div>;
+    return (
+      <>
+        <SEO
+          title="Play Crossword Puzzles | HavenPlay"
+          description="Play engaging crossword puzzles on HavenPlay.Test your vocabulary, solve clues, and
+          progress through 100 challenges"
+          noindex={true}
+        />
+        <div className="text-red-400 text-center">{puzzleError}</div>;
+      </>
+    );
   }
 
   return (
@@ -250,6 +293,12 @@ const CrosswordPlaySession = ({
       flex flex-col items-center justify-start gap-3 px-3 py-3
       md:h-[calc(100dvh-60px)] md:overflow-hidden md:justify-center md:px-4"
     >
+      <SEO
+        title="Play Crossword Puzzles | HavenPlay"
+        description="Play engaging crossword puzzles on HavenPlay.Test your vocabulary, solve clues, and
+          progress through 100 challenges"
+        noindex={true}
+      />
       <div
         className="w-full max-w-6xl flex flex-col items-center gap-3
       flex-1 min-h-0"
