@@ -7,7 +7,7 @@ const friendshipSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
-    receipient: {
+    recipient: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
@@ -28,11 +28,11 @@ const friendshipSchema = new mongoose.Schema(
 friendshipSchema.index({ pairKey: 1 }, { unique: true });
 
 friendshipSchema.pre("validate", function () {
-  if (!this.requester || !this.receipient) return;
+  if (!this.requester || !this.recipient) return;
 
   const userIds = [
     this.requester.toString(),
-    this.receipient.toString(),
+    this.recipient.toString(),
   ].sort();
 
   if (userIds[0] === userIds[1]) {
@@ -42,6 +42,6 @@ friendshipSchema.pre("validate", function () {
   this.pairKey = userIds.join(":");
 });
 
-const Friendship = mongoose.mmodel("Friendhip", friendshipSchema);
+const Friendship = mongoose.model("Friendship", friendshipSchema);
 
 export default Friendship;
