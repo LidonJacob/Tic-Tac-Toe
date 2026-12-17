@@ -37,7 +37,7 @@ export const getFriendHeadToHeadStats = async (req, res, next) => {
 
   const getResult = (game) => {
     const currentPlayer = game.players.find(
-      (player) => player.user?._id.toString() === req.user._id.toString(),
+      (player) => player.user?._id?.toString() === req.user._id.toString(),
     );
 
     if (!currentPlayer) return null;
