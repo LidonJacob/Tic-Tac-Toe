@@ -60,8 +60,61 @@ export const sendFriendRequest = async (req, res, next) => {
     recipient: recipient._id,
   });
 
-  res.status(201).json({
+  return res.status(201).json({
     message: "Friend request sent successfully",
     friendship,
+  });
+};
+
+export const acceptFriendRequest = async (req, res, next) => {
+  const { friendshipId } = req.params;
+
+  const friendship = await Friendship.findOne({
+    _id: friendshipId,
+    recipient: req.user._id,
+    status: "pending",
+  });
+
+  if (!friendship) {
+    return next(
+      new AppError("Friend request not found or already processed", 404),
+    );
+  }
+
+  friendship.status = "accepted";
+  await friendship.save();
+
+  return res.status(200).json({
+    message: "Friendship request accepted successfully",
+    friendship,
+  });
+};
+
+export const getFriendRequests = async (req, res, next) => {
+  const requests = await Friendship.find({
+    recipient: req.user._id,
+    status: "pending",
+  }).populate("requester", "username");
+
+  return res.status(200).json({ requests });
+};
+
+export const getFriends = async (req, res, next) => {
+  const friendships = await Friendship.find({
+    $or: [{ requester: req.user._id }, { recipient: req.user._id }],
+    status: "accepted",
+  }).populate("requester recipient", "username avatar");
+
+  const friends = friendships.map((friendship) => {
+    const friend =
+      friendship.requester._id.toString() === req.user._id.toString()
+        ? friendship.recipient
+        : friendship.requester;
+
+    return {
+      friendshipId: friendship._id,
+      _id: friend._id,
+      username: friend.username,
+    };
   });
 };
