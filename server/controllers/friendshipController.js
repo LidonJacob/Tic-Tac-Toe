@@ -11,7 +11,7 @@ export const searchUsers = async (req, res, next) => {
 
   const users = await User.find({
     username: {
-      $regex: username.trim(),
+      $regex: RegExp.escape(username.trim()),
       $options: "i",
     },
     _id: { $ne: req.user._id },
@@ -105,19 +105,21 @@ export const getFriends = async (req, res, next) => {
     status: "accepted",
   }).populate("requester recipient", "username avatar");
 
-  const friends = friendships.map((friendship) => {
-    const friend =
-      friendship.requester._id.toString() === req.user._id.toString()
-        ? friendship.recipient
-        : friendship.requester;
+  const friends = friendships
+    .filter((friendship) => friendship.requester && friendship.recipient)
+    .map((friendship) => {
+      const friend =
+        friendship.requester._id.toString() === req.user._id.toString()
+          ? friendship.recipient
+          : friendship.requester;
 
-    return {
-      friendshipId: friendship._id,
-      _id: friend._id,
-      username: friend.username,
-      avatar: friend.avatar,
-    };
-  });
+      return {
+        friendshipId: friendship._id,
+        _id: friend._id,
+        username: friend.username,
+        avatar: friend.avatar,
+      };
+    });
 
   return res.status(200).json({ friends });
 };
@@ -191,6 +193,6 @@ export const cancelFriendRequest = async (req, res, next) => {
   await friendship.deleteOne();
 
   return res.status(200).json({
-    message:"Friend request cancelled successfully"
-  })
+    message: "Friend request cancelled successfully",
+  });
 };
