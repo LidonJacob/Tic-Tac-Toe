@@ -5,6 +5,7 @@ import UltimateGameHistory from "../models/ultimateTicTacToe/ultimateGameHistory
 import UltimatePurchase from "../models/ultimateTicTacToe/UltimatePurchase.js";
 import CrosswordProgress from "../models/crossword/CrosswordProgress.js";
 import CrosswordPurchase from "../models/crossword/CrosswordPurchase.js";
+import PendingRegistration from "../models/pendingRegistration.js";
 import { generateVerificationCode } from "../utils/tokenUtils.js";
 import { sendEmail } from "../utils/sendEmail.js";
 import { createHmac, timingSafeEqual } from "crypto";
@@ -78,7 +79,11 @@ export const updateUserProfile = async (req, res) => {
         _id: { $ne: user._id },
       }).collation({ locale: "en", strength: 2 });
 
-      if (existingUsername) {
+      const pendingUsername = await PendingRegistration.findOne({
+        username: user.username,
+      }).collation({ locale: "en", strength: 2 });
+
+      if (existingUsername || pendingUsername) {
         return res.status(409).json({
           message: "username already exists",
         });
