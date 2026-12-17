@@ -46,7 +46,7 @@ export const registerUser = async (req, res) => {
       [
         User.findOne({
           $or: [{ username: normalizedUsername }, { email: normalizedEmail }],
-        }),
+        }).collation({ locale: "eng", strength: 2 }),
         PendingRegistration.findOne({ email: normalizedEmail }).collation({
           locale: "en",
           strength: 2,
@@ -420,7 +420,7 @@ export const googleAuth = async (req, res) => {
           locale: "en",
           strength: 2,
         })) ||
-        (await pendingRegistration.findOne({ username }).collation({
+        (await PendingRegistration.findOne({ username }).collation({
           locale: "en",
           strength: 2,
         }))
