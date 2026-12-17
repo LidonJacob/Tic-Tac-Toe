@@ -71,7 +71,18 @@ export const updateUserProfile = async (req, res) => {
         });
       }
 
-      user.username = req.body.username.trim();
+      user.username = req.body.username.trim().toLowerCase();
+
+      const existingUsername = await User.findOne({
+        username: user.username,
+        _id: { $ne: user._id },
+      }).collation({ locale: "en", strength: 2 });
+
+      if (existingUsername) {
+        return res.status(409).json({
+          message: "username already exists",
+        });
+      }
     }
     if (req.body.email !== undefined) {
       return res.status(400).json({

@@ -33,7 +33,7 @@ export const registerUser = async (req, res) => {
       return res.status(400).json({ message: "All fields are required" });
     }
 
-    const normalizedUsername = username.trim();
+    const normalizedUsername = username.trim().toLowerCase();
     const normalizedEmail = email.toLowerCase().trim();
 
     if (password.length < 8) {
@@ -47,8 +47,13 @@ export const registerUser = async (req, res) => {
         User.findOne({
           $or: [{ username: normalizedUsername }, { email: normalizedEmail }],
         }),
-        PendingRegistration.findOne({ email: normalizedEmail }),
-        PendingRegistration.findOne({ username: normalizedUsername }),
+        PendingRegistration.findOne({ email: normalizedEmail }).collation({
+          locale: "en",
+          strength: 2,
+        }),
+        PendingRegistration.findOne({ username: normalizedUsername }).collation(
+          { locale: "en", strength: 2 },
+        ),
       ],
     );
 
@@ -410,7 +415,16 @@ export const googleAuth = async (req, res) => {
       let username = baseUsername;
       let counter = 1;
 
-      while (await User.findOne({ username })) {
+      while (
+        (await User.findOne({ username }).collation({
+          locale: "en",
+          strength: 2,
+        })) ||
+        (await pendingRegistration.findOne({ username }).collation({
+          locale: "en",
+          strength: 2,
+        }))
+      ) {
         username = `${baseUsername}${counter}`;
         counter++;
       }
