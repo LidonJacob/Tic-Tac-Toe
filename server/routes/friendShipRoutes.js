@@ -11,7 +11,7 @@ import {
   getSentFriendRequests,
   cancelFriendRequest,
 } from "../controllers/friendshipController.js";
-import {getFriendHeadToHeadStats} from "../controllers/friendshipStatsController.js"
+import { getFriendHeadToHeadStats } from "../controllers/friendshipStatsController.js";
 
 const router = Router();
 
@@ -23,6 +23,7 @@ router.patch("/requests/:friendshipId/accept", protect, acceptFriendRequest);
 router.delete("/requests/:friendshipId/decline", protect, declineFriendRequest);
 router.get("/", protect, getFriends);
 router.delete("/:friendshipId", protect, removeFriend);
+router.get("/:friendId/stats", protect, getFriendHeadToHeadStats);
 router.delete("/requests/:friendshipId/cancel", protect, cancelFriendRequest);
 
 export default router;

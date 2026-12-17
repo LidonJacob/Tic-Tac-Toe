@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
-import Friendship from "./models/Friendship.js";
-import Game from "./models/Game.js";
+import Friendship from "../models/Friendship.js";
+import Game from "../models/Game.js";
 import UltimateGame from "../models/ultimateTicTacToe/UltimateGame.js";
 import AppError from "../error/AppError.js";
 
@@ -48,15 +48,26 @@ export const getFriendHeadToHeadStats = async (req, res, next) => {
   };
 
   const recentMatches = [
-    ...classicGames.map((game) => ({
-      _id: game._id,
-      gameType: "Tic-Tac-Toe",
-      opponent: game.players.find(
-        (player) => player.user?.id.toString() !== req.user._id.toString(),
-      )?.user?.username,
-      result: getResult(game),
-      playedAt: game.createdAt,
-    })),
+    ...classicGames.map(
+      (game) => ({
+        _id: game._id,
+        gameType: "Tic-Tac-Toe",
+        opponent: game.players.find(
+          (player) => player.user?.id?.toString() !== req.user._id.toString(),
+        )?.user?.username,
+        result: getResult(game),
+        playedAt: game.createdAt,
+      }),
+      ...ultimateGames.map((game) => ({
+        _id: game._id,
+        gameType: "Ultimate Tic-Tac-Toe",
+        opponent: game.players.find(
+          (player) => player.user?._id?.toString() !== req.user._id.toString(),
+        )?.user?.username,
+        result: getResult(game),
+        playedAt: game.createdAt,
+      })),
+    ),
   ]
     .filter((match) => match.opponent && match.result)
     .sort((a, b) => new Date(b.playedAt) - new Date(a.playedAt));
@@ -71,7 +82,7 @@ export const getFriendHeadToHeadStats = async (req, res, next) => {
         (match) => match.gameType === "Tic-Tac-Toe",
       ).length,
       ultimateTicTacToe: recentMatches.filter(
-        (match) => match.gameType === "ultimate Tic-Tac-Toe",
+        (match) => match.gameType === "Ultimate Tic-Tac-Toe",
       ).length,
     },
   };
@@ -79,6 +90,6 @@ export const getFriendHeadToHeadStats = async (req, res, next) => {
   res.status(200).json({
     success: true,
     stats,
-    recentMathes: recentMatches.slice(0, 10),
+    recentMatches: recentMatches.slice(0, 10),
   });
 };
