@@ -115,6 +115,82 @@ export const getFriends = async (req, res, next) => {
       friendshipId: friendship._id,
       _id: friend._id,
       username: friend.username,
+      avatar: friend.avatar,
     };
   });
+
+  return res.status(200).json({ friends });
+};
+
+export const declineFriendRequest = async (req, res, next) => {
+  const { friendshipId } = req.params;
+
+  const friendship = await Friendship.findOne({
+    _id: friendshipId,
+    recipient: req.user._id,
+    status: "pending",
+  });
+
+  if (!friendship) {
+    return next(
+      new AppError("Friend request not found or already processed", 404),
+    );
+  }
+
+  await friendship.deleteOne();
+
+  return res.status(200).json({
+    message: "Friend Request declined successfully",
+  });
+};
+
+export const removeFriend = async (req, res, next) => {
+  const { friendshipId } = req.params;
+
+  const friendship = await Friendship.findOne({
+    _id: friendshipId,
+    $or: [{ requester: req.user._id }, { recipient: req.user._id }],
+    status: "accepted",
+  });
+
+  if (!friendship) {
+    return next(new AppError("Friendship not found", 404));
+  }
+
+  await friendship.deleteOne();
+
+  return res.status(200).json({
+    message: "Friend removed successfully",
+  });
+};
+
+export const getSentFriendRequests = async (req, res, next) => {
+  const requests = await Friendship.find({
+    requester: req.user._id,
+    status: "pending",
+  }).populate("recipient", "username avatar");
+
+  return res.status(200).json({ requests });
+};
+
+export const cancelFriendRequest = async (req, res, next) => {
+  const { friendshipId } = req.params;
+
+  const friendship = await Friendship.findOne({
+    _id: friendshipId,
+    requester: req.user._id,
+    status: "pending",
+  });
+
+  if (!friendship) {
+    return next(
+      new AppError("Friend request not found or already processed", 404),
+    );
+  }
+
+  await friendship.deleteOne();
+
+  return res.status(200).json({
+    message:"Friend request cancelled successfully"
+  })
 };
