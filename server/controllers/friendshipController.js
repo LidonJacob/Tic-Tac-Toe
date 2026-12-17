@@ -94,11 +94,11 @@ export const getFriendRequests = async (req, res, next) => {
   const requests = await Friendship.find({
     recipient: req.user._id,
     status: "pending",
-  })
-    .populate("requester", "username")
-    .filter((request) => request.requester);
+  }).populate("requester", "username");
 
-  return res.status(200).json({ requests });
+  const validRequests = requests.filter((request) => request.requester);
+
+  return res.status(200).json({ requests: validRequests });
 };
 
 export const getFriends = async (req, res, next) => {
@@ -172,11 +172,11 @@ export const getSentFriendRequests = async (req, res, next) => {
   const requests = await Friendship.find({
     requester: req.user._id,
     status: "pending",
-  })
-    .populate("recipient", "username avatar")
-    .filter((request) => request.recipient);
+  }).populate("recipient", "username avatar");
 
-  return res.status(200).json({ requests });
+  const validRequests = requests.filter((request) => request.recipient);
+
+  return res.status(200).json({ requests: validRequests });
 };
 
 export const cancelFriendRequest = async (req, res, next) => {
