@@ -48,26 +48,24 @@ export const getFriendHeadToHeadStats = async (req, res, next) => {
   };
 
   const recentMatches = [
-    ...classicGames.map(
-      (game) => ({
-        _id: game._id,
-        gameType: "Tic-Tac-Toe",
-        opponent: game.players.find(
-          (player) => player.user?.id?.toString() !== req.user._id.toString(),
-        )?.user?.username,
-        result: getResult(game),
-        playedAt: game.createdAt,
-      }),
-      ...ultimateGames.map((game) => ({
-        _id: game._id,
-        gameType: "Ultimate Tic-Tac-Toe",
-        opponent: game.players.find(
-          (player) => player.user?._id?.toString() !== req.user._id.toString(),
-        )?.user?.username,
-        result: getResult(game),
-        playedAt: game.createdAt,
-      })),
-    ),
+    ...classicGames.map((game) => ({
+      _id: game._id,
+      gameType: "Tic-Tac-Toe",
+      opponent: game.players.find(
+        (player) => player.user?._id?.toString() !== req.user._id.toString(),
+      )?.user?.username,
+      result: getResult(game),
+      playedAt: game.createdAt,
+    })),
+    ...ultimateGames.map((game) => ({
+      _id: game._id,
+      gameType: "Ultimate Tic-Tac-Toe",
+      opponent: game.players.find(
+        (player) => player.user?._id?.toString() !== req.user._id.toString(),
+      )?.user?.username,
+      result: getResult(game),
+      playedAt: game.createdAt,
+    })),
   ]
     .filter((match) => match.opponent && match.result)
     .sort((a, b) => new Date(b.playedAt) - new Date(a.playedAt));
