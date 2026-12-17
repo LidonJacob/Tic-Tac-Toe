@@ -11,6 +11,7 @@ import {
   getSentFriendRequests,
   cancelFriendRequest,
 } from "../controllers/friendshipController.js";
+import {getFriendHeadToHeadStats} from "../controllers/friendshipStatsController.js"
 
 const router = Router();
 
