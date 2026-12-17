@@ -3,7 +3,7 @@ import User from "../models/User.js";
 import AppError from "../error/AppError.js";
 
 export const searchUsers = async (req, res, next) => {
-  const username = req.query;
+  const {username} = req.query;
 
   if (!username || !username.trim()) {
     return next(new AppError("Please provide a username to search", 400));
