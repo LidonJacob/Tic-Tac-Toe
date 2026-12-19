@@ -53,7 +53,7 @@ const matchroomSchema = new mongoose.Schema(
     ],
     status: {
       type: String,
-      enum: ["waiting", "ready", "in-Progress", "completed", "cancelled"],
+      enum: ["waiting", "ready", "in-progress", "completed", "cancelled"],
       default: "waiting",
     },
     allowSpectators: {
