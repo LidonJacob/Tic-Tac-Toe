@@ -1,4 +1,5 @@
 import Friendship from "../models/Friendship.js";
+import AppError from "../error/AppError.js";
 
 const onlineUsers = new Map();
 
@@ -26,6 +27,18 @@ const notifyFriends = async (io, userId, status) => {
   });
 };
 
+const sendInitialFriendPresence = async (io, socket) => {
+  const userId = socket.user._id.toString();
+  const friendIds = await getFriendIds(userId);
+
+  friendIds.forEach((friendId) => {
+    socket.emit("friend-presence", {
+      userId: friendId,
+      status: onlineUsers.has(friendId) ? "online" : "offline",
+    });
+  });
+};
+
 export const handleUserConnection = async (io, socket) => {
   const userId = socket.user._id.toString();
 
@@ -36,6 +49,8 @@ export const handleUserConnection = async (io, socket) => {
   onlineUsers.set(userId, userSockets);
 
   socket.join(userId);
+
+  await sendInitialFriendPresence(io, socket);
 
   if (wasOffline) {
     await notifyFriends(io, userId, "online");
