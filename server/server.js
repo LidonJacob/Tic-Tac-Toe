@@ -31,6 +31,10 @@ import {
   handleUltimatePlayerDisconnect,
   handleUltimatePlayerLeave,
 } from "./socket/ultimateGameLifecycle.js";
+import {
+  handleUserConnection,
+  handleUserDisconnection,
+} from "./socket/presence.js";
 
 const PORT = process.env.PORT || 5000;
 const httpServer = createServer(app);
@@ -44,6 +48,7 @@ const io = new Server(httpServer, {
 io.use(socketAuth);
 
 io.on("connection", (socket) => {
+  handleUserConnection(socket);
   const requireUltimateAccess = async () => {
     const purchase = await UltimatePurchase.findOne({
       user: socket.user?._id,
@@ -88,6 +93,7 @@ io.on("connection", (socket) => {
   });
 
   socket.on("disconnect", () => {
+    handleUserDisconnection(socket);
     removeWaitingPlayer(socket);
     removeWaitingUltimatePlayer(socket);
     handleUltimatePlayerDisconnect(io, socket);
