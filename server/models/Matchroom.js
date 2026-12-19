@@ -53,7 +53,7 @@ const matchroomSchema = new mongoose.Schema(
     ],
     status: {
       type: String,
-      enum: ["waiting", "ready", "inProgress", "completed", "cancelled"],
+      enum: ["waiting", "ready", "in-Progress", "completed", "cancelled"],
       default: "waiting",
     },
     allowSpectators: {
@@ -71,6 +71,16 @@ const matchroomSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+matchroomSchema.index({
+  visibility: 1,
+  status: 1,
+  createdAt: -1,
+});
+
+matchroomSchema.index({ host: 1, createdAt: -1 });
+
+matchroomSchema.index({ "members.user": 1, status: 1 });
 
 const Matchroom = mongoose.model("Matchroom", matchroomSchema);
 
