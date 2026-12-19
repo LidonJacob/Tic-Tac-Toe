@@ -48,7 +48,7 @@ const io = new Server(httpServer, {
 io.use(socketAuth);
 
 io.on("connection", (socket) => {
-  handleUserConnection(socket);
+  handleUserConnection(io, socket);
   const requireUltimateAccess = async () => {
     const purchase = await UltimatePurchase.findOne({
       user: socket.user?._id,
@@ -93,7 +93,7 @@ io.on("connection", (socket) => {
   });
 
   socket.on("disconnect", () => {
-    handleUserDisconnection(socket);
+    handleUserDisconnection(io ,socket);
     removeWaitingPlayer(socket);
     removeWaitingUltimatePlayer(socket);
     handleUltimatePlayerDisconnect(io, socket);
