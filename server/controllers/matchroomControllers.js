@@ -238,4 +238,51 @@ export const joinMatchroom = async (req, res, next) => {
   });
 };
 
-export const leaveMatchroom = async (req, res, next) => {};
+export const leaveMatchroom = async (req, res, next) => {
+  const { roomId } = req.params;
+
+  if (!mongoose.isValidObjectId(roomId)) {
+    return next(new AppError("Invalid matchroom ID", 400));
+  }
+
+  const matchroom = await Matchroom.findById(roomId);
+
+  if (!matchroom) {
+    return next(new AppError("Matchroom not found", 404));
+  }
+
+  const memberIndex = matchroom.members.findIndex(
+    (member) => member.user.toString() === req.user._id.toString(),
+  );
+
+  if (memberIndex === -1) {
+    return next(new AppError("You are not a member of this matchroom.", 403));
+  }
+
+  matchroom.members.splice(memberIndex, 1);
+
+  const isHost = matchroom.host.toString() === req.user._id.toString();
+
+  if (isHost && matchroom.members.length === 0) {
+    matchroom.status = "cancelled";
+  } else if (isHost) {
+    matchroom.host = matchroom.members[0].user;
+  }
+
+  await matchroom.save();
+
+  if (["waiting", "ready"].includes(matchroom.status)) {
+    matchroom.members.forEach((member) => {
+      if (member.role === "player") {
+        member.isReady = false;
+      }
+    });
+
+    matchroom.status = "waiting";
+  }
+
+  return res.status(200).json({
+    message: "You left the matchroom successfully",
+    matchroom,
+  });
+};
