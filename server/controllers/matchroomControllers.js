@@ -269,8 +269,6 @@ export const leaveMatchroom = async (req, res, next) => {
     matchroom.host = matchroom.members[0].user;
   }
 
-  await matchroom.save();
-
   if (["waiting", "ready"].includes(matchroom.status)) {
     matchroom.members.forEach((member) => {
       if (member.role === "player") {
@@ -280,6 +278,8 @@ export const leaveMatchroom = async (req, res, next) => {
 
     matchroom.status = "waiting";
   }
+
+  await matchroom.save();
 
   return res.status(200).json({
     message: "You left the matchroom successfully",

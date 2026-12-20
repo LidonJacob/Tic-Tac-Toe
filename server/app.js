@@ -9,6 +9,7 @@ import ultimateGameHistoryRoutes from "./routes/ultimateTicTacToe/ultimateGameHi
 import crosswordRoutes from "./routes/crossword/crosswordRoutes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
 import friendshipRoutes from "./routes/friendShipRoutes.js";
+import matchroomRoutes from "./routes/matchroomRoutes.js";
 import { apiLimiter } from "./middleware/rateLimitMiddleware.js";
 import { csrfProtection } from "./middleware/csrfMiddleware.js";
 import errorMiddleware from "./middleware/errorMiddleware.js";
@@ -36,6 +37,7 @@ app.use("/api", healthRoute);
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/friends", friendshipRoutes);
+app.use("/api/matchrooms", matchroomRoutes);
 app.use("/api/games", gameRoutes);
 app.use("/api/ultimate-game-history", ultimateGameHistoryRoutes);
 app.use("/api/payments", paymentRoutes);
