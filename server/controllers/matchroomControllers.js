@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import Matchroom from "../models/Matchroom.js";
 import { randomInt } from "node:crypto";
 import Friendship from "../models/Friendship.js";
+import MatchroomInvitation from "../models/MatchroomInvitation.js";
 import AppError from "../error/AppError.js";
 
 const generateRoomCode = () =>
@@ -84,7 +85,7 @@ export const getMatchroom = async (req, res, next) => {
   }
 
   const matchroom = await Matchroom.findById(roomId).populate(
-    "host members.use",
+    "host members.user",
     "username avatar",
   );
 
@@ -98,6 +99,20 @@ export const getMatchroom = async (req, res, next) => {
 
   if (matchroom.visibility === "private" && !isMember) {
     return next(new AppError("You do not have access to this room.", 403));
+  }
+
+  if (matchroom.visibility === "friends" && !isMember) {
+    const isFriend = await Friendship.exists({
+      status: "accepted",
+      $or: [
+        { requester: matchroom.host._id, recipient: req.user._id },
+        { requester: req.user._id, recipient: matchroom.host._id },
+      ],
+    });
+
+    if (!isFriend) {
+      return next(new AppError("You do not have access to this room.", 403));
+    }
   }
 
   return res.status(200).json({
@@ -139,7 +154,25 @@ export const joinMatchroom = async (req, res, next) => {
   if (existingMember) {
     return res.status(200).json({
       message: "You are already a member of this matchroom",
+      matchroom,
     });
+  }
+
+  if (matchroom.visibility === "private") {
+    const hasInvitation = await MatchroomInvitation.exists({
+      room: matchroom._id,
+      invitee: req.user._id,
+      status: "pending",
+    });
+
+    if (!hasInvitation) {
+      return next(
+        new AppError(
+          "You will need an invitation to join this private room",
+          403,
+        ),
+      );
+    }
   }
 
   if (matchroom.visibility === "friends") {
@@ -187,6 +220,17 @@ export const joinMatchroom = async (req, res, next) => {
   });
 
   await matchroom.save();
+
+  if (matchroom.visibility === "private") {
+    await MatchroomInvitation.findOneAndUpdate(
+      {
+        room: matchroom._id,
+        invitee: req.user._id,
+        status: "pending",
+      },
+      { status: "accepted" },
+    );
+  }
 
   return res.status(200).json({
     message: `joined matchroom successfully as ${memberRole}.`,
