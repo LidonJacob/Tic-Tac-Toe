@@ -201,7 +201,24 @@ export const respondToMatchroomInvitation = async (req, res, next) => {
   }
   matchroom.members.push({
     user: req.user._id,
-    role,
+    role: memberRole,
     isReady: false,
+  });
+
+  matchroom.members.forEach((member) => {
+    if (member.role === "player") {
+      member.isReady = false;
+    }
+  });
+
+  matchroom.status = "waiting";
+  await matchroom.save();
+
+  invitation.status = "accepted";
+  await invitation.save();
+
+  return res.status(200).json({
+    message: `Matchroom invitation accepted successfully as ${memberRole}.`,
+    matchroom,
   });
 };
