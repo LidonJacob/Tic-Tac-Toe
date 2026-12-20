@@ -76,3 +76,7 @@ export const sendMatchroomInvitation = async (req, res, next) => {
     invitation,
   });
 };
+
+export const getMyMatchroomInvitations = async (req, res, next) => {
+    
+}
