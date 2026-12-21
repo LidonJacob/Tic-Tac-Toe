@@ -57,7 +57,7 @@ export const sendMatchroomInvitation = async (req, res, next) => {
 
   if (matchroom.members.length >= matchroom.maxParticipants) {
     return next(
-      new AppError("This matchroom has reached its participant limit", 409),
+      new AppError("This matchroom has reached its participant limit.", 409),
     );
   }
 
@@ -71,11 +71,20 @@ export const sendMatchroomInvitation = async (req, res, next) => {
     return next(new AppError("An invitation is already pending.", 409));
   }
 
-  const invitation = await MatchroomInvitation.create({
-    room: roomId,
-    inviter: req.user._id,
-    invitee: inviteeId,
-  });
+  let invitation;
+
+  try {
+    invitation = await MatchroomInvitation.create({
+      room: roomId,
+      inviter: req.user._id,
+      invitee: inviteeId,
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      return next(new AppError("An invitation is already pending.", 409));
+    }
+    throw error;
+  }
 
   return res.status(201).json({
     message: "Matchroom invitation sent successfully.",
