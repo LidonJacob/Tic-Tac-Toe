@@ -5,17 +5,17 @@ import Friendship from "../models/Friendship.js";
 import AppError from "../error/AppError.js";
 
 export const sendMatchroomInvitation = async (req, res, next) => {
-  const { roomId } = req.params;
+  const { roomCode } = req.params;
   const { inviteeId } = req.body;
 
   if (
-    !mongoose.isValidObjectId(roomId) ||
+  
     !mongoose.isValidObjectId(inviteeId)
   ) {
     return next(new AppError("Invalid room or user ID.", 400));
   }
 
-  const matchroom = await Matchroom.findById(roomId);
+  const matchroom = await Matchroom.findOne({roomCode})
 
   if (!matchroom) {
     return next(new AppError("Matchroom not found.", 404));
@@ -62,7 +62,7 @@ export const sendMatchroomInvitation = async (req, res, next) => {
   }
 
   const existingInvitation = await MatchroomInvitation.findOne({
-    room: roomId,
+    room: matchroom._id,
     invitee: inviteeId,
     status: "pending",
   });
@@ -75,7 +75,7 @@ export const sendMatchroomInvitation = async (req, res, next) => {
 
   try {
     invitation = await MatchroomInvitation.create({
-      room: roomId,
+      room: matchroom._id,
       inviter: req.user._id,
       invitee: inviteeId,
     });
