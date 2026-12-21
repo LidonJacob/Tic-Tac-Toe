@@ -132,110 +132,162 @@ export const joinMatchroom = async (req, res, next) => {
   }
 
   const normalizedRoomCode = roomCode.trim().toUpperCase();
+  const session = await mongoose.startSession();
 
-  const matchroom = await Matchroom.findOne({
-    roomCode: normalizedRoomCode,
-  });
+  let matchroom;
+  let result;
+  let operationError;
 
-  if (!matchroom) {
-    return next(new AppError("Matchroom not found.", 404));
-  }
+  try {
+    await session.withTransaction(async () => {
+      matchroom = null;
+      result = null;
+      operationError = null;
 
-  if (!["waiting", "ready"].includes(matchroom.status)) {
-    return next(
-      new AppError("This matchroom is no longer accepting members", 400),
-    );
-  }
+      matchroom = await Matchroom.findOne({
+        roomCode: normalizedRoomCode,
+      }).session(session);
 
-  const existingMember = matchroom.members.find(
-    (member) => member.user.toString() === req.user._id.toString(),
-  );
+      if (!matchroom) {
+        operationError = new AppError("Matchroom not found.", 404);
+        return;
+      }
 
-  if (existingMember) {
-    return res.status(200).json({
-      message: "You are already a member of this matchroom",
-      matchroom,
+      if (!["waiting", "ready"].includes(matchroom.status)) {
+        operationError = new AppError(
+          "This matchroom is no longer accepting members",
+          400,
+        );
+        return;
+      }
+
+      const existingMember = matchroom.members.find(
+        (member) => member.user.toString() === req.user._id.toString(),
+      );
+
+      if (existingMember) {
+        result = {
+          message: "You are already a member of this matchroom",
+          matchroom,
+        };
+        return;
+      }
+
+      if (matchroom.visibility === "private") {
+        const invitation = await MatchroomInvitation.findOne({
+          room: matchroom._id,
+          invitee: req.user._id,
+          status: "pending",
+        }).session(session);
+
+        if (!invitation) {
+          operationError = new AppError(
+            "You will need an invitation to join this private room",
+            403,
+          );
+          return;
+        }
+      }
+
+      if (matchroom.visibility === "friends") {
+        const friendship = await Friendship.findOne({
+          status: "accepted",
+          $or: [
+            { requester: matchroom.host, recipient: req.user._id },
+            { requester: req.user._id, recipient: matchroom.host },
+          ],
+        }).session(session);
+
+        if (!friendship) {
+          operationError = new AppError(
+            "only the host's friends can join this room",
+            403,
+          );
+          return;
+        }
+      }
+
+      if (matchroom.members.length >= matchroom.maxParticipants) {
+        operationError = new AppError("This matchroom is full.", 400);
+        return;
+      }
+
+      const playerCount = matchroom.members.filter(
+        (member) => member.role === "player",
+      ).length;
+
+      let memberRole = role;
+
+      if (role === "player" && playerCount >= 2) {
+        if (!matchroom.allowSpectators) {
+          operationError = new AppError("Both player slots are occupied.", 400);
+          return;
+        }
+
+        memberRole = "spectator";
+      }
+
+      if (memberRole === "spectator" && !matchroom.allowSpectators) {
+        operationError = new AppError(
+          "Spectators are not allowed in this room.",
+          403,
+        );
+        return;
+      }
+
+      if (matchroom.visibility === "private") {
+        const invitation = await MatchroomInvitation.findOneAndUpdate(
+          {
+            room: matchroom._id,
+            invitee: req.user._id,
+            status: "pending",
+          },
+          { $set: { status: "accepted" } },
+          { new: true, session },
+        );
+
+        if (!invitation) {
+          operationError = new AppError(
+            "This invitation has already been responded to.",
+            409,
+          );
+          return;
+        }
+      }
+
+      matchroom.members.push({
+        user: req.user._id,
+        role: memberRole,
+        isReady: false,
+      });
+
+      await matchroom.save({ session });
+
+      result = {
+        message: `joined matchroom successfully as ${memberRole}.`,
+        matchroom,
+      };
     });
-  }
 
-  if (matchroom.visibility === "private") {
-    const hasInvitation = await MatchroomInvitation.exists({
-      room: matchroom._id,
-      invitee: req.user._id,
-      status: "pending",
-    });
+    if (operationError) {
+      return next(operationError);
+    }
 
-    if (!hasInvitation) {
+    return res.status(200).json(result);
+  } catch (error) {
+    if (error instanceof mongoose.Error.VersionError) {
       return next(
         new AppError(
-          "You will need an invitation to join this private room",
-          403,
+          "This matchroom was updated by another user. Please try again.",
+          409,
         ),
       );
     }
+
+    return next(error);
+  } finally {
+    await session.endSession();
   }
-
-  if (matchroom.visibility === "friends") {
-    const isFriend = await Friendship.exists({
-      status: "accepted",
-      $or: [
-        { requester: matchroom.host, recipient: req.user._id },
-        { requester: req.user._id, recipient: matchroom.host },
-      ],
-    });
-
-    if (!isFriend) {
-      return next(
-        new AppError("only the host's friends can join this room", 403),
-      );
-    }
-  }
-
-  if (matchroom.members.length >= matchroom.maxParticipants) {
-    return next(new AppError("This matchroom is full.", 400));
-  }
-
-  const playerCount = matchroom.members.filter(
-    (member) => member.role === "player",
-  ).length;
-
-  let memberRole = role;
-
-  if (role === "player" && playerCount >= 2) {
-    if (!matchroom.allowSpectators) {
-      return next(new AppError("Both player slots are occupied.", 400));
-    }
-
-    memberRole = "spectator";
-  }
-
-  if (memberRole === "spectator" && !matchroom.allowSpectators) {
-    return next(new AppError("Spectators are not allowed in this room.", 403));
-  }
-
-  matchroom.members.push({
-    user: req.user._id,
-    role: memberRole,
-    isReady: false,
-  });
-
-  await matchroom.save();
-
-  if (matchroom.visibility === "private") {
-    await MatchroomInvitation.findOneAndUpdate(
-      {
-        room: matchroom._id,
-        invitee: req.user._id,
-        status: "pending",
-      },
-      { status: "accepted" },
-    );
-  }
-
-  return res.status(200).json({
-    message: `joined matchroom successfully as ${memberRole}.`,
-    matchroom,
-  });
 };
 
 export const leaveMatchroom = async (req, res, next) => {
