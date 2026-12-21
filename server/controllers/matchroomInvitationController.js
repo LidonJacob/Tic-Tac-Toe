@@ -8,14 +8,11 @@ export const sendMatchroomInvitation = async (req, res, next) => {
   const { roomCode } = req.params;
   const { inviteeId } = req.body;
 
-  if (
-  
-    !mongoose.isValidObjectId(inviteeId)
-  ) {
-    return next(new AppError("Invalid room or user ID.", 400));
+  if (!mongoose.isValidObjectId(inviteeId)) {
+    return next(new AppError("Invalid user ID.", 400));
   }
 
-  const matchroom = await Matchroom.findOne({roomCode})
+  const matchroom = await Matchroom.findOne({ roomCode });
 
   if (!matchroom) {
     return next(new AppError("Matchroom not found.", 404));
