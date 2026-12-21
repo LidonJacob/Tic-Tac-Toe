@@ -295,7 +295,7 @@ export const respondToMatchroomInvitation = async (req, res, next) => {
     if (error instanceof mongoose.Error.VersionError) {
       return next(
         new AppError(
-          "This matchroom was updated by another user. please try again.",
+          "This matchroom was updated by another user. Please try again.",
           409,
         ),
       );
