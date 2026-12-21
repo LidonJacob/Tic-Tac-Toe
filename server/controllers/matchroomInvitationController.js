@@ -291,6 +291,17 @@ export const respondToMatchroomInvitation = async (req, res, next) => {
     }
 
     return res.status(200).json(result);
+  } catch (error) {
+    if (error instanceof mongoose.Error.VersionError) {
+      return next(
+        new AppError(
+          "This matchroom was updated by another user. please try again.",
+          409,
+        ),
+      );
+    }
+
+    return next(error);
   } finally {
     await session.endSession();
   }
