@@ -18,11 +18,11 @@ export const sendMatchroomInvitation = async (req, res, next) => {
   const matchroom = await Matchroom.findById(roomId);
 
   if (!matchroom) {
-    return next(new AppError("Matchroom not found", 404));
+    return next(new AppError("Matchroom not found.", 404));
   }
 
   if (matchroom.host.toString() !== req.user._id.toString()) {
-    return next(new AppError("Only the room host can send Invitations.", 403));
+    return next(new AppError("Only the room host can send invitations.", 403));
   }
 
   if (!["waiting", "ready"].includes(matchroom.status)) {
@@ -32,7 +32,7 @@ export const sendMatchroomInvitation = async (req, res, next) => {
   }
 
   if (inviteeId.toString() === req.user._id.toString()) {
-    return next(new AppError("You cannot invite yourself", 400));
+    return next(new AppError("You cannot invite yourself.", 400));
   }
 
   const isFriend = await Friendship.exists({
@@ -44,7 +44,7 @@ export const sendMatchroomInvitation = async (req, res, next) => {
   });
 
   if (!isFriend) {
-    return next(new AppError("You can only invite accepeted friends.", 403));
+    return next(new AppError("You can only invite accepted friends.", 403));
   }
 
   const isAlreadyMember = matchroom.members.some(
@@ -53,6 +53,12 @@ export const sendMatchroomInvitation = async (req, res, next) => {
 
   if (isAlreadyMember) {
     return next(new AppError("This user is already in the matchroom.", 409));
+  }
+
+  if (matchroom.members.length >= matchroom.maxParticipants) {
+    return next(
+      new AppError("This matchroom has reached its participants limit", 409),
+    );
   }
 
   const existingInvitation = await MatchroomInvitation.findOne({
@@ -171,9 +177,10 @@ export const respondToMatchroomInvitation = async (req, res, next) => {
     invitation.status = "accepted";
     await invitation.save();
 
-    return next(
-      new AppError("You are already a member of this matchroom.", 409),
-    );
+    return res.status(200).json({
+      message: "You are already a member of this matchroom.",
+      matchroom,
+    });
   }
 
   if (role === "spectator" && !matchroom.allowSpectators) {
@@ -182,7 +189,7 @@ export const respondToMatchroomInvitation = async (req, res, next) => {
 
   if (matchroom.members.length >= matchroom.maxParticipants) {
     return next(
-      new AppError("This matchroom has reached it's particpant limit.", 409),
+      new AppError("This matchroom has reached its participant limit.", 409),
     );
   }
 
