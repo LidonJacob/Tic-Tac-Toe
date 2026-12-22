@@ -142,29 +142,32 @@ export const respondToMatchroomInvitation = async (req, res, next) => {
       } else {
         const invitation = await MatchroomInvitation.findOneAndUpdate(
           {
-            room:matchroom._id,
+            room: matchroom._id,
             invitee: req.user._id,
             status: "pending",
           },
           { $set: { status: "declined" } },
           { new: true },
         );
-      }
 
-      if (!invitation) {
-        const existingInvitation = await MatchroomInvitation.findOne({
-          room:matchroom._id,
-          invitee: req.user._id,
-        });
+        if (!invitation) {
+          const existingInvitation = await MatchroomInvitation.findOne({
+            room: matchroom._id,
+            invitee: req.user._id,
+          });
 
-        operationError = existingInvitation
-          ? new AppError("This invitation has already been responded to.", 409)
-          : new AppError("Matchroom invitation not found.", 404);
-      } else {
-        result = {
-          message: "Matchroom invitation declined successfully.",
-          invitation,
-        };
+          operationError = existingInvitation
+            ? new AppError(
+                "This invitation has already been responded to.",
+                409,
+              )
+            : new AppError("Matchroom invitation not found.", 404);
+        } else {
+          result = {
+            message: "Matchroom invitation declined successfully.",
+            invitation,
+          };
+        }
       }
     } else {
       await session.withTransaction(async () => {
