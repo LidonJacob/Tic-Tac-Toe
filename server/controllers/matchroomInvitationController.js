@@ -174,11 +174,18 @@ export const respondToMatchroomInvitation = async (req, res, next) => {
         operationError = null;
         result = null;
 
-        const invitation = await MatchroomInvitation.findOne({
-          _id: invitationId,
-          invitee: req.user._id,
-          status: "pending",
-        }).session(session);
+       const matchroom = await Matchroom.findOne({roomCode}).session(session);
+
+       if(!matchroom) {
+        operationError = new AppError("Matchroom not found.", 404);
+        return
+       }
+
+       const invitation = await MatchroomInvitation.findOne({
+        room:matchroom._id,
+        invitee:req.user._id,
+        status:"pending",
+       }).session(session)
 
         if (!invitation) {
           const existingInvitation = await MatchroomInvitation.findOne({
