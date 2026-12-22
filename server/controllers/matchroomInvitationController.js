@@ -83,6 +83,8 @@ export const sendMatchroomInvitation = async (req, res, next) => {
     throw error;
   }
 
+  await invitation.populate("room", "roomCode gameType visibility status");
+
   return res.status(201).json({
     message: "Matchroom invitation sent successfully.",
     invitation,
