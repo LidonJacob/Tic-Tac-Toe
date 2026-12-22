@@ -142,7 +142,7 @@ export const respondToMatchroomInvitation = async (req, res, next) => {
       } else {
         const invitation = await MatchroomInvitation.findOneAndUpdate(
           {
-            _id: invitationId,
+            room:matchroom._id,
             invitee: req.user._id,
             status: "pending",
           },
@@ -153,7 +153,7 @@ export const respondToMatchroomInvitation = async (req, res, next) => {
 
       if (!invitation) {
         const existingInvitation = await MatchroomInvitation.findOne({
-          _id: invitationId,
+          room:matchroom._id,
           invitee: req.user._id,
         });
 
