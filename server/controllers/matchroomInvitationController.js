@@ -174,22 +174,24 @@ export const respondToMatchroomInvitation = async (req, res, next) => {
         operationError = null;
         result = null;
 
-       const matchroom = await Matchroom.findOne({roomCode}).session(session);
+        const matchroom = await Matchroom.findOne({ roomCode }).session(
+          session,
+        );
 
-       if(!matchroom) {
-        operationError = new AppError("Matchroom not found.", 404);
-        return
-       }
+        if (!matchroom) {
+          operationError = new AppError("Matchroom not found.", 404);
+          return;
+        }
 
-       const invitation = await MatchroomInvitation.findOne({
-        room:matchroom._id,
-        invitee:req.user._id,
-        status:"pending",
-       }).session(session)
+        const invitation = await MatchroomInvitation.findOne({
+          room: matchroom._id,
+          invitee: req.user._id,
+          status: "pending",
+        }).session(session);
 
         if (!invitation) {
           const existingInvitation = await MatchroomInvitation.findOne({
-            _id: invitationId,
+            room: matchroom._id,
             invitee: req.user._id,
           }).session(session);
 
@@ -200,21 +202,6 @@ export const respondToMatchroomInvitation = async (req, res, next) => {
               )
             : new AppError("Matchroom invitation not found.", 404);
 
-          return;
-        }
-
-        const matchroom = await Matchroom.findById(invitation.room).session(
-          session,
-        );
-
-        if (!matchroom) {
-          invitation.status = "revoked";
-          await invitation.save({ session });
-
-          operationError = new AppError(
-            "This matchroom no longer exists.",
-            404,
-          );
           return;
         }
 
