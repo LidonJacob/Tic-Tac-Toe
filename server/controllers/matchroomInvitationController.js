@@ -117,12 +117,8 @@ export const getSentMatchroomInvitations = async (req, res, next) => {
 };
 
 export const respondToMatchroomInvitation = async (req, res, next) => {
-  const { invitationId } = req.params;
+  const { roomCode } = req.params;
   const { action, role } = req.body;
-
-  if (!mongoose.isValidObjectId(invitationId)) {
-    return next(new AppError("Invalid invitation ID.", 400));
-  }
 
   if (!["accept", "decline"].includes(action)) {
     return next(new AppError("Invalid invitation action.", 400));
@@ -139,15 +135,21 @@ export const respondToMatchroomInvitation = async (req, res, next) => {
     let operationError;
 
     if (action === "decline") {
-      const invitation = await MatchroomInvitation.findOneAndUpdate(
-        {
-          _id: invitationId,
-          invitee: req.user._id,
-          status: "pending",
-        },
-        { $set: { status: "declined" } },
-        { new: true },
-      );
+      const matchroom = await Matchroom.findOne({ roomCode });
+
+      if (!matchroom) {
+        operationError = new AppError("Matchroom not found.", 404);
+      } else {
+        const invitation = await MatchroomInvitation.findOneAndUpdate(
+          {
+            _id: invitationId,
+            invitee: req.user._id,
+            status: "pending",
+          },
+          { $set: { status: "declined" } },
+          { new: true },
+        );
+      }
 
       if (!invitation) {
         const existingInvitation = await MatchroomInvitation.findOne({

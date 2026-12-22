@@ -12,6 +12,6 @@ const router = express.Router();
 router.post("/:roomCode", protect, sendMatchroomInvitation);
 router.get("/", protect, getMyMatchroomInvitations);
 router.get("/sent", protect, getSentMatchroomInvitations);
-router.patch("/:invitationId/respond", protect, respondToMatchroomInvitation);
+router.patch("/:roomCode/respond", protect, respondToMatchroomInvitation);
 
 export default router;
